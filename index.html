@@ -33,7 +33,9 @@ h1{font-size:clamp(28px,4vw,40px);flex:1 1 200px}
 #money{font:400 clamp(28px,4vw,38px)/1 "Lilita One",Nunito,sans-serif;color:#ffe27a}
 header button{background:#ffffff26;color:#fff}
 #house{background:#17232b;border-radius:18px;padding:10px 10px 12px;box-shadow:0 10px 0 #0003}
-canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:pointer;touch-action:manipulation}
+canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:pointer;touch-action:pan-y;transform-origin:0 0;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#glass{overflow:hidden;border-radius:8px}#glass.in canvas{touch-action:none;cursor:grab}#glass.ease canvas{transition:transform .2s}
+#zoom{position:absolute;right:12px;top:11%;display:flex;gap:6px;z-index:1}#zoom button{width:44px;padding:0;border-radius:50%;background:#03202f8c;color:#fff;font-size:24px;line-height:1;box-shadow:inset 0 0 0 2px #ffffffb3}#zoom button:disabled{opacity:.45}
 #care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;color:#fff}
 #care div{display:grid;gap:5px;font-weight:700;font-size:15px}
 #care button{background:#2c424f;color:#fff}
@@ -85,6 +87,8 @@ dialog::backdrop{background:#031a28cc}
 #reels img{display:block;width:100%;height:96px;object-fit:contain}
 #won{min-height:54px;display:grid;place-content:center;font-size:18px}
 #cab .f{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+#shop{margin-top:12px;background:#0003;border-radius:14px;padding:10px}#cab #shop p{margin:0 0 8px;font-size:15px}
+#buys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#buys button{background:#fffaf0;color:#0c2b3a;line-height:1.25;padding:6px}#buys b{display:block;color:#b32c1c}#buys button:disabled{background:#0003;color:#ffe9e2}#buys button:disabled b{color:inherit}
 #pull{background:#ffe27a;color:#0c2b3a;font-size:18px;min-height:52px}#shut{background:#0003;color:#fff}
 #cab #pull:disabled{background:#0003;color:#ffe9e2}
 #odds{list-style:none;margin:14px 0 0;padding:0;text-align:left;font-size:15px}
@@ -108,13 +112,14 @@ dialog::backdrop{background:#031a28cc}
 .mt[data-s="2"]::before{top:5%;clip-path:polygon(0 100%,100% 100%,50% 0)}.mt[data-s="2"]::after{bottom:5%;clip-path:polygon(0 0,100% 0,50% 100%)}
 .mt.sel img{background:#ffe27a}.mt.gone::before,.mt.gone::after{display:none}
 .mt.made img{animation:made .35s}@keyframes made{0%{transform:scale(.4)}60%{transform:scale(1.25)}}
+.mt.hint{z-index:1}.mt.hint img{outline:4px solid #e8432f;outline-offset:-4px;animation:hint .9s ease-in-out infinite}@keyframes hint{50%{transform:scale(1.14)}}
 .zap{position:absolute;z-index:2;pointer-events:none;background:#fff;border-radius:99px;animation:zap .4s ease-out forwards}
 @keyframes zap{0%{opacity:.95;transform:scale(.1)}50%{opacity:.8}100%{opacity:0;transform:scale(1)}}
 #m-help{margin:10px 0 0;text-align:left}#m-help summary{padding:8px 4px}#m-help p{font-weight:600;margin:0 4px 8px}
 #m-msg{min-height:48px;display:grid;place-content:center}
 #pz .f{display:flex;gap:8px;justify-content:center}#pz .f button{flex:1}#m-new{background:#ffe27a;color:#0c2b3a}#m-shut{background:#0003;color:#fff}
 #pz #m-warn{position:absolute;left:10px;right:10px;top:8px;margin:0;background:#fff3cf;color:#0c2b3a;border-radius:10px;padding:6px}
-@media(prefers-reduced-motion:reduce){.mt,.mt img{transition:none}.mt.made img{animation:none}.zap{display:none}}
+@media(prefers-reduced-motion:reduce){.mt,.mt img{transition:none}.mt.made img,.mt.hint img{animation:none}.zap{display:none}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0c2b3a;color:#fff;border:2px solid #ffe27a;border-radius:14px;padding:10px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:5;pointer-events:none}
 #toast:empty{display:none}
 details{color:#fff;margin-top:26px}summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
@@ -122,7 +127,8 @@ details p{max-width:68ch;margin:0 0 10px}
 details .f{display:flex;flex-wrap:wrap;gap:8px}
 details input{flex:1 1 220px;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:#fff;color:#0c2b3a}
 details button{background:#ffffff26;color:#fff}
-@media(max-width:640px){#menu{left:0;right:0;justify-content:center;gap:0}#menu button{flex:0 1 53px;width:53px}#menu span{width:49px;height:49px}#menu img{width:36px;height:29px}
+@media(prefers-reduced-motion:reduce){#glass.ease canvas{transition:none}}
+@media(max-width:640px){#zoom{top:calc(11% + 74px);right:6px}#menu{left:0;right:0;justify-content:center;gap:0}#menu button{flex:0 1 53px;width:53px}#menu span{width:49px;height:49px}#menu img{width:36px;height:29px}
 #panel{position:fixed;inset:auto 0 0;width:auto;height:62dvh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
 body.menu #toast{bottom:auto;top:12px}}
 /* phones: everything down to the harvest buttons fits one screen, and the tank takes the space that is left */
@@ -140,7 +146,8 @@ body.menu #toast{bottom:auto;top:12px}}
   <div id="house">
     <div id="lvup" role="status" hidden></div>
     <div id="view">
-    <canvas id="tank" role="img" aria-label="Your reef tank. Everything in it is also listed in the In tank menu."></canvas>
+    <div id="glass"><canvas id="tank" role="img" aria-label="Your reef tank. Everything in it is also listed in the In tank menu."></canvas></div>
+    <div id="zoom" role="group" aria-label="Zoom"><button id="z-out" aria-label="Zoom out" disabled>&minus;</button><button id="z-in" aria-label="Zoom in">+</button></div>
     <nav id="menu" aria-label="Tank menus"></nav>
     <section id="panel" role="dialog" aria-labelledby="panel-h" hidden><div id="top"><h2 id="panel-h"></h2><button id="shutmenu">Close</button></div><div id="list"></div></section>
     </div>
@@ -156,12 +163,12 @@ body.menu #toast{bottom:auto;top:12px}}
 </section>
 </main>
 <details id="help"><summary>How to play, saving and starting over</summary>
-<p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus, the prize machine and the Reef match puzzle. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
+<p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus, the prize machine and the Reef match puzzle. Pinch the tank, or use its + and - buttons, to zoom in, then drag to look around. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
 <p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. They run down as you play, faster in a fuller tank, but while you are away they stop at 40. Rare colour morphs sell for three times the price.</p>
 <p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
-<p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
-<p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
+<p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. You can also buy spins with the money you earn in the game. Each one you buy raises the next price by 20%, and the price drops back after ten minutes without buying. Buying 3, 5 or 10 at once costs 10%, 20% or 30% less.</p>
+<p>Reef match is a puzzle you can play for XP and money as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each round has 20 swaps, and swaps that match nothing are free. There is always a match to find: after ten seconds without a move, two items you can swap start to pulse. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
 <p>Sound starts after your first tap. On an iPhone it can play even in silent mode, so use the Sound button at the top to turn it off.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
@@ -172,6 +179,7 @@ body.menu #toast{bottom:auto;top:12px}}
 <dialog id="slot" aria-labelledby="slot-h"><div id="cab"><h2 id="slot-h">Prize machine</h2><p id="left"></p>
 <div id="reels" aria-hidden="true"><div></div><div></div><div></div></div>
 <p id="won" role="status"></p><div class="f"><button id="pull">Spin</button><button id="shut">Close</button></div>
+<div id="shop"><p id="buy-p"></p><div id="buys"></div></div>
 <ul id="odds" aria-label="Prizes and chances"></ul></div></dialog>
 <dialog id="m3" aria-labelledby="m-h"><div id="pz"><h2 id="m-h">Reef match</h2>
 <div id="m-top"><span id="m-mv"></span><span id="m-sc"></span></div>
@@ -254,7 +262,7 @@ const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=5+4*i);FISH.forEach((s,i)=>XPH[s.id
 
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,m3:null,best:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
+const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,sb:0,sbt:0,m3:null,best:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
  corals:[{id:1,sp:'zoa',slot:0,g:.85,rare:0}],fish:[{id:2,sp:'chromis',g:.5}],pairs:[{id:3,sp:'chromis',b:.3}],hold:{},mk:{},orders:[],goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
@@ -269,7 +277,7 @@ function clean(o){ // accept only known ids and finite numbers from a save
  for(const k in s.n)s.n[k]=num(o.n?.[k],0);
  // automatic care gear was removed from the game: anyone who had bought it gets the money back
  for(const[k,c]of[['feeder',1200],['doser',3000],['awc',9000]])if(o.g?.[k]>=1)s.cash+=c;
- s.ev=num(o.ev,240,0,400);s.spins=Math.floor(num(o.spins,0,0,9));s.luck=num(o.luck,0,0,600);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(o.day))s.day=o.day;for(const k in FAIL)if(o.br?.[k]&&s.g[k])s.br[k]=1;
+ s.ev=num(o.ev,240,0,400);s.spins=Math.floor(num(o.spins,0,0,99));s.sb=Math.floor(num(o.sb,0,0,500));s.sbt=num(o.sbt,0);s.luck=num(o.luck,0,0,600);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(o.day))s.day=o.day;for(const k in FAIL)if(o.br?.[k]&&s.g[k])s.br[k]=1;
  s.best=Math.floor(num(o.best,0));const m=o.m3;if(Array.isArray(m?.b)&&m.b.length==49&&m.b.every(v=>Number.isInteger(v)&&v>=0&&(v==40||v<40&&v%10<6))&&m.mv>0)s.m3={b:[...m.b],mv:Math.floor(num(m.mv,20,1,20)),sc:Math.floor(num(m.sc,0,0,1e5))};
  let id=1;const used=new Set();
  s.corals=(Array.isArray(o.corals)?o.corals:[]).filter(c=>SP[c?.sp]?.k=='c'&&Number.isInteger(c.slot)&&c.slot>=0&&c.slot<SLOTS[s.g.tank-1]&&!used.has(c.slot)&&used.add(c.slot)).map(c=>({id:id++,sp:c.sp,slot:c.slot,g:num(c.g,0,0,1),rare:c.rare?1:0,...(c.sick?{sick:num(c.sick,180,1,180)}:{})}));
@@ -391,7 +399,7 @@ const act={
 const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+60);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});sfx('feed')},
  change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+60);sfx('water')},
  dose(){if(S.cash<dcost()||S.min>=99)return;S.cash-=dcost();S.min=Math.min(100,S.min+60);sfx('dose')}};
-/* ---------- Prize machine: free spins only ---------- */
+/* ---------- Prize machine: one free spin a day, more for in-game money (never real money) ---------- */
 // chances are percentages and add up to 100; cash prizes grow with player level
 const LUCK=.0025,LUCKSTAFF=.0008,LUCKGAP=600; // bonus spin chance per harvest, per staff harvest, and seconds between finds
 let staffing=0,spinning=0,shown=null;
@@ -407,13 +415,24 @@ const PRIZES=[
  {id:'pearl',p:2,t:()=>`Jackpot: ${fmt(lots(250))}`,go(){S.cash+=lots(250)}}];
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const spinsLeft=()=>S.spins+(S.day!=today()?1:0);
-function lucky(){if(away||S.luck>0||S.spins>=9||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');sfx('lucky')},50)}
+function lucky(){if(away||S.luck>0||S.spins>=99||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');sfx('lucky')},50)}
+// a spin costs SPINX times what its prizes are worth on average, so buying spins can never print money
+const SPINX=1.5,SPINUP=1.2,SPINREST=600e3,PACKS=[[1,0],[3,.1],[5,.2],[10,.3]];
+const spinWorth=()=>.28*lots(10)+.24*lots(40)+.15*6*bestOf(CORALS).price+.12*2*bestOf(FISH).price+.09*lots(60)+.04*12*bestOf(CORALS).price+.02*lots(250);
+const streak=()=>{const d=Date.now()-S.sbt;return d>=0&&d<SPINREST?S.sb:0};
+const nice=v=>{const m=10**Math.max(0,Math.floor(Math.log10(v))-2);return Math.ceil(v/m)*m};
+const packCost=([n,off])=>{let c=0;for(let i=0;i<n;i++)c+=SPINUP**(streak()+i);return nice(c*(1-off)*spinWorth()*SPINX)};
+function buySpins(k){const q=PACKS[k],c=packCost(q);if(spinning||S.cash<c||S.spins+q[0]>99)return;S.cash-=c;S.sb=streak()+q[0];S.sbt=Date.now();S.spins+=q[0];$('won').textContent=`${q[0]} spin${q[0]>1?'s':''} added.`;sfx('sell');slotUi();render();save()}
+function shopUi(){const s=streak(),m=Math.ceil((SPINREST-(Date.now()-S.sbt))/6e4);
+ const h=`You have ${fmt(shown??S.cash)}. ${s?`Prices drop back in ${m} minute${m>1?'s':''} if you stop buying.`:'Each spin you buy raises the next price.'}`;if($('buy-p').textContent!=h)$('buy-p').textContent=h;
+ if(!$('buys').children.length)$('buys').innerHTML=PACKS.map((q,k)=>`<button data-k="${k}"></button>`).join('');
+ PACKS.forEach((q,k)=>{const b=$('buys').children[k],c=packCost(q),t=`Buy ${q[0]}${q[1]?`, ${q[1]*100}% off`:''}<b>${fmt(c)}</b>`;if(b.dataset.t!=t){b.dataset.t=t;b.innerHTML=t}b.disabled=spinning||S.cash<c||S.spins+q[0]>99})}
 function draw1(){let r=Math.random()*100;for(const p of PRIZES)if((r-=p.p)<0)return p;return PRIZES[0]}
 const SYM=PRIZES.slice(1).map(p=>p.id);
 function reel3(id){if(id!='mix')return[id,id,id];const r=[any(SYM),any(SYM),any(SYM)];if(r[0]==r[1]&&r[1]==r[2])r[2]=SYM[(SYM.indexOf(r[2])+1)%SYM.length];return r}
 function showReels(ids,roll){[...$('reels').children].forEach((d,i)=>{const n=roll?16+i*7:0,strip=[...Array(n)].map(()=>any(SYM)).concat(ids[i]);d.innerHTML=`<section>${strip.map(k=>`<img alt="" src="${sym(k)}">`).join('')}</section>`;
  const s=d.firstChild;if(!n)return;void s.offsetHeight;s.style.transition=`transform ${1.3+i*.55}s cubic-bezier(.15,.7,.25,1)`;s.style.transform=`translateY(${-96*n}px)`})}
-function slotUi(){const n=spinsLeft();$('left').textContent=S.day!=today()?`Your free daily spin is ready${S.spins?`, plus ${S.spins} bonus`:''}.`:S.spins?`${S.spins} bonus spin${S.spins>1?'s':''} saved.`:'No spins left. Come back tomorrow for a free one.';$('pull').disabled=spinning||!n;$('pull').textContent=spinning?'Spinning':'Spin';
+function slotUi(){const n=spinsLeft();shopUi();$('left').textContent=S.day!=today()?`Your free daily spin is ready${S.spins?`, plus ${S.spins} saved`:''}.`:S.spins?`${S.spins} spin${S.spins>1?'s':''} saved.`:'No spins left. Buy one below, or come back tomorrow for a free one.';$('pull').disabled=spinning||!n;$('pull').textContent=spinning?'Spinning':'Spin';
  $('odds').innerHTML=PRIZES.slice(1).concat(PRIZES[0]).map(p=>`<li>${p.id=='mix'?'<span></span>':`<img alt="" src="${sym(p.id)}">`}<span>${p.t()}</span><span>${p.p}%</span></li>`).join('')}
 function pull(){if(spinning||!spinsLeft())return;if(S.day!=today())S.day=today();else S.spins--;
  // the prize is banked and saved at once, so closing the page mid-spin cannot lose it
@@ -581,7 +600,8 @@ function icon(id,rare){const k=id+(rare?'*':'');if(icons[k])return icons[k];cons
  if(s.k=='c')coral(c,id,93,122,id=='torch'||id=='leather'?108:id=='zoa'||id=='mush'||id=='gsp'?125:112,1,rare,1,3);else{c.translate(100,78);fish(c,id,Math.min(128,92/s.h),.3)}
  return icons[k]=a.toDataURL()}
 
-function layout(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(!r.width)return;cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);H=W*r.height/r.width;
+// drawn at a higher resolution while zoomed in, so it stays sharp
+function layout(){const r={width:cv.offsetWidth,height:cv.offsetHeight},b=Math.min(devicePixelRatio||1,2),d=Math.max(b,Math.min(b*zm.z,2400/r.width));if(!r.width)return;zput();cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d);H=W*r.height/r.width;
  const n=nslot(),nb=Math.ceil(n/2),nf=n-nb,s=Math.min(W*.92/nb*.62,H*.2);slots=[];
  const q=rng(41);
  // front ledges come first so new players fill the ones nearest the glass
@@ -591,6 +611,10 @@ function layout(){const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio
 function blob(c,x,y,a,b,seed,col){const r=rng(seed),m=[...Array(11)].map((_,i)=>{const n=i/11*T,q=.88+r()*.24;return[x+Math.cos(n)*a*q,y+Math.sin(n)*b*q]});c.fillStyle=col;c.beginPath();
  for(let i=0;i<=11;i++){const u=m[i%11],v=m[(i+1)%11],mx=(u[0]+v[0])/2,my=(u[1]+v[1])/2;i?c.quadraticCurveTo(u[0],u[1],mx,my):c.moveTo(mx,my)}c.fill()}
 function rock(c,x,y,a,b,seed,far){const p=far?['#3d5688','#5872a4','#8a6aa8']:['#4b4a72','#7a7498','#b8689c'];blob(c,x,y,a,b,seed,p[0]);c.save();c.beginPath();c.ellipse(x,y,a,b,0,0,T);c.clip();blob(c,x-a*.12,y-b*.42,a*.86,b*.6,seed+1,p[1]);const r=rng(seed+9);for(let i=0;i<7;i++)el(c,x+(r()*2-1)*a*.8,y+(r()*1.6-1)*b*.7,a*(.06+r()*.14),b*(.05+r()*.09),p[2]+'99',r());for(let i=0;i<5;i++)el(c,x+(r()*2-1)*a*.7,y+(r()*1.4-.6)*b*.7,a*.05,b*.06,'#1c274d88');c.restore()}
+const ZMAX=3,zm={z:1,x:0,y:0};let zdrag=0,ztime;
+function zput(){const w=cv.offsetWidth,h=cv.offsetHeight;zm.x=clamp(zm.x,w*(1-zm.z),0);zm.y=clamp(zm.y,h*(1-zm.z),0);cv.style.transform=zm.z>1?`translate(${zm.x}px,${zm.y}px) scale(${zm.z})`:'';$('glass').classList.toggle('in',zm.z>1);$('z-out').disabled=zm.z<=1;$('z-in').disabled=zm.z>=ZMAX}
+// keeps the point (x,y), measured from the tank's corner, still while the scale changes
+function zoomTo(z,x,y,ease){z=clamp(z,1,ZMAX);if(z<1.03)z=1;const k=z/zm.z;zm.x=x-(x-zm.x)*k;zm.y=y-(y-zm.y)*k;zm.z=z;$('glass').classList.toggle('ease',!!ease);zput();clearTimeout(ztime);ztime=setTimeout(layout,260)}
 function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const c=bg.getContext('2d'),k=cv.width/W,L=S.g.light;c.scale(k,k);
  const g=c.createLinearGradient(0,H*.08,0,H);g.addColorStop(0,['#5fc4d6','#4fc0e0','#3fb4ec','#3aa6f5','#469cff'][L-1]);g.addColorStop(.55,['#1f7fa6','#1a7cb4','#1670c4','#1562d0','#1a56dc'][L-1]);g.addColorStop(1,'#0c3a78');c.fillStyle=g;c.fillRect(0,0,W,H);
  // distant reef
@@ -674,7 +698,7 @@ $('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" ari
 function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tank'){for(const[k,a]of[['c',S.corals],['f',S.fish]])for(const o of a){const b=$('list').querySelector(`[data-p="${k+o.id}"]`),p=$('list').querySelector(`[data-s="${k+o.id}"]`);if(b)b.style.width=o.g*100+'%';if(p){const left=(1-o.g)*SP[o.sp].time/rate(k);p.textContent=o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?(k=='c'?'Ready to frag':'Adult'):`About ${dur(left)} left`}}}
  if(tab=='tank')for(const o of S.pairs){const b=$('list').querySelector(`[data-p="p${o.id}"]`),p=$('list').querySelector(`[data-s="p${o.id}"]`);if(b)b.style.width=o.b*100+'%';if(p)p.textContent=o.sick?'Sick, not breeding until treated':o.b>=1?'Young are ready, waiting for space':`Next young in about ${dur((1-o.b)*batch(SP[o.sp])/rate('f'))}`}
- alerts();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
+ alerts();if($('slot').open)shopUi();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
  const top=S.lv>=MAXLV,nx=top?[]:newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=(top?100:S.xp/need(S.lv)*100)+'%';$('xpn').textContent=top?'Top level':`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=top?'You have unlocked everything.':nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays a ${fmt(20*(S.lv+1)**2)} bonus`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
@@ -721,53 +745,71 @@ function mstep(b,chain,at=[],seed=null){const gone=new Set(),make=new Map(),log=
 const mswap=(a,i,j)=>{[a[i],a[j]]=[a[j],a[i]]};
 function mmoves(b){const out=[];for(let i=0;i<b.length;i++)for(const j of[i%MN<MN-1?i+1:-1,i+MN<b.length?i+MN:-1])if(j>0){const c=[...b];mswap(c,i,j);const r=mstep(c,1,[j,i],mcombo(c,i,j));if(r)out.push([i,j,r.p])}return out}
 function mfresh(){let b;do b=[...Array(MN*MN)].map(mrnd);while(mgroups(b).length||!mmoves(b).length);return b}
+// when nothing can match, the same items (specials too) are mixed until something can; a new board is the last resort
+function mshuffle(b){for(let n=0;n<300;n++){const c=[...b];for(let i=c.length-1;i>0;i--)mswap(c,i,Math.random()*(i+1)|0);if(!mgroups(c).length&&mmoves(c).length)return c}return mfresh()}
+// after ten quiet seconds, two items that can be swapped start to pulse
+const MWAIT=10000;let mlast=0,mhint=null;
+function mtouch(){mlast=Date.now();if(mhint){mhint=null;mel.forEach(e=>e.classList.remove('hint'))}}
+setInterval(()=>{if(mhint||mbusy||mmv<1||!mb||!$('m3').open||document.hidden||Date.now()-mlast<MWAIT)return;const m=mmoves(mb);if(!m.length)return;mhint=any(m);for(const k of[0,1])mel[mhint[k]].classList.add('hint');$('m-msg').textContent='Hint: swap the two items that are pulsing.'},250);
 // everything above a gap falls; new items start above the board. from[i] is where the item now at i came from
 function mdrop(b,gone){const nb=[],from=[];for(let x=0;x<MN;x++){let w=MN-1;for(let y=MN-1;y>=0;y--)if(!gone.has(y*MN+x)){nb[w*MN+x]=b[y*MN+x];from[w*MN+x]=y*MN+x;w--}
  for(let y=w;y>=0;y--){nb[y*MN+x]=mrnd();from[y*MN+x]=(y-w-1)*MN+x}}return[nb,from]}
-const mfrac=sc=>clamp(sc/MREF*MPAY,0,MCAP),mworth=sc=>S.lv>=MAXLV?fmt(lots(40*sc/MREF)):`${Math.round(need(S.lv)*mfrac(sc))} XP`;
+const mfrac=sc=>clamp(sc/MREF*MPAY,0,MCAP),mcash=sc=>sc?lots((S.lv>=MAXLV?60:25)*Math.min(2,sc/MREF)):0,mworth=sc=>S.lv>=MAXLV?fmt(mcash(sc)):`${Math.round(need(S.lv)*mfrac(sc))} XP and ${fmt(mcash(sc))}`; // both grow with level
 const mput=(e,i)=>e.style.transform=`translate(${(i%MN+MN)%MN*100}%,${Math.floor(i/MN)*100}%)`;
 function mskin(e,v){const src=sym(v==40?'rainbow':MT[kd(v)][0]);if(e.firstChild.src!=src)e.firstChild.src=src;e.dataset.s=spc(v);e.classList.remove('gone','made')}
 function mzap(i,s){const c=100/MN,x=i%MN,y=i/MN|0,z=document.createElement('i'),r=s==1?[0,y+.3,MN,.4]:s==2?[x+.3,0,.4,MN]:s==3?[x-1,y-1,3,3]:[0,0,MN,MN];z.className='zap';['left','top','width','height'].forEach((k,n)=>z.style[k]=r[n]*c+'%');if(s>3)z.style.opacity=.5;$('board').append(z);setTimeout(()=>z.remove(),450)}
 function mplace(){mel.forEach((e,i)=>{mput(e,i);e.dataset.i=i;e.tabIndex=i==mfoc?0:-1;e.classList.toggle('sel',i==msel);e.setAttribute('aria-pressed',i==msel);e.setAttribute('aria-label',`${mname(mb[i])}, row ${Math.floor(i/MN)+1}, column ${i%MN+1}`)})}
 function mdraw(){if(!mel.length){$('board').innerHTML='<button class="mt"><img alt="" draggable="false"></button>'.repeat(MN*MN);mel=[...$('board').children]}mel.forEach((e,i)=>mskin(e,mb[i]));mplace()}
 function mui(){$('m-mv').textContent=`${mmv} swap${mmv==1?'':'s'} left`;$('m-sc').textContent=`Score ${msc.toLocaleString('en-US')}`;$('m-xp').textContent=mmv?`Worth ${mworth(msc)} so far`:`Best score ${S.best.toLocaleString('en-US')}`;$('m-new').hidden=mmv>0||mbusy}
-function mbegin(){const m=S.m3;mb=m?[...m.b]:mfresh();mmv=m?m.mv:MOVES;msc=m?m.sc:0;mfor=S;msel=-1;mdraw();$('m-msg').textContent=m?'Welcome back to your round.':'Line up three in a row. Four, five or a square makes a special item.';mui()}
-async function mgo(i,j){if(mbusy||mmv<1)return;mbusy=1;msel=-1;const own=S,sw=()=>{mswap(mb,i,j);mswap(mel,i,j);mplace()};sw();sfx('tap');await nap(180);
- const seed=mcombo(mb,i,j);let r=mstep(mb,1,[j,i],seed);if(!r){sw();sfx('no');$('m-msg').textContent='No match there, so that swap was free.';await nap(180);mbusy=0;return}
+function mbegin(){const m=S.m3;mb=m?[...m.b]:mfresh();mmv=m?m.mv:MOVES;msc=m?m.sc:0;if(!mmoves(mb).length)mb=mshuffle(mb);mfor=S;msel=-1;mdraw();$('m-msg').textContent=m?'Welcome back to your round.':'Line up three in a row. Four, five or a square makes a special item.';mui()}
+async function mgo(i,j){if(mbusy||mmv<1)return;mtouch();mbusy=1;msel=-1;const own=S,sw=()=>{mswap(mb,i,j);mswap(mel,i,j);mplace()};sw();sfx('tap');await nap(180);
+ const seed=mcombo(mb,i,j);let r=mstep(mb,1,[j,i],seed);if(!r){sw();sfx('no');$('m-msg').textContent='No match there, so that swap was free.';await nap(180);mbusy=0;mtouch();return}
  const kb=mel.includes(document.activeElement);mfoc=j;mmv--;let chain=0,sum=0,note='';
  while(r){chain++;const gone=r.gone;msc+=r.p;sum+=r.p;mel.forEach((e,k)=>mskin(e,mb[k]));gone.forEach(k=>mel[k].classList.add('gone'));r.make.forEach((v,k)=>{mel[k].classList.add('made');note=['','Water jet','Water jet','Bubble burst','Rainbow pearl'][spc(v)]+' made! '});r.log.forEach(l=>mzap(...l));
   const big=chain==1&&seed&&seed.some(k=>k==i||k==j)&&!r.log.length||r.log.some(l=>l[1]==4);if(big)mzap(24,4);
   sfx('match',chain);if(big)sfx('rainbow');else if(r.log.length)sfx('blast');if(r.make.size)sfx('made');mui();$('m-msg').textContent=`${note}${chain>1?`Chain of ${chain}! `:''}+${sum}`;await nap(r.log.length||r.make.size?330:230);
   const[nb,from]=mdrop(mb,gone),free=[...gone].map(k=>mel[k]),ne=[];from.forEach((f,k)=>{if(f>=0)ne[k]=mel[f];else{const e=ne[k]=free.pop();e.style.transition='none';mskin(e,nb[k]);mput(e,f)}});
   void $('board').offsetHeight;mel=ne;mb=nb;mel.forEach(e=>e.style.transition='');mplace();await nap(260);r=mstep(mb,chain+1)}
- if(mmv&&!mmoves(mb).length){mb=mfresh();mdraw();$('m-msg').textContent='No matches were left, so the board was shuffled.'}
- mbusy=0;if(S!==own){mb=null;return}
+ if(mmv&&!mmoves(mb).length){await nap(500);mb=mshuffle(mb);mdraw();sfx('made');$('m-msg').textContent='No matches were left, so the board was shuffled.'}
+ mbusy=0;mtouch();if(S!==own){mb=null;return}
  if(mmv)S.m3={b:[...mb],mv:mmv,sc:msc};else mend();mui();if(kb)mel[mfoc].focus();save()}
-function mend(){const w=mworth(msc),l=S.lv,rec=msc>S.best;S.m3=null;S.best=Math.max(S.best,msc);if(S.lv>=MAXLV)S.cash+=lots(40*msc/MREF);else gain(Math.round(need(S.lv)*mfrac(msc)));
+function mend(){const w=mworth(msc),l=S.lv,rec=msc>S.best;S.m3=null;S.best=Math.max(S.best,msc);S.cash+=mcash(msc);if(S.lv<MAXLV)gain(Math.round(need(S.lv)*mfrac(msc)));
  if(S.lv==l)sfx('win');$('m-msg').textContent=`You earned ${w}${rec?', with a new best score':''}.${S.lv>l?` You reached level ${S.lv}!`:''}`;if(!$('m3').open)say(`Reef match: you earned ${w}`);render()}
 const mnext=(i,k)=>k=='ArrowLeft'?(i%MN?i-1:-1):k=='ArrowRight'?(i%MN<MN-1?i+1:-1):k=='ArrowUp'?(i>=MN?i-MN:-1):i+MN<MN*MN?i+MN:-1;
-function mpick(i){if(mbusy||mmv<1)return;if(msel>=0&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].some(k=>mnext(msel,k)==i))return mgo(msel,i);msel=msel==i?-1:i;mfoc=i;sfx('tap');mplace()}
+function mpick(i){if(mbusy||mmv<1)return;mtouch();if(msel>=0&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].some(k=>mnext(msel,k)==i))return mgo(msel,i);msel=msel==i?-1:i;mfoc=i;sfx('tap');mplace()}
 let mdown=null;const mbd=$('board');
 mbd.onpointerdown=e=>{const b=e.target.closest('.mt');mdown=b&&e.isPrimary?{i:+b.dataset.i,x:e.clientX,y:e.clientY}:null;if(b)try{mbd.setPointerCapture(e.pointerId)}catch{}};
 mbd.onpointermove=e=>{if(!mdown)return;const x=e.clientX-mdown.x,y=e.clientY-mdown.y;if(Math.max(Math.abs(x),Math.abs(y))<Math.max(12,mbd.clientWidth/MN*.35))return;const j=mnext(mdown.i,Math.abs(x)>Math.abs(y)?x>0?'ArrowRight':'ArrowLeft':y>0?'ArrowDown':'ArrowUp'),i=mdown.i;mdown=null;if(j>=0)mgo(i,j)};
 mbd.onpointerup=()=>{if(mdown)mpick(mdown.i);mdown=null};mbd.onpointercancel=()=>mdown=null;
 mbd.onclick=e=>{const b=e.target.closest('.mt');if(b&&!e.detail&&!e.pointerType)mpick(+b.dataset.i)};
-mbd.onkeydown=e=>{const b=e.target.closest('.mt');if(!b)return;const i=+b.dataset.i;if(e.key=='Enter'||e.key==' '){e.preventDefault();return mpick(i)}if(!e.key.startsWith('Arrow'))return;e.preventDefault();const j=mnext(i,e.key);if(j<0)return;if(msel==i)return void mgo(i,j);mfoc=j;mplace();mel[j].focus()};
-$('match').onclick=()=>{if(!mbusy&&(!mb||mfor!==S||mmv<1))mbegin();sfx('open');$('m3').showModal()};
-$('m-new').onclick=()=>{sfx('open');mbegin()};$('m-shut').onclick=()=>{sfx('close');$('m3').close()};
+mbd.onkeydown=e=>{const b=e.target.closest('.mt');if(!b)return;const i=+b.dataset.i;if(e.key=='Enter'||e.key==' '){e.preventDefault();return mpick(i)}if(!e.key.startsWith('Arrow'))return;e.preventDefault();mtouch();const j=mnext(i,e.key);if(j<0)return;if(msel==i)return void mgo(i,j);mfoc=j;mplace();mel[j].focus()};
+$('match').onclick=()=>{if(!mbusy&&(!mb||mfor!==S||mmv<1))mbegin();mtouch();sfx('open');$('m3').showModal()};
+$('m-new').onclick=()=>{sfx('open');mbegin();mtouch()};$('m-shut').onclick=()=>{sfx('close');$('m3').close()};
 
 /* ---------- Input, saving and the clock ---------- */
 $('menu').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const same=b.dataset.tab==tab;sfx(same?'close':'open');same?shut():go(b.dataset.tab)};
 $('shutmenu').onclick=()=>{sfx('close');shut()};addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!document.querySelector('dialog[open]')){sfx('close');shut()}});
 $('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset,aimed=target!=null;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();if(a=='buy'&&aimed&&target==null)shut();render();save()};
 $('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();sfx('open');$('slot').showModal()};
-$('pull').onclick=pull;$('shut').onclick=()=>{sfx('close');$('slot').close()};
+$('pull').onclick=pull;$('buys').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled)buySpins(+b.dataset.k)};$('shut').onclick=()=>{sfx('close');$('slot').close()};
 for(const k in care3)$(k).onclick=()=>{care3[k]();render()};
 $('fragall').onclick=()=>{S.corals.filter(ripe).forEach(c=>act.frag(c.id,1));sfx('snip');render()};
 $('catchall').onclick=()=>{spare().forEach(f=>act.net(f.id,1));sfx('net');render()};
 $('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-s',sound?'1':'0')}catch{}if(OUT)OUT.gain.value=sound?.9:0;session();sndl();wake();sfx('small')};
 const sndl=()=>{$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};sndl();
-cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+// pinch or use the buttons to zoom; drag to look around while zoomed in
+const zp=new Map(),zat=(x,y)=>{const r=$('glass').getBoundingClientRect();return[x-r.left,y-r.top]};
+cv.onpointerdown=e=>{if(!zp.size)zdrag=0;zp.set(e.pointerId,[e.clientX,e.clientY,e.clientX,e.clientY]);if(zp.size>1)zdrag=1};
+addEventListener('pointermove',e=>{const p=zp.get(e.pointerId);if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];
+ if(zp.size>1){const o=[...zp].find(q=>q[0]!=e.pointerId)[1],d0=Math.hypot(p[0]-o[0],p[1]-o[1]),d1=Math.hypot(e.clientX-o[0],e.clientY-o[1]);zm.x+=dx/2;zm.y+=dy/2;zoomTo(zm.z*d1/Math.max(20,d0),...zat((e.clientX+o[0])/2,(e.clientY+o[1])/2))}
+ else if(zm.z>1&&(zdrag||Math.hypot(e.clientX-p[2],e.clientY-p[3])>7)){zdrag=1;zm.x+=dx;zm.y+=dy;$('glass').classList.remove('ease');zput()}else return;
+ p[0]=e.clientX;p[1]=e.clientY});
+for(const k of['pointerup','pointercancel'])addEventListener(k,e=>zp.delete(e.pointerId));
+for(const k of['touchstart','touchmove'])cv.addEventListener(k,e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
+cv.addEventListener('gesturestart',e=>e.preventDefault());
+cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomTo(zm.z*Math.exp(-e.deltaY*.01),...zat(e.clientX,e.clientY))},{passive:false});
+const zstep=k=>()=>{sfx('tap');zoomTo(zm.z*k,cv.offsetWidth/2,cv.offsetHeight*.6,1)};$('z-in').onclick=zstep(1.5);$('z-out').onclick=zstep(1/1.5);
+cv.onclick=e=>{if(zdrag){zdrag=0;return}const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  let best=null,m=1e9;slots.forEach((s,i)=>{const d=Math.hypot(s.x-x,(s.y-s.s*.4-y));if(d<Math.max(s.s*.72,48)&&d<m){m=d;best=i}});
  const c=best!=null&&S.corals.find(c=>c.slot==best);
  let hit=null,fm=1e9;for(const f of S.fish){const p=pos.get(f.id);if(!p)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<Math.max(p.L*.55,30)&&d<fm){fm=d;hit=f}}
