@@ -157,6 +157,7 @@ body.menu #toast{bottom:auto;top:12px}}
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
 <p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
+<p>Sound starts after your first tap. On an iPhone it can play even in silent mode, so use the Sound button at the top to turn it off.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
 <p id="ios-p" hidden>To put the game on your home screen, open it in Safari, tap Share, then Add to Home Screen.</p>
@@ -422,10 +423,14 @@ let AC=null,sound=true,tt;
 try{sound=localStorage.getItem(KEY+'-s')!='0'}catch{}
 let OUT=null,NB=null,woke=0;const lastS={};
 // browsers only allow sound after a tap or key press, so the audio starts there
-function wake(){woke=Date.now();if(!sound)return;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();wire()}if(AC.state!='running')AC.resume()}catch{}}
+// iPhones mute web sound in silent mode unless the page asks for "playback"; the Sound button is the mute here
+function session(){try{if(navigator.audioSession)navigator.audioSession.type=sound?'playback':'auto'}catch{}}
+function wake(){woke=Date.now();if(!sound)return;try{if(AC?.state=='closed')AC=null;if(!AC){session();for(const k in lastS)delete lastS[k];AC=new (window.AudioContext||window.webkitAudioContext)();wire()}if(AC.state!='running')AC.resume().catch(()=>{})}catch{}}
 function wire(){const c=AC.createDynamicsCompressor();c.threshold.value=-14;OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(c).connect(AC.destination);
  if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}
-for(const e of['click','keydown'])addEventListener(e,wake,true);
+for(const e of['touchend','pointerup','click','keydown'])addEventListener(e,wake,{capture:true,passive:true});
+// let go of the speaker while the game is in the background, then pick it up again on return
+document.addEventListener('visibilitychange',()=>{try{if(document.hidden)AC?.suspend().catch(()=>{});else if(sound)AC?.resume().catch(()=>{})}catch{}});
 function env(t,d,v,a){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(OUT);return g}
 // a note that slides from one pitch to another, and a burst of filtered noise that does the same
 function tone(t,f,f2,d,v,type='sine'){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(t,d,v,.008));o.start(t);o.stop(t+d+.02)}
@@ -758,7 +763,7 @@ $('pull').onclick=pull;$('shut').onclick=()=>{sfx('close');$('slot').close()};
 for(const k in care3)$(k).onclick=()=>{care3[k]();render()};
 $('fragall').onclick=()=>{S.corals.filter(ripe).forEach(c=>act.frag(c.id,1));sfx('snip');render()};
 $('catchall').onclick=()=>{spare().forEach(f=>act.net(f.id,1));sfx('net');render()};
-$('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-s',sound?'1':'0')}catch{}if(OUT)OUT.gain.value=sound?.9:0;sndl();wake();sfx('small')};
+$('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-s',sound?'1':'0')}catch{}if(OUT)OUT.gain.value=sound?.9:0;session();sndl();wake();sfx('small')};
 const sndl=()=>{$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};sndl();
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  let best=null,m=1e9;slots.forEach((s,i)=>{const d=Math.hypot(s.x-x,(s.y-s.s*.4-y));if(d<Math.max(s.s*.72,48)&&d<m){m=d;best=i}});
