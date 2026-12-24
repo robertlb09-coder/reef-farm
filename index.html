@@ -27,12 +27,11 @@ button{min-height:44px;border:0;border-radius:12px;padding:6px 14px;font-weight:
 button.go{background:var(--go);color:var(--goink)}
 button:disabled,button.go:disabled{background:var(--soft);color:var(--dim);cursor:not-allowed}#care button:disabled,#under button:disabled{background:#0003;color:#d5e6ec}
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}
-.wrap{max-width:1360px;margin:auto;padding:14px max(16px,2vw) 28px}
+.wrap{max-width:min(1360px,max(640px,calc((100vh - 330px)*1.78)));margin:auto;padding:14px max(16px,2vw) 28px}
 header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;color:#fff;margin-bottom:12px}
 h1{font-size:clamp(28px,4vw,40px);flex:1 1 200px}
 #money{font:400 clamp(28px,4vw,38px)/1 "Lilita One",Nunito,sans-serif;color:#ffe27a}
 header button{background:#ffffff26;color:#fff}
-main{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr);gap:16px;align-items:start}
 #house{background:#17232b;border-radius:18px;padding:10px 10px 12px;box-shadow:0 10px 0 #0003}
 canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:pointer;touch-action:manipulation}
 #care{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px;color:#fff}
@@ -47,12 +46,18 @@ canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:
 #alerts strong{display:block;font-weight:800}#alerts button.go:disabled{background:#0c2b3a22;color:#0c2b3a}
 #goal{color:#fff;margin:14px 4px 0;font-weight:700}
 #goal b{color:#ffe27a}
-#panel{background:var(--panel);border-radius:18px;padding:12px;box-shadow:0 10px 0 #0003}
-#tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:12px}
-#tabs button{padding:4px;font-size:15px}
-#tabs button[aria-selected=true]{background:light-dark(#0b6c9e,#4fc3dc);color:light-dark(#fff,#05202f)}
-#list{max-height:min(68vh,680px);overflow-y:auto;overscroll-behavior:auto}
-#list h2{font-size:22px;margin:14px 0 6px}#list h2:first-child{margin-top:0}
+#view{position:relative}
+#menu{position:absolute;left:6.5%;top:11%;display:flex;gap:6px;z-index:1}
+#menu button{position:relative;display:grid;justify-items:center;gap:3px;width:68px;min-height:0;padding:0;background:none;color:#fff;font-size:14px;line-height:1.2;text-shadow:0 1px 3px #03202f,0 0 6px #03202f}
+#menu span{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:radial-gradient(circle at 32% 26%,#fff 0 7%,#ffffff80 8% 13%,#d8f6ff59 40%,#7fd4f059 75%,#ffffffb3);box-shadow:inset 0 0 0 2px #ffffffd9,0 3px 8px #03202f59}
+#menu img{width:44px;height:36px;object-fit:contain}
+#menu button:hover span{box-shadow:inset 0 0 0 3px #fff,0 3px 8px #03202f80}
+#menu button[aria-expanded=true] span{background:#ffe27a;box-shadow:inset 0 0 0 3px #fff}
+#menu b{position:absolute;right:0;top:-2px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:var(--go);color:#fff;font-size:14px;line-height:24px;text-shadow:none}
+#menu b:empty{display:none}
+#panel{position:absolute;inset:0 0 0 auto;width:min(410px,50%);display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:12px;box-shadow:-6px 0 18px #03202f66;z-index:3}
+#top{display:flex;align-items:center;gap:10px;padding-bottom:8px}#top h2{flex:1;font-size:26px}
+#list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}#list h2{font-size:22px;margin:14px 0 6px}#list h2:first-child{margin-top:0}
 .row{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:9px 2px;border-top:1px solid var(--line)}
 .row img{width:62px;height:50px;border-radius:9px;background:#0d5f94;object-fit:cover}
 .row.e{grid-template-columns:minmax(0,1fr) auto}
@@ -70,7 +75,7 @@ canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:
 #lvup{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:min(88%,380px);background:#fffaf0;color:#0c2b3a;border:4px solid #ffe27a;border-radius:18px;padding:14px 18px;text-align:center;font-weight:700;pointer-events:none;z-index:2}
 #lvup[hidden]{display:none}#lvup strong{display:block;font:400 30px/1.1 "Lilita One",Nunito,sans-serif;color:#c93522}
 .row.lock img{filter:grayscale(1) brightness(.6)}
-header #spin.on{background:#ffe27a;color:#0c2b3a}
+#menu #spin.on span{box-shadow:inset 0 0 0 3px #ffe27a,0 0 16px 4px #ffe27acc}@media(min-width:641px){body.menu #spin{visibility:hidden}}
 dialog{border:0;padding:0;background:none;width:min(94vw,460px);max-height:94vh;overflow:auto;color:#fff}
 dialog::backdrop{background:#031a28cc}
 #cab{background:linear-gradient(#e8432f,#b92a1b);border-radius:28px 28px 18px 18px;padding:18px;border:5px solid #ffe27a;text-align:center}
@@ -92,17 +97,23 @@ details p{max-width:68ch;margin:0 0 10px}
 details .f{display:flex;flex-wrap:wrap;gap:8px}
 details input{flex:1 1 220px;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:#fff;color:#0c2b3a}
 details button{background:#ffffff26;color:#fff}
-@media(max-width:900px){main{grid-template-columns:minmax(0,1fr)}#list{max-height:none}}
+@media(max-width:640px){#menu{left:0;right:0;justify-content:center;gap:2px}#menu button{width:60px}#menu span{width:54px;height:54px}#menu img{width:40px;height:32px}
+#panel{position:fixed;inset:auto 0 0;width:auto;height:62vh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
+body.menu #toast{bottom:auto;top:12px}}
 @media(max-width:560px){canvas#tank{aspect-ratio:1/.86}.wrap{padding-top:10px}h1{flex-basis:100%}#money{flex:1}#under button{flex-basis:130px}#care div{font-size:14px}#care button{padding:4px;font-size:15px}}
 </style></head><body>
 <div class="wrap">
-<header><h1>Little reef farm</h1><span id="money" aria-label="Money">$0</span><button id="spin">Prize spin</button><button id="snd" aria-pressed="true">Sound on</button></header>
+<header><h1>Little reef farm</h1><span id="money" aria-label="Money">$0</span><button id="snd" aria-pressed="true">Sound on</button></header>
 <div id="xp"><b id="lv">Level 1</b><span class="bar"><i id="b-xp"></i></span><span id="xpn"></span><span id="next"></span></div>
 <main>
 <section aria-label="Your tank">
   <div id="house">
     <div id="lvup" role="status" hidden></div>
-    <canvas id="tank" role="img" aria-label="Your reef tank. Everything in it is also listed under the In tank tab."></canvas>
+    <div id="view">
+    <canvas id="tank" role="img" aria-label="Your reef tank. Everything in it is also listed in the In tank menu."></canvas>
+    <nav id="menu" aria-label="Tank menus"></nav>
+    <section id="panel" role="dialog" aria-labelledby="panel-h" hidden><div id="top"><h2 id="panel-h"></h2><button id="shutmenu">Close</button></div><div id="list"></div></section>
+    </div>
     <div id="care">
       <div><span>Food</span><span class="bar"><i id="b-food"></i></span><button id="feed">Feed</button></div>
       <div><span>Water</span><span class="bar"><i id="b-water"></i></span><button id="change">Change</button></div>
@@ -113,17 +124,11 @@ details button{background:#ffffff26;color:#fff}
   <div id="under"><button id="fragall" class="go">Frag grown corals</button><button id="catchall" class="go">Catch grown fish</button></div>
   <div id="alerts" aria-label="Problems"></div>
 </section>
-<section id="panel" aria-label="Shop and stock">
-  <div id="tabs" role="tablist">
-    <button role="tab" data-tab="buy" id="t-buy">Buy</button><button role="tab" data-tab="tank" id="t-tank">In tank</button><button role="tab" data-tab="sell" id="t-sell">Sell</button><button role="tab" data-tab="gear" id="t-gear">Gear</button>
-  </div>
-  <div id="list" role="tabpanel"></div>
-</section>
 </main>
 <details id="help"><summary>How to play, saving and starting over</summary>
-<p>Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
+<p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus and the prize machine. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
 <p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. Rare colour morphs sell for three times the price.</p>
-<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear tab: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
+<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
@@ -180,9 +185,9 @@ const GEAR=[
 const FAIL={light:['Lights failed','corals barely grow'],flow:['Pump jammed','corals grow slowly'],skim:['Filter clogged','water gets dirty fast'],feeder:['Auto feeder jammed','feed by hand for now'],doser:['Dosing pump failed','dose by hand for now'],awc:['Auto water change failed','change water by hand for now']};
 const SICK=180,GAP=[210,390]; // seconds to treat a sick animal; seconds between problems
 const GOALS=[
- ['Plant a new coral from the Buy tab',s=>s.n.plant>0,10],
+ ['Plant a new coral from the Buy menu',s=>s.n.plant>0,10],
  ['Tap a fully grown coral to cut frags',s=>s.n.frag>0,15],
- ['Sell something from the Sell tab',s=>s.n.sold>0,20],
+ ['Sell something from the Sell menu',s=>s.n.sold>0,20],
  ['Catch a grown fish and sell it',s=>s.n.fsold>0,40],
  ['Buy a second breeding pair',s=>s.n.fish>0,100],
  ['Buy your first equipment upgrade',s=>s.n.up>0,100],
@@ -257,7 +262,7 @@ const work={
   let best=null,v=0;for(const k in S.hold){const id=k.replace('*',''),n=Math.min(S.hold[k],have(id)-(keep[id]||0));if(n>0&&n*price(k)>v){v=n*price(k);best=[k,n]}}
   if(!best)return 0;const sum=sellN(...best);pop(W*.5,H*.2,`Sold ${fmt(sum)}`);return 1}};
 function sellN(k,n){let sum=0;const id=k.replace('*','');gain(n);while(n-->0){sum+=price(k);hold(k,-1);S.mk[id]=Math.max(.6,mk(id)*.985);S.n.sold++;if(SP[id].k=='f')S.n.fsold++}earn(sum);return sum}
-let S=zero(),tab='buy',target=null,away=null;
+let S=zero(),tab=null,target=null,away=null;
 const care=v=>v>=40?1:.25+.75*v/40;
 const thriving=()=>S.food>70&&S.water>70&&S.min>70||(!S.fish.length&&!S.pairs.length&&S.water>70&&S.min>70);
 const rate=k=>(k=='c'?(S.br.light?.3:LMUL[S.g.light-1])*(S.br.flow?.5:FMUL[S.g.flow-1])*care(S.min):(1+.15*(S.g.tank-1))*care(S.food))*care(S.water)*(thriving()?1.15:1);
@@ -463,6 +468,9 @@ function sym(id){if(syms[id])return syms[id];const a=document.createElement('can
  else if(id=='star'){const p=(R,r,f,y)=>{c.fillStyle=c.strokeStyle=f;c.lineWidth=16;c.lineJoin='round';c.beginPath();for(let i=0;i<10;i++){const n=i/10*T-Math.PI/2,q=i%2?r:R;c.lineTo(Math.cos(n)*q,Math.sin(n)*q+y)}c.closePath();c.fill();c.stroke()};p(56,24,'#b8431c',7);p(56,24,'#ff8a3c',1);for(let i=0;i<5;i++)for(let k=0;k<4;k++){const n=i/5*T-Math.PI/2;el(c,Math.cos(n)*k*14,Math.sin(n)*k*14+1,4,4,'#ffe0b0')}}
  else if(id=='kit'){rnd(c,-22,-60,44,26,8,'#7a1c10');rnd(c,-13,-52,26,18,4,'#fffaf0');rnd(c,-66,-42,132,98,14,'#b92a1b');rnd(c,-66,-42,132,84,14,'#e8432f');el(c,0,2,34,34,'#fff');rnd(c,-7,-20,14,44,3,'#1a9c78');rnd(c,-22,-5,44,14,3,'#1a9c78')}
  else if(id=='pearl'){const shell=(y,f,g,d)=>{c.fillStyle=f;c.beginPath();c.moveTo(-70,y);c.bezierCurveTo(-66,y+d*74,66,y+d*74,70,y);c.fill();for(let i=-2;i<3;i++)ln(c,[i*7,y,i*22,y+d*44],g,4)};shell(4,'#a56bd0','#d9b0f0',-1);el(c,0,6,70,14,'#5a2a80');shell(8,'#8a4fb8','#c79be6',1);el(c,0,-4,25,25,'#fffdf5');el(c,5,2,18,17,'#f3e3ef');el(c,-8,-12,8,6,'#fff')}
+ else if(id=='bag'){c.strokeStyle='#7a1c10';c.lineWidth=9;c.beginPath();c.arc(0,-26,24,Math.PI,T);c.stroke();rnd(c,-52,-28,104,96,12,'#b92a1b');rnd(c,-52,-28,104,84,12,'#e8432f');c.save();c.translate(0,46);c.scale(.62,.62);DRAW.nest(c,100,0,rng(7),['#fff3dc','#fff3dc','#ffe27a']);c.restore()}
+ else if(id=='slot'){rnd(c,48,-34,10,50,5,'#8fa2ac');el(c,53,-38,13,13,'#ffe27a');rnd(c,-58,-62,102,128,18,'#8f1f12');rnd(c,-58,-62,102,118,18,'#e8432f');rnd(c,-46,-52,78,18,9,'#ffe27a');rnd(c,-48,-26,82,46,8,'#17232b');for(const[i,f]of[[0,'#ff8a3c'],[1,'#35c98a'],[2,'#f2b91d']]){rnd(c,-43+i*25,-21,22,36,4,'#fffaf0');el(c,-32+i*25,-3,8,8,f)}rnd(c,-34,30,54,14,7,'#8f1f12')}
+ else if(id=='cog'){for(const[f,y]of[['#5d6f7a',5],['#dce7ec',0]]){c.fillStyle=f;for(let i=0;i<8;i++){c.save();c.translate(0,y);c.rotate(i/8*T);c.beginPath();c.roundRect(-13,-66,26,34,5);c.fill();c.restore()}el(c,0,y,48,48,f)}el(c,0,0,34,34,'#8fa2ac');el(c,0,0,20,20,'#17323f')}
  else if(id=='clown')fish(c,'clown',128,.3);
  else coral(c,id=='rare'?'acro':'torch',0,52,112,1,id=='rare'?1:0,1,3);
  return syms[id]=a.toDataURL()}
@@ -552,7 +560,7 @@ const V={
  tank(){const c=S.corals.map(c=>`<div class="row">${pic(c.sp,c.rare)}<div><strong>${nm(c.sp,c.rare)}</strong><p data-s="c${c.id}"></p><span class="bar"><i data-p="c${c.id}"></i></span></div><div class="acts">${c.sick?btn('treat',c.id,`Treat ${fmt(cureCost(c))}`,S.cash>=cureCost(c),1):btn('frag',c.id,'Frag',c.g>=1,1)}${btn('pull',c.id,'Remove')}</div></div>`).join('');
   const f=S.fish.map(f=>`<div class="row">${pic(f.sp)}<div><strong>${SP[f.sp].name}</strong><p data-s="f${f.id}"></p><span class="bar"><i data-p="f${f.id}"></i></span></div>${f.sick?btn('treat',f.id,`Treat ${fmt(cureCost(f))}`,S.cash>=cureCost(f),1):btn('net',f.id,'Catch',f.g>=1,1)}</div>`).join('');
   const pr=S.pairs.map(p=>`<div class="row">${pic(p.sp)}<div><strong>${SP[p.sp].name} pair</strong><p data-s="p${p.id}"></p><span class="bar"><i data-p="p${p.id}"></i></span></div>${p.sick?btn('treat',p.id,`Treat ${fmt(cureCost(p))}`,S.cash>=cureCost(p),1):btn('rehome',p.id,'Rehome')}</div>`).join('');
-  return`<h2>Corals</h2>${c||'<p class="note">No corals yet. Plant one from the Buy tab.</p>'}<h2>Breeding pairs</h2>${pr||'<p class="note">No pairs yet. Buy one from the Buy tab.</p>'}<h2>Young fish, ${S.fish.length} of ${cap()} spaces</h2>${f||'<p class="note">None right now. Your pairs will have more soon.</p>'}`},
+  return`<h2>Corals</h2>${c||'<p class="note">No corals yet. Plant one from the Buy menu.</p>'}<h2>Breeding pairs</h2>${pr||'<p class="note">No pairs yet. Buy one from the Buy menu.</p>'}<h2>Young fish, ${S.fish.length} of ${cap()} spaces</h2>${f||'<p class="note">None right now. Your pairs will have more soon.</p>'}`},
  sell(){const ks=Object.keys(S.hold).sort((a,b)=>price(b)-price(a));let tot=0;for(const k of ks)tot+=price(k)*S.hold[k];
   const h=ks.map(k=>{const r=k.endsWith('*'),id=k.replace('*',''),m=Math.round(mk(id)*100-100);return`<div class="row">${pic(id,r)}<div><strong>${S.hold[k]} × ${nm(id,r)}</strong><p>${fmt(price(k))} each<br>${m>2?`<span class="upp">${m}% above usual</span>`:m<-2?`<span class="dn">${-m}% below usual</span>`:'Usual price'}</p></div><div class="acts">${btn('sell',k,'Sell 1')}${btn('sellk',k,'Sell all',1,1)}</div></div>`}).join('');
   const o=S.orders.map((o,i)=>{const ok=o.w.every(([p,q])=>have(p)>=q);return`<div class="row">${pic(o.w[0][0])}<div><strong>${BUYERS[o.b]}</strong><p>${o.w.map(([p,q])=>`${SP[p].name}: <span class="pip">${Math.min(q,have(p))} of ${q}</span>`).join('<br>')}<br>Pays <span class="pip">${fmt(o.pay)}</span></p></div><div class="acts">${btn('fill',i,'Fill',ok,1)}${btn('pass',i,'Pass')}</div></div>`}).join('');
@@ -566,10 +574,12 @@ function alerts(){const h=Object.keys(S.br).map(k=>`<div><span><strong>${FAIL[k]
  if(alerts.h!=h){alerts.h=h;$('alerts').innerHTML=h}
  for(const e of $('alerts').querySelectorAll('[data-t]')){const o=all().find(o=>o.id==e.dataset.t);if(o)e.textContent=o.b!==undefined?'Not breeding until treated.':`${dur(o.sick)} left to treat it.`}}
 let last='';
-function render(){const h=V[tab]();if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
+const MENU=[['buy','Buy','bag'],['tank','In tank','clown'],['sell','Sell','coin'],['gear','Gear','cog']];
+$('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" aria-controls="panel" aria-expanded="false"><span><img alt="" src="${sym(i)}"></span>${n}<b id="n-${k}"></b></button>`).join('')+`<button id="spin" aria-haspopup="dialog"><span><img alt="" src="${sym('slot')}"></span>Prize<b id="n-spin"></b></button>`;
+function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tank'){for(const[k,a]of[['c',S.corals],['f',S.fish]])for(const o of a){const b=$('list').querySelector(`[data-p="${k+o.id}"]`),p=$('list').querySelector(`[data-s="${k+o.id}"]`);if(b)b.style.width=o.g*100+'%';if(p){const left=(1-o.g)*SP[o.sp].time/rate(k);p.textContent=o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?(k=='c'?'Ready to frag':'Adult'):`About ${dur(left)} left`}}}
  if(tab=='tank')for(const o of S.pairs){const b=$('list').querySelector(`[data-p="p${o.id}"]`),p=$('list').querySelector(`[data-s="p${o.id}"]`);if(b)b.style.width=o.b*100+'%';if(p)p.textContent=o.sick?'Sick, not breeding until treated':o.b>=1?'Young are ready, waiting for space':`Next young in about ${dur((1-o.b)*batch(SP[o.sp])/rate('f'))}`}
- alerts();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('spin').textContent=sp>1?`Prize spin (${sp})`:'Prize spin';$('spin').classList.toggle('on',sp>0);
+ alerts();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
  const top=S.lv>=MAXLV,nx=top?[]:newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=(top?100:S.xp/need(S.lv)*100)+'%';$('xpn').textContent=top?'Top level':`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=top?'You have unlocked everything.':nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays a ${fmt(20*(S.lv+1)**2)} bonus`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
@@ -577,13 +587,15 @@ function render(){const h=V[tab]();if(h!=last){last=h;const a=document.activeEle
  $('feed').disabled=S.food>=99;$('change').disabled=S.cash<wcost()||S.water>=99;$('dose').disabled=S.cash<dcost()||S.min>=99;
  const r=S.corals.filter(ripe).length,q=spare().length;$('fragall').textContent=r?`Frag ${r} grown coral${r>1?'s':''}`:'No corals grown yet';$('fragall').disabled=!r;$('catchall').textContent=q?`Catch ${q} grown fish`:'No fish grown yet';$('catchall').disabled=!q;
  const g=GOALS[S.goal],gh=g?`Goal: ${g[0]}. <b>Reward ${fmt(g[2])}</b>`:'Every goal is done. <b>You are a reef legend.</b>';if($('goal').innerHTML!=gh)$('goal').innerHTML=gh;
- for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.tab==tab);
- const n=Object.values(S.hold).reduce((a,b)=>a+b,0);$('t-sell').textContent=n?`Sell (${n})`:'Sell'}
-const go=t=>{tab=t;last='';render();$('list').scrollTop=0};
+ const n=Object.values(S.hold).reduce((a,b)=>a+b,0),up=r+q;$('n-sell').textContent=n?(n>99?'99+':n):'';$('n-tank').textContent=up||''}
+function mark1(){for(const b of $('menu').querySelectorAll('[data-tab]'))b.setAttribute('aria-expanded',b.dataset.tab==tab);$('panel').hidden=!tab;document.body.classList.toggle('menu',!!tab)}
+const go=t=>{tab=t;last='';$('panel-h').textContent=MENU.find(m=>m[0]==t)[1];mark1();render();$('list').scrollTop=0};
+const shut=()=>{const was=tab;tab=null;target=null;mark1();render();if(was&&$('panel').contains(document.activeElement)||document.activeElement==document.body)$('t-'+(was||'buy')).focus({preventScroll:true})};
 
 /* ---------- Input, saving and the clock ---------- */
-$('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
-$('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();render();save()};
+$('menu').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)b.dataset.tab==tab?shut():go(b.dataset.tab)};
+$('shutmenu').onclick=shut;addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!$('slot').open)shut()});
+$('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset,aimed=target!=null;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();if(a=='buy'&&aimed&&target==null)shut();render();save()};
 $('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();$('slot').showModal()};
 $('pull').onclick=pull;$('shut').onclick=()=>$('slot').close();
 for(const k in care3)$(k).onclick=()=>{care3[k]();render()};
@@ -605,12 +617,12 @@ function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}c
 function catchUp(sec){const e0=S.n.earn,l0=S.lv,had=S.corals.filter(ripe).length+S.fish.filter(ripe).length;away=1;for(let t=Math.min(sec,14400);t>0;t-=2)step(Math.min(2,t));away=null;
  const n=S.corals.filter(ripe).length+S.fish.filter(ripe).length-had;const made=S.n.earn-e0;if(sec>60)say(made||STAFF.some(q=>S.un[q.id])||S.lv>l0?`Welcome back. ${STAFF.some(q=>S.un[q.id])?'Some staff stopped because wages ran out. ':''}${made?`Your staff sold ${fmt(made)} of stock. `:''}${S.lv>l0?`You reached level ${S.lv}.`:''}`:n>0?`Welcome back. ${n} more ready to harvest.`:'Welcome back to your reef.')}
 $('copy').onclick=async()=>{save();const s=btoa(JSON.stringify(S));$('code').value=s;try{await navigator.clipboard.writeText(s);say('Save code copied')}catch{$('code').select();say('Copy the code from the box')}};
-$('load').onclick=()=>{let s=null;try{s=clean(JSON.parse(atob($('code').value.trim())))}catch{}if(!s)return say('That save code did not work');S=s;pos.clear();target=null;$('code').value='';layout();go('tank');save();say('Save loaded')};
-let sure=0;$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Erase everything?';setTimeout(()=>{sure=0;$('reset').textContent='Start over'},4000);return}sure=0;$('reset').textContent='Start over';S=zero();pos.clear();target=null;layout();go('buy');save();say('A fresh tank')};
+$('load').onclick=()=>{let s=null;try{s=clean(JSON.parse(atob($('code').value.trim())))}catch{}if(!s)return say('That save code did not work');S=s;pos.clear();target=null;$('code').value='';layout();shut();save();say('Save loaded')};
+let sure=0;$('reset').onclick=()=>{if(!sure){sure=1;$('reset').textContent='Erase everything?';setTimeout(()=>{sure=0;$('reset').textContent='Start over'},4000);return}sure=0;$('reset').textContent='Start over';S=zero();pos.clear();target=null;layout();shut();save();say('A fresh tank')};
 let clock=Date.now();
 function tick(){const n=Date.now(),d=Math.max(0,(n-clock)/1000);clock=n;d>5?catchUp(d):step(d);render()}
 function start(d){let s=null;try{s=clean(JSON.parse(localStorage.getItem(KEY)))}catch{}s??=clean(d?.S);if(s){S=s;catchUp(Math.max(0,(Date.now()-s.t)/1000))}
- clock=Date.now();step(0);layout();go('buy');requestAnimationFrame(draw);setInterval(tick,250);setInterval(save,5000);
+ clock=Date.now();step(0);layout();mark1();render();requestAnimationFrame(draw);setInterval(tick,250);setInterval(save,5000);
  addEventListener('pagehide',save);document.addEventListener('visibilitychange',()=>{if(document.hidden)save()});
  const ro=new ResizeObserver(layout);ro.observe(cv)}
 /* ---------- Installing as an app (only on its own web address, not inside another page) ---------- */
