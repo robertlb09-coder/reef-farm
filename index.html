@@ -248,7 +248,7 @@ const wage=q=>S.st[q.id]?q.pay[S.st[q.id]-1]:0,atWork=id=>S.st[id]&&S.on[id]&&!S
 const ripe=o=>o.g>=1&&!o.sick;
 function gain(n){if(S.lv>=MAXLV)return;S.xp+=n;let up=0,cash=0;while(S.lv<MAXLV&&S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up++;cash+=20*S.lv**2}
  if(!up)return;S.cash+=cash;if(S.lv>=MAXLV)S.xp=0;if(away)return;
- const u=newAt(S.lv);$('lvup').innerHTML=`<strong>Level ${S.lv}</strong>${fmt(cash)} bonus${u.length?`<br>Unlocked: ${u.join(', ')}`:''}`;$('lvup').hidden=false;clearTimeout(gain.t);gain.t=setTimeout(()=>$('lvup').hidden=true,5000);ding(4)}
+ const u=newAt(S.lv);$('lvup').innerHTML=`<strong>Level ${S.lv}</strong>${fmt(cash)} bonus${u.length?`<br>Unlocked: ${u.join(', ')}`:''}`;$('lvup').hidden=false;clearTimeout(gain.t);gain.t=setTimeout(()=>$('lvup').hidden=true,5000);sfx('level')}
 const newAt=l=>[...CORALS,...FISH].filter(s=>s.lvl==l).map(s=>s.name.toLowerCase()).concat(GEAR.filter(q=>LV[q.id]==l).map(q=>q.name.toLowerCase()),STAFF.flatMap(q=>q.lvl.map((x,i)=>x==l?(i?`${q.lv[i].toLowerCase()} ${q.name.toLowerCase()}`:q.name.toLowerCase()):0).filter(Boolean)));
 const work={
  frag(){const c=S.corals.filter(ripe).sort((a,b)=>SP[b.sp].price-SP[a.sp].price)[0];if(!c)return 0;act.frag(c.id,1);return 1},
@@ -285,10 +285,10 @@ function trouble(){const r=Math.random(),c=S.corals.filter(c=>!c.sick),f=[...S.f
  if(r<.3&&c.length){const o=any(c);o.sick=SICK;say(`Your ${SP[o.sp].name.toLowerCase()} is bleaching`)}
  else if(r<.55&&f.length){const o=any(f);o.sick=o.b===undefined?SICK:1;say(`A ${SP[o.sp].name.toLowerCase()} has white spot disease`)}
  else{const q=any(GEAR.filter(q=>FAIL[q.id]&&S.g[q.id]&&!S.br[q.id]));if(!q)return;S.br[q.id]=1;say(`${FAIL[q.id][0]}: ${FAIL[q.id][1]}`)}
- ding(5)}
+ sfx('alarm')}
 // problems start at level 3 and never begin or get worse while the player is away
 function mishaps(dt){if(away)return;
- for(const k of['corals','fish'])for(const o of[...S[k]])if(o.sick){o.sick-=dt;if(o.sick<=0){S[k]=S[k].filter(x=>x!=o);say(`You lost your ${SP[o.sp].name.toLowerCase()}. It was not treated in time.`);ding(5)}}
+ for(const k of['corals','fish'])for(const o of[...S[k]])if(o.sick){o.sick-=dt;if(o.sick<=0){S[k]=S[k].filter(x=>x!=o);say(`You lost your ${SP[o.sp].name.toLowerCase()}. It was not treated in time.`);sfx('lost')}}
  if(S.lv<3)return;S.ev-=dt*(S.water<40?2:1);if(S.ev<=0){S.ev=GAP[0]+Math.random()*(GAP[1]-GAP[0]);if(troubles()<2)trouble()}}
 function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);
  const nf=S.fish.length+S.pairs.length,nc=S.corals.length;
@@ -305,51 +305,51 @@ function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);
  // pairs breed on their own; a finished batch waits until there is room for the young
  for(const p of S.pairs){if(p.sick)continue;const s=SP[p.sp];p.b=Math.min(1,p.b+dt*rf/batch(s));if(p.b<1)continue;
   const n=Math.min(LITTER,cap()-S.fish.length);if(n<1)continue;p.b=0;for(let i=0;i<n;i++){const y={id:S.id++,sp:p.sp,g:0},a=pos.get(p.id+'a');S.fish.push(y);if(a)pos.set(y.id,{...a,w:0,q:Math.random()*9})}
-  S.n.bred+=n;gain(n*2);if(!away){const a=pos.get(p.id+'a');if(a)pop(a.x,a.y,`${n} young`)}}
+  S.n.bred+=n;gain(n*2);if(!away){const a=pos.get(p.id+'a');if(a)pop(a.x,a.y,`${n} young`);sfx('young')}}
  for(const q of STAFF){const l=S.st[q.id];if(!atWork(q.id))continue;
-  S.pd[q.id]-=dt;if(S.pd[q.id]<=0){const w=wage(q);if(S.cash>=w){S.cash-=w;S.pd[q.id]+=60}else{S.pd[q.id]=0;S.un[q.id]=1;if(!away){say(`${q.name} stopped work: you could not pay ${fmt(w)}`);ding(5)}continue}}
+  S.pd[q.id]-=dt;if(S.pd[q.id]<=0){const w=wage(q);if(S.cash>=w){S.cash-=w;S.pd[q.id]+=60}else{S.pd[q.id]=0;S.un[q.id]=1;if(!away){say(`${q.name} stopped work: you could not pay ${fmt(w)}`);sfx('alarm')}continue}}
   const e=q.every[l-1];tm[q.id]=Math.min(e+dt,tm[q.id]+dt);if(tm[q.id]>=e){staffing=1;const did=work[q.id]();staffing=0;if(did)tm[q.id]-=e}}
  S.mt+=dt;if(S.mt>45){S.mt=0;for(const p in SP)S.mk[p]=clamp(mk(p)+(1-mk(p))*.25+(Math.random()-.5)*.22,.6,1.4)}
  while(S.orders.length<3)S.orders.push(mkOrder());
  // never leave the player with nothing to grow
  if(!S.corals.length&&!S.fish.length&&!S.pairs.length&&S.cash<15&&!Object.keys(S.hold).length){S.corals.push({id:S.id++,sp:'zoa',slot:0,g:.5,rare:0});if(!away)say('A reef club friend gave you a zoanthid frag')}
- const G=GOALS[S.goal];if(G&&!away&&G[1](S)){S.goal++;S.cash+=G[2];gain(20+15*S.goal);say(`Goal done: ${fmt(G[2])} bonus`);ding(4)}
+ const G=GOALS[S.goal];if(G&&!away&&G[1](S)){S.goal++;S.cash+=G[2];gain(20+15*S.goal);say(`Goal done: ${fmt(G[2])} bonus`);sfx('goal')}
 }
 const hold=(k,n)=>{S.hold[k]=(S.hold[k]||0)+n;if(S.hold[k]<=0)delete S.hold[k]};
 const earn=n=>{S.cash+=n;S.n.earn+=n};
 const have=id=>(S.hold[id]||0)+(S.hold[id+'*']||0);
 const act={
  buy(id){const s=SP[id],c0=s.k=='c'?s.cost:pcost(s);if(S.cash<c0||!open(s))return;
-  if(s.k=='c'){let i=target!=null&&!S.corals.some(c=>c.slot==target)?target:freeSlot();if(i<0)return say('Every ledge is taken. Remove a colony or get a bigger tank.');
+  if(s.k=='c'){let i=target!=null&&!S.corals.some(c=>c.slot==target)?target:freeSlot();if(i<0)return sfx('no'),say('Every ledge is taken. Remove a colony or get a bigger tank.');
    const rare=Math.random()<.06?1:0;S.corals.push({id:S.id++,sp:id,slot:i,g:.12,rare});S.n.plant++;gain(4+XPH[id]/2|0);target=null;if(rare)say(`Lucky find: a rare ${s.name.toLowerCase()} morph`)}
-  else{if(S.pairs.length>=pcap())return say('No room for another pair. Rehome one or get a bigger tank.');S.pairs.push({id:S.id++,sp:id,b:0});S.n.fish++;gain(4+XPH[id]);say(`Your ${s.name.toLowerCase()} pair will breed for as long as you keep it`)}
-  S.cash-=c0;ding(1)},
- rehome(i){const p=S.pairs.find(p=>p.id==i);if(!p||p.sick)return;S.pairs=S.pairs.filter(x=>x!=p);hold(p.sp,2);say('Pair moved to your holding tank, ready to sell');ding(1)},
+  else{if(S.pairs.length>=pcap())return sfx('no'),say('No room for another pair. Rehome one or get a bigger tank.');S.pairs.push({id:S.id++,sp:id,b:0});S.n.fish++;gain(4+XPH[id]);say(`Your ${s.name.toLowerCase()} pair will breed for as long as you keep it`)}
+  S.cash-=c0;sfx(s.k=='c'?'plant':'splash')},
+ rehome(i){const p=S.pairs.find(p=>p.id==i);if(!p||p.sick)return;S.pairs=S.pairs.filter(x=>x!=p);hold(p.sp,2);say('Pair moved to your holding tank, ready to sell');sfx('net')},
  frag(i,quiet){const c=S.corals.find(c=>c.id==i);if(!c||!ripe(c))return;
   hold(c.sp+(c.rare?'*':''),2);c.g=.35;S.n.frag++;lucky();gain(XPH[c.sp]*(c.rare?2:1));if(c.rare)S.n.rare++;if(c.sp=='acro')S.n.acro++;
   const p=slots[c.slot];if(p)pop(p.x,p.y-p.s*.8,'+2 frags');
   if(!c.rare&&Math.random()<.01){c.rare=1;if(!away)say(`Your ${SP[c.sp].name.toLowerCase()} is growing back as a rare morph`)}
-  if(!quiet)ding(2)},
+  if(!quiet)sfx('snip')},
  pull(i){const c=S.corals.find(c=>c.id==i);if(!c)return;const n=c.sick?0:c.g>=1?3:c.g>.5?1:0;
-  if(n){hold(c.sp+(c.rare?'*':''),n);S.n.frag++;if(c.rare)S.n.rare++;if(c.sp=='acro'&&c.g>=1)S.n.acro++}S.corals=S.corals.filter(x=>x!=c);say(n?`Colony removed: ${n} frag${n>1?'s':''} saved`:'Colony removed');ding(1)},
- net(i,quiet){const f=S.fish.find(f=>f.id==i);if(!f||!ripe(f))return;hold(f.sp,1);gain(XPH[f.sp]);lucky();const p=pos.get(f.id);if(p)pop(p.x,p.y,'Caught');S.fish=S.fish.filter(x=>x!=f);if(!quiet)ding(2)},
- sell(k,all){if(!S.hold[k])return;const sum=sellN(k,all?S.hold[k]:1);say(`Sold for ${fmt(sum)}`);ding(3)},
+  if(n){hold(c.sp+(c.rare?'*':''),n);S.n.frag++;if(c.rare)S.n.rare++;if(c.sp=='acro'&&c.g>=1)S.n.acro++}S.corals=S.corals.filter(x=>x!=c);say(n?`Colony removed: ${n} frag${n>1?'s':''} saved`:'Colony removed');sfx('crunch')},
+ net(i,quiet){const f=S.fish.find(f=>f.id==i);if(!f||!ripe(f))return;hold(f.sp,1);gain(XPH[f.sp]);lucky();const p=pos.get(f.id);if(p)pop(p.x,p.y,'Caught');S.fish=S.fish.filter(x=>x!=f);if(!quiet)sfx('net')},
+ sell(k,all){if(!S.hold[k])return;const sum=sellN(k,all?S.hold[k]:1);say(`Sold for ${fmt(sum)}`);sfx('sell')},
  sellall(){let sum=0;for(const k of Object.keys(S.hold))sum+=sellN(k,S.hold[k]);
-  if(sum){if(!away)say(`Sold everything for ${fmt(sum)}`);ding(3)}},
+  if(sum){if(!away)say(`Sold everything for ${fmt(sum)}`);sfx('sell')}},
  fill(i,quiet){const o=S.orders[i];if(!o||!o.w.every(([p,q])=>have(p)>=q))return;
   for(const[p,q]of o.w){const a=Math.min(q,S.hold[p]||0);if(a)hold(p,-a);if(q>a)hold(p+'*',a-q);if(SP[p].k=='f')S.n.fsold+=q;S.n.sold+=q}
-  earn(o.pay);S.n.order++;gain(20+o.w.reduce((a,[p,q])=>a+XPH[p]*q,0));S.orders.splice(i,1,mkOrder());if(quiet)pop(W*.5,H*.2,`Order ${fmt(o.pay)}`);else{say(`Order filled: ${fmt(o.pay)}`);ding(4)}},
- pass(i){S.orders.splice(i,1,mkOrder())},
- up(id){const q=GEAR.find(q=>q.id==id),b=q.lv.length>2?1:0,c=q.cost[S.g[id]-b];if(c==null||S.cash<c||S.lv<(LV[id]||1))return;S.cash-=c;S.g[id]++;delete S.br[id];S.n.up++;gain(25*(S.g[id]+1));say(`${q.name}: ${q.lv[S.g[id]-b].toLowerCase()}`);ding(4);if(id=='tank')layout()},
- hire(id){const q=STAFF.find(q=>q.id==id),l=S.st[id],c=q.cost[l];if(c==null||S.cash<c||S.lv<q.lvl[l])return;S.cash-=c;S.st[id]++;S.on[id]=1;S.pd[id]=60;delete S.un[id];gain(60*(l+1));say(l?`${q.name} is now ${q.lv[l].toLowerCase()}`:`${q.name} hired`);ding(4)},
- shift(id){S.on[id]=S.on[id]?0:1},
- pay(id){const w=wage(STAFF.find(q=>q.id==id));if(!S.un[id]||S.cash<w)return;S.cash-=w;S.pd[id]=60;delete S.un[id];say('Wages paid. Back to work.');ding(2)},
- fix(id){const c=fixCost(id);if(!S.br[id]||S.cash<c)return;S.cash-=c;delete S.br[id];gain(10);say('Repaired');ding(2)},
- treat(i){const o=all().find(o=>o.id==i);if(!o?.sick)return;const c=cureCost(o);if(S.cash<c)return;S.cash-=c;delete o.sick;gain(10);say(`${SP[o.sp].name}: treated and recovering`);ding(2)}
+  earn(o.pay);S.n.order++;gain(20+o.w.reduce((a,[p,q])=>a+XPH[p]*q,0));S.orders.splice(i,1,mkOrder());if(quiet)pop(W*.5,H*.2,`Order ${fmt(o.pay)}`);else{say(`Order filled: ${fmt(o.pay)}`);sfx('order')}},
+ pass(i){sfx('tap');S.orders.splice(i,1,mkOrder())},
+ up(id){const q=GEAR.find(q=>q.id==id),b=q.lv.length>2?1:0,c=q.cost[S.g[id]-b];if(c==null||S.cash<c||S.lv<(LV[id]||1))return;S.cash-=c;S.g[id]++;delete S.br[id];S.n.up++;gain(25*(S.g[id]+1));say(`${q.name}: ${q.lv[S.g[id]-b].toLowerCase()}`);sfx('upgrade');if(id=='tank')layout()},
+ hire(id){const q=STAFF.find(q=>q.id==id),l=S.st[id],c=q.cost[l];if(c==null||S.cash<c||S.lv<q.lvl[l])return;S.cash-=c;S.st[id]++;S.on[id]=1;S.pd[id]=60;delete S.un[id];gain(60*(l+1));say(l?`${q.name} is now ${q.lv[l].toLowerCase()}`:`${q.name} hired`);sfx('hire')},
+ shift(id){sfx('tap');S.on[id]=S.on[id]?0:1},
+ pay(id){const w=wage(STAFF.find(q=>q.id==id));if(!S.un[id]||S.cash<w)return;S.cash-=w;S.pd[id]=60;delete S.un[id];say('Wages paid. Back to work.');sfx('sell')},
+ fix(id){const c=fixCost(id);if(!S.br[id]||S.cash<c)return;S.cash-=c;delete S.br[id];gain(10);say('Repaired');sfx('fix')},
+ treat(i){const o=all().find(o=>o.id==i);if(!o?.sick)return;const c=cureCost(o);if(S.cash<c)return;S.cash-=c;delete o.sick;gain(10);say(`${SP[o.sp].name}: treated and recovering`);sfx('heal')}
 };
-const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+45);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});ding(1)},
- change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+45);ding(1)},
- dose(){if(S.cash<dcost()||S.min>=99)return;S.cash-=dcost();S.min=Math.min(100,S.min+45);ding(1)}};
+const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+45);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});sfx('feed')},
+ change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+45);sfx('water')},
+ dose(){if(S.cash<dcost()||S.min>=99)return;S.cash-=dcost();S.min=Math.min(100,S.min+45);sfx('dose')}};
 /* ---------- Prize machine: free spins only ---------- */
 // chances are percentages and add up to 100; cash prizes grow with player level
 const LUCK=.0025,LUCKSTAFF=.0008,LUCKGAP=600; // bonus spin chance per harvest, per staff harvest, and seconds between finds
@@ -366,7 +366,7 @@ const PRIZES=[
  {id:'pearl',p:2,t:()=>`Jackpot: ${fmt(lots(250))}`,go(){S.cash+=lots(250)}}];
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const spinsLeft=()=>S.spins+(S.day!=today()?1:0);
-function lucky(){if(away||S.luck>0||S.spins>=9||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');ding(4)},50)}
+function lucky(){if(away||S.luck>0||S.spins>=9||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');sfx('lucky')},50)}
 function draw1(){let r=Math.random()*100;for(const p of PRIZES)if((r-=p.p)<0)return p;return PRIZES[0]}
 const SYM=PRIZES.slice(1).map(p=>p.id);
 function reel3(id){if(id!='mix')return[id,id,id];const r=[any(SYM),any(SYM),any(SYM)];if(r[0]==r[1]&&r[1]==r[2])r[2]=SYM[(SYM.indexOf(r[2])+1)%SYM.length];return r}
@@ -376,16 +376,57 @@ function slotUi(){const n=spinsLeft();$('left').textContent=S.day!=today()?`Your
  $('odds').innerHTML=PRIZES.slice(1).concat(PRIZES[0]).map(p=>`<li>${p.id=='mix'?'<span></span>':`<img alt="" src="${sym(p.id)}">`}<span>${p.t()}</span><span>${p.p}%</span></li>`).join('')}
 function pull(){if(spinning||!spinsLeft())return;if(S.day!=today())S.day=today();else S.spins--;
  // the prize is banked and saved at once, so closing the page mid-spin cannot lose it
- const p=draw1(),text=p.t();spinning=1;shown=S.cash;slotUi();p.go();save();$('won').textContent='';showReels(reel3(p.id),!calm.matches);ding(1);
- setTimeout(()=>{spinning=0;shown=null;$('won').textContent=p.id=='mix'||p.id=='pearl'?text:`You won ${text[0].toLowerCase()+text.slice(1)}`;if(!$('slot').open)say(`Prize machine: ${text}`);ding(p.id=='mix'?2:4);slotUi();render()},calm.matches?50:2500)}
+ const p=draw1(),text=p.t();spinning=1;shown=S.cash;slotUi();p.go();save();$('won').textContent='';showReels(reel3(p.id),!calm.matches);if(!calm.matches)sfx('reels');
+ setTimeout(()=>{spinning=0;shown=null;$('won').textContent=p.id=='mix'||p.id=='pearl'?text:`You won ${text[0].toLowerCase()+text.slice(1)}`;if(!$('slot').open)say(`Prize machine: ${text}`);sfx(p.id=='mix'?'small':p.id=='pearl'?'jackpot':'win');slotUi();render()},calm.matches?50:2500)}
 const spare=()=>S.fish.filter(ripe);
 
 /* ---------- Sound (synthesized) and messages ---------- */
 let AC=null,sound=true,tt;
 try{sound=localStorage.getItem(KEY+'-s')!='0'}catch{}
-function ding(n){if(!sound)return;try{AC??=new (window.AudioContext||window.webkitAudioContext)();AC.resume();
- const notes={1:[330],2:[440,587],3:[587,784],4:[523,659,784,1047],5:[330,247]}[n];
- notes.forEach((f,i)=>{const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+i*.08;o.type='sine';o.frequency.setValueAtTime(f*.85,t);o.frequency.exponentialRampToValueAtTime(f,t+.05);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.25);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+.27)})}catch{}}
+let OUT=null,NB=null,woke=0;const lastS={};
+// browsers only allow sound after a tap or key press, so the audio starts there
+function wake(){woke=Date.now();if(!sound)return;try{if(!AC){AC=new (window.AudioContext||window.webkitAudioContext)();wire()}if(AC.state!='running')AC.resume()}catch{}}
+function wire(){const c=AC.createDynamicsCompressor();c.threshold.value=-14;OUT=AC.createGain();OUT.gain.value=.9;OUT.connect(c).connect(AC.destination);
+ if(!NB){NB=AC.createBuffer(1,AC.sampleRate,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}}
+for(const e of['click','keydown'])addEventListener(e,wake,true);
+function env(t,d,v,a){const g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+d);g.connect(OUT);return g}
+// a note that slides from one pitch to another, and a burst of filtered noise that does the same
+function tone(t,f,f2,d,v,type='sine'){const o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);o.connect(env(t,d,v,.008));o.start(t);o.stop(t+d+.02)}
+function hiss(t,f,f2,d,v,q=1,a=.01){const s=AC.createBufferSource(),b=AC.createBiquadFilter();s.buffer=NB;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+d);s.connect(b).connect(env(t,d,v,a));s.start(t,Math.random()*.9);s.stop(t+d+.02)}
+const bub=(t,f,v)=>tone(t,f,f*1.9,.09,v),bell=(t,f,v,d=.5)=>{tone(t,f,f,d,v);tone(t,f*2.76,f*2.76,d*.5,v*.3)};
+const run=(t,l,gap,v,d)=>l.forEach((f,i)=>bell(t+i*gap,f,v,d));
+const SFX={
+ tap(t){bub(t,520,.22)},
+ open(t){bub(t,340,.22);bub(t+.06,520,.2)},
+ close(t){tone(t,620,330,.1,.24)},
+ no(t){tone(t,190,170,.11,.16,'triangle');tone(t+.13,150,130,.15,.16,'triangle')},
+ plant(t){tone(t,260,90,.14,.3);hiss(t,900,300,.12,.16);bub(t+.13,420,.12)},
+ splash(t){hiss(t,500,2600,.12,.3,.7);hiss(t+.08,2200,500,.38,.22,.7);[.2,.28,.38].forEach((x,i)=>bub(t+x,380+i*140,.1))},
+ net(t){hiss(t,400,3000,.16,.26,1.2,.06);hiss(t+.14,2400,600,.25,.18,.8);bub(t+.24,560,.13);bub(t+.32,760,.1)},
+ snip(t){for(const x of[0,.09]){hiss(t+x,5200,3400,.035,.45,2,.002);tone(t+x,2300,1500,.03,.06,'square')}bell(t+.17,880,.1,.25)},
+ crunch(t){for(let i=0;i<5;i++)hiss(t+i*.045,1500-i*180,500,.05,.35,1.5,.003);tone(t+.2,160,70,.16,.25)},
+ feed(t){for(let i=0;i<9;i++)hiss(t+i*.04+Math.random()*.02,6500,4200,.035,.2,3,.003);[.42,.5,.6].forEach((x,i)=>bub(t+x,480+i*110,.1))},
+ water(t){hiss(t,500,1300,.85,.24,.8,.15);for(let i=0;i<8;i++)bub(t+.08+i*.09,260+Math.random()*380,.09)},
+ dose(t){[620,760,930].forEach((f,i)=>bub(t+i*.14,f,.17))},
+ sell(t){[1320,1760].forEach((f,i)=>bell(t+i*.07,f,.14,.35));hiss(t,7000,5000,.05,.12,3)},
+ order(t){run(t,[784,988,1319],.09,.13,.45);bell(t+.32,1760,.12,.4);bell(t+.39,2093,.1,.5)},
+ upgrade(t){tone(t,220,660,.28,.12,'triangle');run(t+.2,[659,880,1109],.08,.13,.5)},
+ hire(t){run(t,[587,740],.12,.15,.35);bell(t+.24,880,.15,.6)},
+ fix(t){for(let i=0;i<5;i++)hiss(t+i*.055,2600,1900,.025,.45,4,.002);tone(t+.31,740,740,.05,.1,'square');bell(t+.31,990,.14,.4)},
+ heal(t){run(t,[523,659,784],.1,.12,.6);[.05,.18,.3].forEach((x,i)=>bub(t+x,700+i*150,.05))},
+ young(t){[700,880,1050,1250].forEach((f,i)=>bub(t+i*.08,f,.07))},
+ alarm(t){for(const x of[0,.32]){tone(t+x,660,660,.13,.13,'triangle');tone(t+x+.14,495,495,.15,.13,'triangle')}},
+ lost(t){[392,349,294,220].forEach((f,i)=>tone(t+i*.2,f,f*.97,.32,.15,'triangle'))},
+ level(t){run(t,[523,659,784,1047],.1,.15,.5);[1047,1319,1568].forEach(f=>bell(t+.45,f,.1,1.1))},
+ goal(t){run(t,[659,784,1047],.11,.14,.6)},
+ lucky(t){run(t,[1047,1319,1568,2093,2637],.06,.09,.5)},
+ reels(t){hiss(t,900,1600,.12,.25);let x=.1,g=.05;while(x<2.3){tone(t+x,1500,1100,.02,.05,'square');x+=g;g*=1.05}for(const x of[1.3,1.85,2.4]){tone(t+x,190,90,.1,.3);hiss(t+x,1800,900,.04,.25,2)}},
+ small(t){run(t,[659,784],.1,.13,.35)},
+ win(t){run(t,[784,988,1175,1568],.09,.14,.5);[.42,.5,.58].forEach(x=>bell(t+x,2093,.09,.3))},
+ jackpot(t){for(let r=0;r<3;r++)run(t+r*.36,[784,988,1175,1568].map(f=>f*(1+r*.122)),.085,.13,.5);for(let i=0;i<16;i++)bell(t+1.1+i*.06,1760+Math.random()*1200,.07,.25)},
+ bubbles(t){const n=2+Math.random()*4|0;for(let i=0;i<n;i++)bub(t+i*(.09+Math.random()*.08),240+Math.random()*330,.035)}};
+function sfx(k){if(!sound||!AC||away||document.hidden||(AC.state!='running'&&Date.now()-woke>800))return;try{const t=AC.currentTime+.01;if(t-(lastS[k]??-1)<.08)return;lastS[k]=t;SFX[k](t)}catch{}}
+(function drift(){setTimeout(()=>{sfx('bubbles');drift()},5000+Math.random()*9000)})();
 function say(m){$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
 
 /* ---------- Drawing ---------- */
@@ -593,25 +634,25 @@ const go=t=>{tab=t;last='';$('panel-h').textContent=MENU.find(m=>m[0]==t)[1];mar
 const shut=()=>{const was=tab;tab=null;target=null;mark1();render();if(was&&$('panel').contains(document.activeElement)||document.activeElement==document.body)$('t-'+(was||'buy')).focus({preventScroll:true})};
 
 /* ---------- Input, saving and the clock ---------- */
-$('menu').onclick=e=>{const b=e.target.closest('[data-tab]');if(b)b.dataset.tab==tab?shut():go(b.dataset.tab)};
-$('shutmenu').onclick=shut;addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!$('slot').open)shut()});
+$('menu').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const same=b.dataset.tab==tab;sfx(same?'close':'open');same?shut():go(b.dataset.tab)};
+$('shutmenu').onclick=()=>{sfx('close');shut()};addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!$('slot').open){sfx('close');shut()}});
 $('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset,aimed=target!=null;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();if(a=='buy'&&aimed&&target==null)shut();render();save()};
-$('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();$('slot').showModal()};
-$('pull').onclick=pull;$('shut').onclick=()=>$('slot').close();
+$('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();sfx('open');$('slot').showModal()};
+$('pull').onclick=pull;$('shut').onclick=()=>{sfx('close');$('slot').close()};
 for(const k in care3)$(k).onclick=()=>{care3[k]();render()};
-$('fragall').onclick=()=>{S.corals.filter(ripe).forEach(c=>act.frag(c.id,1));ding(2);render()};
-$('catchall').onclick=()=>{spare().forEach(f=>act.net(f.id,1));ding(2);render()};
-$('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-s',sound?'1':'0')}catch{}sndl();ding(2)};
+$('fragall').onclick=()=>{S.corals.filter(ripe).forEach(c=>act.frag(c.id,1));sfx('snip');render()};
+$('catchall').onclick=()=>{spare().forEach(f=>act.net(f.id,1));sfx('net');render()};
+$('snd').onclick=()=>{sound=!sound;try{localStorage.setItem(KEY+'-s',sound?'1':'0')}catch{}if(OUT)OUT.gain.value=sound?.9:0;sndl();wake();sfx('small')};
 const sndl=()=>{$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound)};sndl();
 cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  let best=null,m=1e9;slots.forEach((s,i)=>{const d=Math.hypot(s.x-x,(s.y-s.s*.4-y));if(d<Math.max(s.s*.72,48)&&d<m){m=d;best=i}});
  const c=best!=null&&S.corals.find(c=>c.slot==best);
  let hit=null,fm=1e9;for(const f of S.fish){const p=pos.get(f.id);if(!p)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<Math.max(p.L*.55,30)&&d<fm){fm=d;hit=f}}
- const ill=o=>say(`${SP[o.sp].name} is sick. Treatment costs ${fmt(cureCost(o))}.`);
- if(!hit&&!(c&&c.g>=1))for(const q of S.pairs)for(const z of'ab'){const p=pos.get(q.id+z);if(p&&Math.hypot(p.x-x,p.y-y)<Math.max(p.L*.5,30)){q.sick?ill(q):say(`${SP[q.sp].name} pair: ${q.b>=1?'young are waiting for space':`next young in about ${dur((1-q.b)*batch(SP[q.sp])/rate('f'))}`}`);return render()}}
- if(hit?.sick)ill(hit);else if(c?.sick&&!hit)ill(c);else if(hit&&!(c&&c.g>=1&&m<fm)){hit.g>=1?act.net(hit.id):say(`${SP[hit.sp].name}: ${Math.floor(hit.g*100)}% grown`)}
- else if(c)c.g>=1?act.frag(c.id):say(`${nm(c.sp,c.rare)}: ${Math.floor(c.g*100)}% grown`);
- else if(best!=null){target=best;go('buy');say('Pick a coral to plant on this ledge')}
+ const ill=o=>sfx('tap')||say(`${SP[o.sp].name} is sick. Treatment costs ${fmt(cureCost(o))}.`);
+ if(!hit&&!(c&&c.g>=1))for(const q of S.pairs)for(const z of'ab'){const p=pos.get(q.id+z);if(p&&Math.hypot(p.x-x,p.y-y)<Math.max(p.L*.5,30)){q.sick?ill(q):sfx('tap')||say(`${SP[q.sp].name} pair: ${q.b>=1?'young are waiting for space':`next young in about ${dur((1-q.b)*batch(SP[q.sp])/rate('f'))}`}`);return render()}}
+ if(hit?.sick)ill(hit);else if(c?.sick&&!hit)ill(c);else if(hit&&!(c&&c.g>=1&&m<fm)){hit.g>=1?act.net(hit.id):sfx('tap')||say(`${SP[hit.sp].name}: ${Math.floor(hit.g*100)}% grown`)}
+ else if(c)c.g>=1?act.frag(c.id):sfx('tap')||say(`${nm(c.sp,c.rare)}: ${Math.floor(c.g*100)}% grown`);
+ else if(best!=null){target=best;sfx('open');go('buy');say('Pick a coral to plant on this ledge')}
  render()};
 function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 function catchUp(sec){const e0=S.n.earn,l0=S.lv,had=S.corals.filter(ripe).length+S.fish.filter(ripe).length;away=1;for(let t=Math.min(sec,14400);t>0;t-=2)step(Math.min(2,t));away=null;
