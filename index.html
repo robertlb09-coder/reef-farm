@@ -75,7 +75,7 @@ canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:
 #lvup{position:absolute;left:50%;top:16%;transform:translateX(-50%);width:min(88%,380px);background:#fffaf0;color:#0c2b3a;border:4px solid #ffe27a;border-radius:18px;padding:14px 18px;text-align:center;font-weight:700;pointer-events:none;z-index:2}
 #lvup[hidden]{display:none}#lvup strong{display:block;font:400 30px/1.1 "Lilita One",Nunito,sans-serif;color:#c93522}
 .row.lock img{filter:grayscale(1) brightness(.6)}
-#menu #spin.on span{box-shadow:inset 0 0 0 3px #ffe27a,0 0 16px 4px #ffe27acc}@media(min-width:641px){body.menu #spin{visibility:hidden}}
+#menu #spin.on span{box-shadow:inset 0 0 0 3px #ffe27a,0 0 16px 4px #ffe27acc}@media(min-width:641px){body.menu #spin,body.menu #match{visibility:hidden}}
 dialog{border:0;padding:0;background:none;width:min(94vw,460px);max-height:94vh;overflow:auto;color:#fff}
 dialog::backdrop{background:#031a28cc}
 #cab{background:linear-gradient(#e8432f,#b92a1b);border-radius:28px 28px 18px 18px;padding:18px;border:5px solid #ffe27a;text-align:center}
@@ -90,6 +90,18 @@ dialog::backdrop{background:#031a28cc}
 #odds{list-style:none;margin:14px 0 0;padding:0;text-align:left;font-size:15px}
 #odds li{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;align-items:center;padding:4px 0;border-top:1px solid #ffffff40;font-weight:700}
 #odds img{width:46px;height:36px;object-fit:contain;background:#fffaf0;border-radius:6px}
+#pz{position:relative;background:linear-gradient(#1583b5,#0b4f7d);border:5px solid #ffe27a;border-radius:24px;padding:12px;text-align:center}
+#pz h2{font-size:30px}#pz p{margin:4px 0 8px;font-weight:700}
+#m-top{display:flex;justify-content:space-between;gap:10px;font-weight:800;padding:0 4px}
+#board{position:relative;aspect-ratio:1;width:min(100%,calc(94vh - 235px));min-width:260px;margin:0 auto;background:#06304a;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+.mt{position:absolute;left:0;top:0;width:14.2857%;height:14.2857%;min-height:0;padding:0;border-radius:12px;background:none;transition:transform .17s}
+.mt:focus-visible{outline-offset:-3px}
+.mt img{position:absolute;left:4%;top:4%;width:92%;height:92%;padding:5%;object-fit:contain;background:#dff4fd;border-radius:22%;pointer-events:none;transition:transform .2s,opacity .2s}
+.mt.sel img{background:#ffe27a;transform:scale(1.06)}.mt.gone img{transform:scale(0);opacity:0}
+#m-msg{min-height:48px;display:grid;place-content:center}
+#pz .f{display:flex;gap:8px;justify-content:center}#pz .f button{flex:1}#m-new{background:#ffe27a;color:#0c2b3a}#m-shut{background:#0003;color:#fff}
+#pz #m-warn{position:absolute;left:10px;right:10px;top:8px;margin:0;background:#fff3cf;color:#0c2b3a;border-radius:10px;padding:6px}
+@media(prefers-reduced-motion:reduce){.mt,.mt img{transition:none}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0c2b3a;color:#fff;border:2px solid #ffe27a;border-radius:14px;padding:10px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:5;pointer-events:none}
 #toast:empty{display:none}
 details{color:#fff;margin-top:26px}summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
@@ -97,7 +109,7 @@ details p{max-width:68ch;margin:0 0 10px}
 details .f{display:flex;flex-wrap:wrap;gap:8px}
 details input{flex:1 1 220px;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:#fff;color:#0c2b3a}
 details button{background:#ffffff26;color:#fff}
-@media(max-width:640px){#menu{left:0;right:0;justify-content:center;gap:2px}#menu button{width:60px}#menu span{width:54px;height:54px}#menu img{width:40px;height:32px}
+@media(max-width:640px){#menu{left:0;right:0;justify-content:center;gap:0}#menu button{flex:0 1 53px;width:53px}#menu span{width:49px;height:49px}#menu img{width:36px;height:29px}
 #panel{position:fixed;inset:auto 0 0;width:auto;height:62vh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
 body.menu #toast{bottom:auto;top:12px}}
 @media(max-width:560px){canvas#tank{aspect-ratio:1/.86}.wrap{padding-top:10px}h1{flex-basis:100%}#money{flex:1}#under button{flex-basis:130px}#care div{font-size:14px}#care button{padding:4px;font-size:15px}}
@@ -126,11 +138,12 @@ body.menu #toast{bottom:auto;top:12px}}
 </section>
 </main>
 <details id="help"><summary>How to play, saving and starting over</summary>
-<p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus and the prize machine. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
+<p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus, the prize machine and the Reef match puzzle. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
 <p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. Rare colour morphs sell for three times the price.</p>
 <p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
+<p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and longer rows and chain reactions score more. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
 <p id="ios-p" hidden>To put the game on your home screen, open it in Safari, tap Share, then Add to Home Screen.</p>
@@ -141,6 +154,11 @@ body.menu #toast{bottom:auto;top:12px}}
 <div id="reels" aria-hidden="true"><div></div><div></div><div></div></div>
 <p id="won" role="status"></p><div class="f"><button id="pull">Spin</button><button id="shut">Close</button></div>
 <ul id="odds" aria-label="Prizes and chances"></ul></div></dialog>
+<dialog id="m3" aria-labelledby="m-h"><div id="pz"><h2 id="m-h">Reef match</h2>
+<div id="m-top"><span id="m-mv"></span><span id="m-sc"></span></div>
+<p id="m-xp"></p><p id="m-warn" hidden>Your tank needs help</p>
+<div id="board" role="group" aria-label="Puzzle board, 7 by 7"></div>
+<p id="m-msg" role="status"></p><div class="f"><button id="m-new" hidden>Play again</button><button id="m-shut">Close</button></div></div></dialog>
 <div id="toast" role="status"></div>
 <script>
 /* ---------- Game data: change numbers here to rebalance ---------- */
@@ -215,7 +233,7 @@ const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=5+4*i);FISH.forEach((s,i)=>XPH[s.id
 
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1,feeder:0,doser:0,awc:0},
+const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,m3:null,best:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1,feeder:0,doser:0,awc:0},
  corals:[{id:1,sp:'zoa',slot:0,g:.85,rare:0}],fish:[{id:2,sp:'chromis',g:.5}],pairs:[{id:3,sp:'chromis',b:.3}],hold:{},mk:{},orders:[],goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
@@ -229,6 +247,7 @@ function clean(o){ // accept only known ids and finite numbers from a save
  for(const q of GEAR)s.g[q.id]=Math.floor(num(o.g?.[q.id],s.g[q.id],q.lv.length>2?1:0,q.lv.length>2?5:1));
  for(const k in s.n)s.n[k]=num(o.n?.[k],0);
  s.ev=num(o.ev,240,0,400);s.spins=Math.floor(num(o.spins,0,0,9));s.luck=num(o.luck,0,0,600);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(o.day))s.day=o.day;for(const k in FAIL)if(o.br?.[k]&&s.g[k])s.br[k]=1;
+ s.best=Math.floor(num(o.best,0));const m=o.m3;if(Array.isArray(m?.b)&&m.b.length==49&&m.b.every(v=>Number.isInteger(v)&&v>=0&&v<6)&&m.mv>0)s.m3={b:[...m.b],mv:Math.floor(num(m.mv,20,1,20)),sc:Math.floor(num(m.sc,0,0,1e5))};
  let id=1;const used=new Set();
  s.corals=(Array.isArray(o.corals)?o.corals:[]).filter(c=>SP[c?.sp]?.k=='c'&&Number.isInteger(c.slot)&&c.slot>=0&&c.slot<SLOTS[s.g.tank-1]&&!used.has(c.slot)&&used.add(c.slot)).map(c=>({id:id++,sp:c.sp,slot:c.slot,g:num(c.g,0,0,1),rare:c.rare?1:0,...(c.sick?{sick:num(c.sick,180,1,180)}:{})}));
  s.fish=(Array.isArray(o.fish)?o.fish:[]).filter(f=>SP[f?.sp]?.k=='f').slice(0,FCAP[s.g.tank-1]).map(f=>({id:id++,sp:f.sp,g:num(f.g,0,0,1),...(f.sick?{sick:num(f.sick,180,1,180)}:{})}));
@@ -421,11 +440,12 @@ const SFX={
  goal(t){run(t,[659,784,1047],.11,.14,.6)},
  lucky(t){run(t,[1047,1319,1568,2093,2637],.06,.09,.5)},
  reels(t){hiss(t,900,1600,.12,.25);let x=.1,g=.05;while(x<2.3){tone(t+x,1500,1100,.02,.05,'square');x+=g;g*=1.05}for(const x of[1.3,1.85,2.4]){tone(t+x,190,90,.1,.3);hiss(t+x,1800,900,.04,.25,2)}},
+ match(t,n=1){const f=523*2**(Math.min(n-1,8)/6);bub(t,f*.7,.2);bub(t+.05,f*.9,.18);bell(t+.08,f,.14,.35);bell(t+.14,f*1.5,.1,.35)},
  small(t){run(t,[659,784],.1,.13,.35)},
  win(t){run(t,[784,988,1175,1568],.09,.14,.5);[.42,.5,.58].forEach(x=>bell(t+x,2093,.09,.3))},
  jackpot(t){for(let r=0;r<3;r++)run(t+r*.36,[784,988,1175,1568].map(f=>f*(1+r*.122)),.085,.13,.5);for(let i=0;i<16;i++)bell(t+1.1+i*.06,1760+Math.random()*1200,.07,.25)},
  bubbles(t){const n=2+Math.random()*4|0;for(let i=0;i<n;i++)bub(t+i*(.09+Math.random()*.08),240+Math.random()*330,.035)}};
-function sfx(k){if(!sound||!AC||away||document.hidden||(AC.state!='running'&&Date.now()-woke>800))return;try{const t=AC.currentTime+.01;if(t-(lastS[k]??-1)<.08)return;lastS[k]=t;SFX[k](t)}catch{}}
+function sfx(k,v){if(!sound||!AC||away||document.hidden||(AC.state!='running'&&Date.now()-woke>800))return;try{const t=AC.currentTime+.01;if(t-(lastS[k]??-1)<.08)return;lastS[k]=t;SFX[k](t,v)}catch{}}
 (function drift(){setTimeout(()=>{sfx('bubbles');drift()},5000+Math.random()*9000)})();
 function say(m){$('toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('toast').textContent='',2600)}
 
@@ -510,6 +530,11 @@ function sym(id){if(syms[id])return syms[id];const a=document.createElement('can
  else if(id=='kit'){rnd(c,-22,-60,44,26,8,'#7a1c10');rnd(c,-13,-52,26,18,4,'#fffaf0');rnd(c,-66,-42,132,98,14,'#b92a1b');rnd(c,-66,-42,132,84,14,'#e8432f');el(c,0,2,34,34,'#fff');rnd(c,-7,-20,14,44,3,'#1a9c78');rnd(c,-22,-5,44,14,3,'#1a9c78')}
  else if(id=='pearl'){const shell=(y,f,g,d)=>{c.fillStyle=f;c.beginPath();c.moveTo(-70,y);c.bezierCurveTo(-66,y+d*74,66,y+d*74,70,y);c.fill();for(let i=-2;i<3;i++)ln(c,[i*7,y,i*22,y+d*44],g,4)};shell(4,'#a56bd0','#d9b0f0',-1);el(c,0,6,70,14,'#5a2a80');shell(8,'#8a4fb8','#c79be6',1);el(c,0,-4,25,25,'#fffdf5');el(c,5,2,18,17,'#f3e3ef');el(c,-8,-12,8,6,'#fff')}
  else if(id=='bag'){c.strokeStyle='#7a1c10';c.lineWidth=9;c.beginPath();c.arc(0,-26,24,Math.PI,T);c.stroke();rnd(c,-52,-28,104,96,12,'#b92a1b');rnd(c,-52,-28,104,84,12,'#e8432f');c.save();c.translate(0,46);c.scale(.62,.62);DRAW.nest(c,100,0,rng(7),['#fff3dc','#fff3dc','#ffe27a']);c.restore()}
+ else if(id=='btang')fish(c,'btang',132,.3);
+ else if(id=='kelp'){for(const[x,h,k]of[[-34,92,-1],[34,84,1],[0,122,1]]){c.strokeStyle='#14713f';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x,62);c.quadraticCurveTo(x+k*22,62-h/2,x,62-h);c.stroke();for(let i=0;i<4;i++){const y=48-i*h/4.4;el(c,x-13,y,16,8,i%2?'#35b862':'#23994f',.5);el(c,x+13,y-7,16,8,i%2?'#23994f':'#4fd07a',-.5)}}}
+ else if(id=='snail'){el(c,4,50,66,13,'#c98a5a');el(c,-52,34,15,22,'#e0a878',-.3);for(const x of[-62,-46]){ln(c,[x+4,22,x,-2],'#e0a878',6);el(c,x,-4,6,6,'#17323f')}el(c,14,2,50,46,'#8a5a00');el(c,14,-2,48,44,'#ffcf33');c.strokeStyle='#b87a00';c.lineWidth=8;c.lineCap='round';c.beginPath();for(let a=0;a<14;a+=.2){const r=3+a*2.4;c.lineTo(16+Math.cos(a)*r,-2+Math.sin(a)*r)}c.stroke()}
+ else if(id=='crab'){for(const k of[-1,1]){for(let i=0;i<3;i++)ln(c,[k*38,20+i*9,k*66,14+i*19],'#a3123c',8);ln(c,[k*40,4,k*60,-22],'#a3123c',11);el(c,k*62,-36,21,19,'#e5325a');c.fillStyle='#dff4fd';c.beginPath();c.moveTo(k*60,-36);c.lineTo(k*54,-62);c.lineTo(k*72,-62);c.fill();ln(c,[k*14,-10,k*16,-32],'#a3123c',6);el(c,k*16,-36,9,9,'#fff');el(c,k*16,-36,5,5,'#17232b')}el(c,0,20,50,35,'#a3123c');el(c,0,14,50,32,'#e5325a');el(c,-16,4,16,7,'#ff7f9a',-.3);c.strokeStyle='#7a0c2c';c.lineWidth=5;c.beginPath();c.arc(0,16,14,.4,Math.PI-.4);c.stroke()}
+ else if(id=='match'){for(const[x,y,f,g]of[[-36,-32,'#ff8a3c','#ffd0a8'],[36,-32,'#35c98a','#c8ffdf'],[-36,36,'#a56bd0','#ecd6fa'],[36,36,'#ff8a3c','#ffd0a8']]){rnd(c,x-31,y-27,62,62,14,'#06304a');rnd(c,x-31,y-31,62,62,14,f);el(c,x,y,17,17,g)}}
  else if(id=='slot'){rnd(c,48,-34,10,50,5,'#8fa2ac');el(c,53,-38,13,13,'#ffe27a');rnd(c,-58,-62,102,128,18,'#8f1f12');rnd(c,-58,-62,102,118,18,'#e8432f');rnd(c,-46,-52,78,18,9,'#ffe27a');rnd(c,-48,-26,82,46,8,'#17232b');for(const[i,f]of[[0,'#ff8a3c'],[1,'#35c98a'],[2,'#f2b91d']]){rnd(c,-43+i*25,-21,22,36,4,'#fffaf0');el(c,-32+i*25,-3,8,8,f)}rnd(c,-34,30,54,14,7,'#8f1f12')}
  else if(id=='cog'){for(const[f,y]of[['#5d6f7a',5],['#dce7ec',0]]){c.fillStyle=f;for(let i=0;i<8;i++){c.save();c.translate(0,y);c.rotate(i/8*T);c.beginPath();c.roundRect(-13,-66,26,34,5);c.fill();c.restore()}el(c,0,y,48,48,f)}el(c,0,0,34,34,'#8fa2ac');el(c,0,0,20,20,'#17323f')}
  else if(id=='clown')fish(c,'clown',128,.3);
@@ -616,11 +641,11 @@ function alerts(){const h=Object.keys(S.br).map(k=>`<div><span><strong>${FAIL[k]
  for(const e of $('alerts').querySelectorAll('[data-t]')){const o=all().find(o=>o.id==e.dataset.t);if(o)e.textContent=o.b!==undefined?'Not breeding until treated.':`${dur(o.sick)} left to treat it.`}}
 let last='';
 const MENU=[['buy','Buy','bag'],['tank','In tank','clown'],['sell','Sell','coin'],['gear','Gear','cog']];
-$('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" aria-controls="panel" aria-expanded="false"><span><img alt="" src="${sym(i)}"></span>${n}<b id="n-${k}"></b></button>`).join('')+`<button id="spin" aria-haspopup="dialog"><span><img alt="" src="${sym('slot')}"></span>Prize<b id="n-spin"></b></button>`;
+$('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" aria-controls="panel" aria-expanded="false"><span><img alt="" src="${sym(i)}"></span>${n}<b id="n-${k}"></b></button>`).join('')+`<button id="spin" aria-haspopup="dialog"><span><img alt="" src="${sym('slot')}"></span>Prize<b id="n-spin"></b></button><button id="match" aria-haspopup="dialog"><span><img alt="" src="${sym('match')}"></span>Match</button>`;
 function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tank'){for(const[k,a]of[['c',S.corals],['f',S.fish]])for(const o of a){const b=$('list').querySelector(`[data-p="${k+o.id}"]`),p=$('list').querySelector(`[data-s="${k+o.id}"]`);if(b)b.style.width=o.g*100+'%';if(p){const left=(1-o.g)*SP[o.sp].time/rate(k);p.textContent=o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?(k=='c'?'Ready to frag':'Adult'):`About ${dur(left)} left`}}}
  if(tab=='tank')for(const o of S.pairs){const b=$('list').querySelector(`[data-p="p${o.id}"]`),p=$('list').querySelector(`[data-s="p${o.id}"]`);if(b)b.style.width=o.b*100+'%';if(p)p.textContent=o.sick?'Sick, not breeding until treated':o.b>=1?'Young are ready, waiting for space':`Next young in about ${dur((1-o.b)*batch(SP[o.sp])/rate('f'))}`}
- alerts();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
+ alerts();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
  const top=S.lv>=MAXLV,nx=top?[]:newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=(top?100:S.xp/need(S.lv)*100)+'%';$('xpn').textContent=top?'Top level':`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=top?'You have unlocked everything.':nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays a ${fmt(20*(S.lv+1)**2)} bonus`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
@@ -633,9 +658,51 @@ function mark1(){for(const b of $('menu').querySelectorAll('[data-tab]'))b.setAt
 const go=t=>{tab=t;last='';$('panel-h').textContent=MENU.find(m=>m[0]==t)[1];mark1();render();$('list').scrollTop=0};
 const shut=()=>{const was=tab;tab=null;target=null;mark1();render();if(was&&$('panel').contains(document.activeElement)||document.activeElement==document.body)$('t-'+(was||'buy')).focus({preventScroll:true})};
 
+/* ---------- Reef match: a swap-three puzzle that pays XP ---------- */
+const MT=[['clown','Clownfish'],['btang','Blue tang'],['pearl','Clam'],['snail','Snail'],['kelp','Kelp'],['crab','Crab']],MN=7,MOVES=20;
+const MREF=1300,MPAY=.06,MCAP=.12; // a round scoring MREF pays MPAY of the XP for the next level, up to MCAP
+let mb=null,mel=[],mmv=0,msc=0,mbusy=0,msel=-1,mfor=null,mfoc=24;
+const mrnd=()=>Math.random()*MT.length|0,nap=ms=>new Promise(r=>setTimeout(r,calm.matches?ms/3:ms));
+function mruns(b){const r=[];for(let l=0;l<MN*2;l++){let s=[];for(let k=0;k<=MN;k++){const i=k<MN?(l<MN?l*MN+k:k*MN+l-MN):-1;if(s.length&&i>=0&&b[i]==b[s[0]])s.push(i);else{if(s.length>2)r.push(s);s=i>=0?[i]:[]}}}return r}
+const mpts=(r,chain)=>r.reduce((a,s)=>a+s.length*10+(s.length-3)*20,0)*chain;
+const mswap=(a,i,j)=>{[a[i],a[j]]=[a[j],a[i]]};
+function mmoves(b){const out=[];for(let i=0;i<b.length;i++)for(const j of[i%MN<MN-1?i+1:-1,i+MN<b.length?i+MN:-1])if(j>0){mswap(b,i,j);const r=mruns(b);mswap(b,i,j);if(r.length)out.push([i,j,mpts(r,1)])}return out}
+function mfresh(){let b;do b=[...Array(MN*MN)].map(mrnd);while(mruns(b).length||!mmoves(b).length);return b}
+// everything above a gap falls; new items start above the board. from[i] is where the item now at i came from
+function mdrop(b,gone){const nb=[],from=[];for(let x=0;x<MN;x++){let w=MN-1;for(let y=MN-1;y>=0;y--)if(!gone.has(y*MN+x)){nb[w*MN+x]=b[y*MN+x];from[w*MN+x]=y*MN+x;w--}
+ for(let y=w;y>=0;y--){nb[y*MN+x]=mrnd();from[y*MN+x]=(y-w-1)*MN+x}}return[nb,from]}
+const mfrac=sc=>clamp(sc/MREF*MPAY,0,MCAP),mworth=sc=>S.lv>=MAXLV?fmt(lots(40*sc/MREF)):`${Math.round(need(S.lv)*mfrac(sc))} XP`;
+const mput=(e,i)=>e.style.transform=`translate(${(i%MN+MN)%MN*100}%,${Math.floor(i/MN)*100}%)`;
+function mskin(e,k){e.firstChild.src=sym(MT[k][0]);e.classList.remove('gone')}
+function mplace(){mel.forEach((e,i)=>{mput(e,i);e.dataset.i=i;e.tabIndex=i==mfoc?0:-1;e.classList.toggle('sel',i==msel);e.setAttribute('aria-pressed',i==msel);e.setAttribute('aria-label',`${MT[mb[i]][1]}, row ${Math.floor(i/MN)+1}, column ${i%MN+1}`)})}
+function mdraw(){if(!mel.length){$('board').innerHTML='<button class="mt"><img alt="" draggable="false"></button>'.repeat(MN*MN);mel=[...$('board').children]}mel.forEach((e,i)=>mskin(e,mb[i]));mplace()}
+function mui(){$('m-mv').textContent=`${mmv} swap${mmv==1?'':'s'} left`;$('m-sc').textContent=`Score ${msc.toLocaleString('en-US')}`;$('m-xp').textContent=mmv?`Worth ${mworth(msc)} so far`:`Best score ${S.best.toLocaleString('en-US')}`;$('m-new').hidden=mmv>0||mbusy}
+function mbegin(){const m=S.m3;mb=m?[...m.b]:mfresh();mmv=m?m.mv:MOVES;msc=m?m.sc:0;mfor=S;msel=-1;mdraw();$('m-msg').textContent=m?'Welcome back to your round.':'Swipe an item to line up three in a row.';mui()}
+async function mgo(i,j){if(mbusy||mmv<1)return;mbusy=1;msel=-1;const own=S,sw=()=>{mswap(mb,i,j);mswap(mel,i,j);mplace()};sw();sfx('tap');await nap(180);
+ let r=mruns(mb);if(!r.length){sw();sfx('no');$('m-msg').textContent='No match there, so that swap was free.';await nap(180);mbusy=0;return}
+ const kb=mel.includes(document.activeElement);mfoc=j;mmv--;let chain=0,sum=0;
+ while(r.length){chain++;const p=mpts(r,chain),gone=new Set(r.flat());msc+=p;sum+=p;gone.forEach(k=>mel[k].classList.add('gone'));sfx('match',chain);mui();$('m-msg').textContent=chain>1?`Chain of ${chain}! +${sum}`:`+${sum}`;await nap(230);
+  const[nb,from]=mdrop(mb,gone),free=[...gone].map(k=>mel[k]),ne=[];from.forEach((f,k)=>{if(f>=0)ne[k]=mel[f];else{const e=ne[k]=free.pop();e.style.transition='none';mskin(e,nb[k]);mput(e,f)}});
+  void $('board').offsetHeight;mel=ne;mb=nb;mel.forEach(e=>e.style.transition='');mplace();await nap(260);r=mruns(mb)}
+ if(mmv&&!mmoves(mb).length){mb=mfresh();mdraw();$('m-msg').textContent='No matches were left, so the board was shuffled.'}
+ mbusy=0;if(S!==own){mb=null;return}
+ if(mmv)S.m3={b:[...mb],mv:mmv,sc:msc};else mend();mui();if(kb)mel[mfoc].focus();save()}
+function mend(){const w=mworth(msc),l=S.lv,rec=msc>S.best;S.m3=null;S.best=Math.max(S.best,msc);if(S.lv>=MAXLV)S.cash+=lots(40*msc/MREF);else gain(Math.round(need(S.lv)*mfrac(msc)));
+ if(S.lv==l)sfx('win');$('m-msg').textContent=`You earned ${w}${rec?', with a new best score':''}.${S.lv>l?` You reached level ${S.lv}!`:''}`;if(!$('m3').open)say(`Reef match: you earned ${w}`);render()}
+const mnext=(i,k)=>k=='ArrowLeft'?(i%MN?i-1:-1):k=='ArrowRight'?(i%MN<MN-1?i+1:-1):k=='ArrowUp'?(i>=MN?i-MN:-1):i+MN<MN*MN?i+MN:-1;
+function mpick(i){if(mbusy||mmv<1)return;if(msel>=0&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].some(k=>mnext(msel,k)==i))return mgo(msel,i);msel=msel==i?-1:i;mfoc=i;sfx('tap');mplace()}
+let mdown=null;const mbd=$('board');
+mbd.onpointerdown=e=>{const b=e.target.closest('.mt');mdown=b&&e.isPrimary?{i:+b.dataset.i,x:e.clientX,y:e.clientY}:null;if(b)try{mbd.setPointerCapture(e.pointerId)}catch{}};
+mbd.onpointermove=e=>{if(!mdown)return;const x=e.clientX-mdown.x,y=e.clientY-mdown.y;if(Math.max(Math.abs(x),Math.abs(y))<Math.max(12,mbd.clientWidth/MN*.35))return;const j=mnext(mdown.i,Math.abs(x)>Math.abs(y)?x>0?'ArrowRight':'ArrowLeft':y>0?'ArrowDown':'ArrowUp'),i=mdown.i;mdown=null;if(j>=0)mgo(i,j)};
+mbd.onpointerup=()=>{if(mdown)mpick(mdown.i);mdown=null};mbd.onpointercancel=()=>mdown=null;
+mbd.onclick=e=>{const b=e.target.closest('.mt');if(b&&!e.detail&&!e.pointerType)mpick(+b.dataset.i)};
+mbd.onkeydown=e=>{const b=e.target.closest('.mt');if(!b)return;const i=+b.dataset.i;if(e.key=='Enter'||e.key==' '){e.preventDefault();return mpick(i)}if(!e.key.startsWith('Arrow'))return;e.preventDefault();const j=mnext(i,e.key);if(j<0)return;if(msel==i)return void mgo(i,j);mfoc=j;mplace();mel[j].focus()};
+$('match').onclick=()=>{if(!mbusy&&(!mb||mfor!==S||mmv<1))mbegin();sfx('open');$('m3').showModal()};
+$('m-new').onclick=()=>{sfx('open');mbegin()};$('m-shut').onclick=()=>{sfx('close');$('m3').close()};
+
 /* ---------- Input, saving and the clock ---------- */
 $('menu').onclick=e=>{const b=e.target.closest('[data-tab]');if(!b)return;const same=b.dataset.tab==tab;sfx(same?'close':'open');same?shut():go(b.dataset.tab)};
-$('shutmenu').onclick=()=>{sfx('close');shut()};addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!$('slot').open){sfx('close');shut()}});
+$('shutmenu').onclick=()=>{sfx('close');shut()};addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!document.querySelector('dialog[open]')){sfx('close');shut()}});
 $('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset,aimed=target!=null;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();if(a=='buy'&&aimed&&target==null)shut();render();save()};
 $('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();sfx('open');$('slot').showModal()};
 $('pull').onclick=pull;$('shut').onclick=()=>{sfx('close');$('slot').close()};
