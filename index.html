@@ -76,7 +76,7 @@ canvas#tank{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;cursor:
 #lvup[hidden]{display:none}#lvup strong{display:block;font:400 30px/1.1 "Lilita One",Nunito,sans-serif;color:#c93522}
 .row.lock img{filter:grayscale(1) brightness(.6)}
 #menu #spin.on span{box-shadow:inset 0 0 0 3px #ffe27a,0 0 16px 4px #ffe27acc}@media(min-width:641px){body.menu #spin,body.menu #match{visibility:hidden}}
-dialog{border:0;padding:0;background:none;width:min(94vw,460px);max-height:94vh;overflow:auto;color:#fff}
+dialog{border:0;padding:0;background:none;width:min(94vw,460px);max-height:94dvh;overflow:auto;color:#fff}
 dialog::backdrop{background:#031a28cc}
 #cab{background:linear-gradient(#e8432f,#b92a1b);border-radius:28px 28px 18px 18px;padding:18px;border:5px solid #ffe27a;text-align:center}
 #cab h2{font-size:32px}#cab p{margin:6px 0 12px;font-weight:700}
@@ -93,7 +93,7 @@ dialog::backdrop{background:#031a28cc}
 #pz{position:relative;background:linear-gradient(#1583b5,#0b4f7d);border:5px solid #ffe27a;border-radius:24px;padding:12px;text-align:center}
 #pz h2{font-size:30px}#pz p{margin:4px 0 8px;font-weight:700}
 #m-top{display:flex;justify-content:space-between;gap:10px;font-weight:800;padding:0 4px}
-#board{position:relative;aspect-ratio:1;width:min(100%,calc(94vh - 235px));min-width:260px;margin:0 auto;background:#06304a;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
+#board{position:relative;aspect-ratio:1;width:min(100%,calc(94dvh - 285px));min-width:260px;margin:0 auto;background:#06304a;border-radius:14px;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 .mt{position:absolute;left:0;top:0;width:14.2857%;height:14.2857%;min-height:0;padding:0;border-radius:12px;background:none;transition:transform .17s}
 .mt:focus-visible{outline-offset:-3px}
 .mt img{position:absolute;left:4%;top:4%;width:92%;height:92%;padding:5%;object-fit:contain;background:#dff4fd;border-radius:22%;pointer-events:none;transition:transform .2s,opacity .2s}
@@ -123,9 +123,14 @@ details .f{display:flex;flex-wrap:wrap;gap:8px}
 details input{flex:1 1 220px;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:#fff;color:#0c2b3a}
 details button{background:#ffffff26;color:#fff}
 @media(max-width:640px){#menu{left:0;right:0;justify-content:center;gap:0}#menu button{flex:0 1 53px;width:53px}#menu span{width:49px;height:49px}#menu img{width:36px;height:29px}
-#panel{position:fixed;inset:auto 0 0;width:auto;height:62vh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
+#panel{position:fixed;inset:auto 0 0;width:auto;height:62dvh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
 body.menu #toast{bottom:auto;top:12px}}
-@media(max-width:560px){canvas#tank{aspect-ratio:1/.86}.wrap{padding-top:10px}h1{flex-basis:100%}#money{flex:1}#under button{flex-basis:130px}#care div{font-size:14px}#care button{padding:4px;font-size:15px}}
+/* phones: everything down to the harvest buttons fits one screen, and the tank takes the space that is left */
+@media(max-width:560px){canvas#tank{aspect-ratio:auto;height:clamp(230px,calc(100svh - 352px),calc((100vw - 48px)*1.02))}
+.wrap{padding:8px 14px 16px}header{gap:4px 10px;margin-bottom:4px}h1{font-size:21px;flex:1 1 auto;white-space:nowrap}#money{font-size:23px}#snd{padding:6px 10px;font-size:14px}
+#xp{gap:2px 10px;margin-bottom:8px;font-size:15px}#xp b{font-size:19px}#xp .bar{height:12px}#next{font-size:14px}
+#house{padding:8px 8px 10px;box-shadow:0 6px 0 #0003}#care{gap:8px;margin-top:8px}#care div{font-size:14px;gap:4px}#care button{padding:4px;font-size:15px}
+#goal{margin:13px 2px 0;font-size:15px;line-height:1.35}#under{margin-top:8px}#under button{flex:1 1 130px;padding:6px;font-size:15px}details{margin-top:10px}#m-help{margin-top:4px}}
 </style></head><body>
 <div class="wrap">
 <header><h1>Little reef farm</h1><span id="money" aria-label="Money">$0</span><button id="snd" aria-pressed="true">Sound on</button></header>
@@ -152,8 +157,8 @@ body.menu #toast{bottom:auto;top:12px}}
 </main>
 <details id="help"><summary>How to play, saving and starting over</summary>
 <p>The bubbles in the tank open the Buy, In tank, Sell and Gear menus, the prize machine and the Reef match puzzle. Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
-<p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. Rare colour morphs sell for three times the price.</p>
-<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
+<p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. They run down as you play, faster in a fuller tank, but while you are away they stop at 40. Rare colour morphs sell for three times the price.</p>
+<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
 <p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
@@ -213,13 +218,10 @@ const GEAR=[
  {id:'tank',name:'Tank size',cost:[300,3500,30000,220000],lv:['20 gallon','40 gallon','90 gallon','180 gallon','300 gallon'],d:l=>`${SLOTS[l]} coral ledges, ${PCAP[l]} breeding pairs, room for ${FCAP[l]} young fish`},
  {id:'light',name:'Lights',cost:[220,2200,19000,140000],lv:['Clip-on lamp','T5 tubes','LED bar','Reef LED panel','Pro LED array'],d:l=>`Corals grow ${LMUL[l]}x from light`},
  {id:'flow',name:'Water flow',cost:[160,1800,15000,110000],lv:['Small pump','Powerhead','Twin powerheads','Wave maker','Gyre system'],d:l=>`Corals grow ${FMUL[l]}x from flow`},
- {id:'skim',name:'Filtration',cost:[180,1900,14000,80000],lv:['Sponge filter','Hang-on filter','Protein skimmer','Refugium sump','Full life support'],d:l=>`Water gets dirty at ${Math.round(SKIM[l]*100)}% speed`},
- {id:'feeder',name:'Auto feeder',cost:[1200],lv:['None','Installed'],d:l=>l?'Feeds fish before they get hungry':'Feed by hand'},
- {id:'doser',name:'Dosing pump',cost:[3000],lv:['None','Installed'],d:l=>l?'Keeps alkalinity topped up':'Dose by hand'},
- {id:'awc',name:'Auto water change',cost:[9000],lv:['None','Installed'],d:l=>l?'Changes water when it gets dirty':'Change water by hand'}
+ {id:'skim',name:'Filtration',cost:[180,1900,14000,80000],lv:['Sponge filter','Hang-on filter','Protein skimmer','Refugium sump','Full life support'],d:l=>`Water gets dirty at ${Math.round(SKIM[l]*100)}% speed`}
 ];
 // what can break: headline, effect
-const FAIL={light:['Lights failed','corals barely grow'],flow:['Pump jammed','corals grow slowly'],skim:['Filter clogged','water gets dirty fast'],feeder:['Auto feeder jammed','feed by hand for now'],doser:['Dosing pump failed','dose by hand for now'],awc:['Auto water change failed','change water by hand for now']};
+const FAIL={light:['Lights failed','corals barely grow'],flow:['Pump jammed','corals grow slowly'],skim:['Filter clogged','water gets dirty fast']};
 const SICK=180,GAP=[210,390]; // seconds to treat a sick animal; seconds between problems
 const GOALS=[
  ['Plant a new coral from the Buy menu',s=>s.n.plant>0,10],
@@ -238,8 +240,8 @@ const GOALS=[
  ['Earn $1,000,000 in total',s=>s.n.earn>=1e6,50000],
  ['Reach level 20',s=>s.lv>=20,100000]];
 const BUYERS=['Harbor pet shop','Dentist waiting room','Local reef club','Seaside cafe','School science lab','Museum lobby','First-time reefer','Hotel aquarium','Coral collector'];
-// player level that unlocks each species, and automatic equipment
-const LV={zoa:1,mush:1,chromis:1,gsp:2,clown:2,leather:3,fire:4,feeder:4,brain:5,gramma:6,hammer:7,doser:7,mand:8,torch:9,flame:10,monti:11,awc:11,ytang:12,nest:13,btang:14,acro:15};
+// player level that unlocks each species
+const LV={zoa:1,mush:1,chromis:1,gsp:2,clown:2,leather:3,fire:4,brain:5,gramma:6,hammer:7,mand:8,torch:9,flame:10,monti:11,ytang:12,nest:13,btang:14,acro:15};
 const MAXLV=20,need=l=>Math.round(9.5*l**1.98+25)*5; // XP to go from level l to l+1
 // each list is [hired, trained, expert]: price, level needed, seconds between jobs, wages per minute
 const STAFF=[
@@ -252,7 +254,7 @@ const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=5+4*i);FISH.forEach((s,i)=>XPH[s.id
 
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,m3:null,best:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1,feeder:0,doser:0,awc:0},
+const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,m3:null,best:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
  corals:[{id:1,sp:'zoa',slot:0,g:.85,rare:0}],fish:[{id:2,sp:'chromis',g:.5}],pairs:[{id:3,sp:'chromis',b:.3}],hold:{},mk:{},orders:[],goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
@@ -265,6 +267,8 @@ function clean(o){ // accept only known ids and finite numbers from a save
  for(const q of STAFF){s.st[q.id]=Math.floor(num(o.st?.[q.id],0,0,3));s.on[q.id]=o.on?.[q.id]===0?0:1;s.pd[q.id]=num(o.pd?.[q.id],60,0,60);if(o.un?.[q.id]&&s.st[q.id])s.un[q.id]=1}
  for(const q of GEAR)s.g[q.id]=Math.floor(num(o.g?.[q.id],s.g[q.id],q.lv.length>2?1:0,q.lv.length>2?5:1));
  for(const k in s.n)s.n[k]=num(o.n?.[k],0);
+ // automatic care gear was removed from the game: anyone who had bought it gets the money back
+ for(const[k,c]of[['feeder',1200],['doser',3000],['awc',9000]])if(o.g?.[k]>=1)s.cash+=c;
  s.ev=num(o.ev,240,0,400);s.spins=Math.floor(num(o.spins,0,0,9));s.luck=num(o.luck,0,0,600);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(o.day))s.day=o.day;for(const k in FAIL)if(o.br?.[k]&&s.g[k])s.br[k]=1;
  s.best=Math.floor(num(o.best,0));const m=o.m3;if(Array.isArray(m?.b)&&m.b.length==49&&m.b.every(v=>Number.isInteger(v)&&v>=0&&(v==40||v<40&&v%10<6))&&m.mv>0)s.m3={b:[...m.b],mv:Math.floor(num(m.mv,20,1,20)),sc:Math.floor(num(m.sc,0,0,1e5))};
  let id=1;const used=new Set();
@@ -330,13 +334,12 @@ function mishaps(dt){if(away)return;
  if(S.lv<3)return;S.ev-=dt*(S.water<40?2:1);if(S.ev<=0){S.ev=GAP[0]+Math.random()*(GAP[1]-GAP[0]);if(troubles()<2)trouble()}}
 function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);
  const nf=S.fish.length+S.pairs.length,nc=S.corals.length;
- if(nf)S.food-=dt*(.18+.035*nf);
+ // all care is by hand; while the player is away, nothing that was healthy drops below 40, where growth would slow
+ const lo=['food','water','min'].map(k=>away?Math.min(40,S[k]):0);
+ if(nf)S.food-=dt*(.13+.014*nf);
  S.water-=dt*(.1+.03*nf+.01*nc)*(S.br.skim?1.8:SKIM[S.g.skim-1]);
- S.min-=dt*(.05+.025*nc);
- if(S.g.feeder&&!S.br.feeder&&S.food<72)S.food=95;
- if(S.g.doser&&!S.br.doser&&S.min<72)S.min=95;
- if(S.g.awc&&!S.br.awc&&S.water<72)S.water=95;
- for(const k of['food','water','min'])S[k]=clamp(S[k],0,100);
+ S.min-=dt*(.05+.012*nc);
+ ['food','water','min'].forEach((k,i)=>S[k]=clamp(S[k],lo[i],100));
  const rc=rate('c'),rf=rate('f');
  for(const c of S.corals)if(!c.sick)c.g=Math.min(1,c.g+dt*rc/SP[c.sp].time);
  for(const f of S.fish)if(!f.sick)f.g=Math.min(1,f.g+dt*rf/SP[f.sp].time);
@@ -385,9 +388,9 @@ const act={
  fix(id){const c=fixCost(id);if(!S.br[id]||S.cash<c)return;S.cash-=c;delete S.br[id];gain(10);say('Repaired');sfx('fix')},
  treat(i){const o=all().find(o=>o.id==i);if(!o?.sick)return;const c=cureCost(o);if(S.cash<c)return;S.cash-=c;delete o.sick;gain(10);say(`${SP[o.sp].name}: treated and recovering`);sfx('heal')}
 };
-const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+45);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});sfx('feed')},
- change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+45);sfx('water')},
- dose(){if(S.cash<dcost()||S.min>=99)return;S.cash-=dcost();S.min=Math.min(100,S.min+45);sfx('dose')}};
+const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+60);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});sfx('feed')},
+ change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+60);sfx('water')},
+ dose(){if(S.cash<dcost()||S.min>=99)return;S.cash-=dcost();S.min=Math.min(100,S.min+60);sfx('dose')}};
 /* ---------- Prize machine: free spins only ---------- */
 // chances are percentages and add up to 100; cash prizes grow with player level
 const LUCK=.0025,LUCKSTAFF=.0008,LUCKGAP=600; // bonus spin chance per harvest, per staff harvest, and seconds between finds
@@ -609,8 +612,7 @@ function gear(t){const c=X,L=S.g.light,F=S.g.flow,y=H*.082,off=S.br.light;if(off
  c.strokeStyle='#e8fbffcc';c.lineWidth=4;c.beginPath();for(let x=0;x<=W;x+=20)c.lineTo(x,y+4+Math.sin(x*.03+t*1.5)*2.5);c.stroke();
  const pump=(x,yy,d)=>{const s=15+F*2;rnd(c,d>0?0:W-10,yy-s,10,s*2,3,'#10181d');el(c,x,yy,s*1.3,s,'#25343d');el(c,x+d*s*.8,yy,s*.45,s*.9,'#0d1418');for(let i=-1;i<2;i++)ln(c,[x+d*s*.6,yy+i*s*.4,x+d*s*1.15,yy+i*s*.4],'#5a707b',2)};
  pump(24,H*.3,1);if(F>2)pump(W-24,H*.38,-1);if(F>4){pump(24,H*.5,1);pump(W-24,H*.2,-1)}
- if(S.br.light)mark(W/2,y*.5);if(S.br.flow)mark(56,H*.3-24);if(S.br.feeder)mark(W*.94-46,y*.5);
- if(S.g.feeder){rnd(c,W*.94-26,y*.1,46,y*.8,6,'#ffb93b');rnd(c,W*.94-16,y*.3,26,y*.3,3,'#7a4a10')}
+ if(S.br.light)mark(W/2,y*.5);if(S.br.flow)mark(56,H*.3-24);
 }
 function draw(now){requestAnimationFrame(draw);if(!bg||!cv.width)return;const t0=now/1000,t=calm.matches?0:t0,dt=Math.min(.05,t0-(draw.l||t0));draw.l=t0;
  const k=cv.width/W;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);X.setTransform(k,0,0,k,0,0);
