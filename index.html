@@ -110,7 +110,7 @@ details button{background:#ffffff26;color:#fff}
     </div>
   </div>
   <p id="goal"></p>
-  <div id="under"><button id="fragall" class="go">Frag grown corals</button><button id="catchall" class="go">Catch spare adults</button></div>
+  <div id="under"><button id="fragall" class="go">Frag grown corals</button><button id="catchall" class="go">Catch grown fish</button></div>
   <div id="alerts" aria-label="Problems"></div>
 </section>
 <section id="panel" aria-label="Shop and stock">
@@ -122,9 +122,9 @@ details button{background:#ffffff26;color:#fff}
 </main>
 <details id="help"><summary>How to play, saving and starting over</summary>
 <p>Tap an empty rock ledge to plant a coral. When a coral is fully grown, tap it to cut two frags; the colony stays and grows back. Tap an adult fish to catch it. Frags and caught fish wait in your holding tank until you sell them at market or use them to fill an order.</p>
-<p>Two adults of the same species will breed if there is room. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. Rare colour morphs sell for three times the price.</p>
-<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells spare adult fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear tab: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
-<p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
+<p>Breeding pairs, marked with a heart, are bought once and stay in the tank. They keep producing young, which grow up for you to catch and sell; catch the grown ones to make room for more. Keep food, water and alkalinity above 40 for full-speed growth, and above 70 for a 15% bonus. Rare colour morphs sell for three times the price.</p>
+<p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear tab: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
+<p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
@@ -152,7 +152,7 @@ const CORALS=[
  {id:'nest',name:'Birdsnest coral',cost:4500,time:215,price:1550,light:4,flow:4,c:['#e0508a','#ff9cc0','#fff0c0'],r:['#7ac943','#d8ff70','#ffffff']},
  {id:'acro',name:'Acropora',cost:9000,time:250,price:2900,light:5,flow:5,c:['#3a78d8','#6fc0ff','#e0f4ff'],r:['#ff8a2e','#ffd23f','#ff5a9c']}
 ];
-// price is for an adult; tank is the minimum tank level
+// cost is the base for pair prices and treatment; price is for a grown adult; time is seconds to grow; tank is the minimum tank level
 const FISH=[
  {id:'chromis',name:'Green chromis',cost:20,time:70,price:46,tank:1,len:.8,h:.5,tail:'fork',c:['#4fd0b8','#a8f5dd','#3aa8b8']},
  {id:'clown',name:'Clownfish',cost:45,time:95,price:100,tank:1,len:.95,h:.54,tail:'round',c:['#ff7a1f','#ffffff','#1b1b22']},
@@ -163,10 +163,12 @@ const FISH=[
  {id:'ytang',name:'Yellow tang',cost:2300,time:250,price:4500,tank:4,len:1.3,h:.78,tail:'fork',c:['#ffd91f','#fff6b0','#f0b800']},
  {id:'btang',name:'Blue tang',cost:4700,time:290,price:9000,tank:5,len:1.4,h:.62,tail:'fork',c:['#2456e0','#10163a','#ffd91f']}
 ];
-const SLOTS=[4,6,9,12,16],FCAP=[4,6,9,12,16],
+// a breeding pair is bought once, stays for good and has a batch of young every time*BATCH seconds
+const PAIR=6,BATCH=1.2,LITTER=2;
+const SLOTS=[4,6,9,12,16],FCAP=[4,6,9,12,16],PCAP=[2,3,4,5,6],
  LMUL=[1,1.2,1.45,1.75,2.1],FMUL=[1,1.1,1.25,1.4,1.6],SKIM=[1,.7,.5,.35,.22];
 const GEAR=[
- {id:'tank',name:'Tank size',cost:[300,3500,30000,220000],lv:['20 gallon','40 gallon','90 gallon','180 gallon','300 gallon'],d:l=>`${SLOTS[l]} coral ledges, room for ${FCAP[l]} fish`},
+ {id:'tank',name:'Tank size',cost:[300,3500,30000,220000],lv:['20 gallon','40 gallon','90 gallon','180 gallon','300 gallon'],d:l=>`${SLOTS[l]} coral ledges, ${PCAP[l]} breeding pairs, room for ${FCAP[l]} young fish`},
  {id:'light',name:'Lights',cost:[220,2200,19000,140000],lv:['Clip-on lamp','T5 tubes','LED bar','Reef LED panel','Pro LED array'],d:l=>`Corals grow ${LMUL[l]}x from light`},
  {id:'flow',name:'Water flow',cost:[160,1800,15000,110000],lv:['Small pump','Powerhead','Twin powerheads','Wave maker','Gyre system'],d:l=>`Corals grow ${FMUL[l]}x from flow`},
  {id:'skim',name:'Filtration',cost:[180,1900,14000,80000],lv:['Sponge filter','Hang-on filter','Protein skimmer','Refugium sump','Full life support'],d:l=>`Water gets dirty at ${Math.round(SKIM[l]*100)}% speed`},
@@ -181,11 +183,11 @@ const GOALS=[
  ['Plant a new coral from the Buy tab',s=>s.n.plant>0,10],
  ['Tap a fully grown coral to cut frags',s=>s.n.frag>0,15],
  ['Sell something from the Sell tab',s=>s.n.sold>0,20],
- ['Add a second fish',s=>s.n.fish>0,25],
- ['Catch an adult fish and sell it',s=>s.n.fsold>0,40],
+ ['Catch a grown fish and sell it',s=>s.n.fsold>0,40],
+ ['Buy a second breeding pair',s=>s.n.fish>0,100],
  ['Buy your first equipment upgrade',s=>s.n.up>0,100],
  ['Fill a customer order',s=>s.n.order>0,150],
- ['Keep two adults of one species until they breed',s=>s.n.bred>0,300],
+ ['Raise 20 young fish from your pairs',s=>s.n.bred>=20,300],
  ['Reach level 6 and hire a frag technician',s=>s.st.frag>0,500],
  ['Upgrade to the 90 gallon tank',s=>s.g.tank>2,1000],
  ['Harvest a rare colour morph',s=>s.n.rare>0,1500],
@@ -196,20 +198,20 @@ const GOALS=[
 const BUYERS=['Harbor pet shop','Dentist waiting room','Local reef club','Seaside cafe','School science lab','Museum lobby','First-time reefer','Hotel aquarium','Coral collector'];
 // player level that unlocks each species, and automatic equipment
 const LV={zoa:1,mush:1,chromis:1,gsp:2,clown:2,leather:3,fire:4,feeder:4,brain:5,gramma:6,hammer:7,doser:7,mand:8,torch:9,flame:10,monti:11,awc:11,ytang:12,nest:13,btang:14,acro:15};
-const MAXLV=20,need=l=>Math.round(9*l**1.95+22)*5; // XP to go from level l to l+1
+const MAXLV=20,need=l=>Math.round(9.5*l**1.98+25)*5; // XP to go from level l to l+1
 // each list is [hired, trained, expert]: price, level needed, seconds between jobs, wages per minute
 const STAFF=[
  {id:'frag',name:'Frag technician',lv:['Trainee','Trained','Expert'],cost:[900,12000,90000],lvl:[6,12,16],every:[20,8,3],pay:[40,250,1200],d:l=>`Frags one grown coral every ${[20,8,3][l]} seconds`},
- {id:'fish',name:'Fish wrangler',lv:['Trainee','Trained','Expert'],cost:[2500,25000,140000],lvl:[8,13,17],every:[30,12,5],pay:[80,450,2000],d:l=>`Catches and sells one spare adult fish every ${[30,12,5][l]} seconds, keeping two of each species to breed`},
+ {id:'fish',name:'Fish wrangler',lv:['Trainee','Trained','Expert'],cost:[2500,25000,140000],lvl:[8,13,17],every:[30,12,5],pay:[80,450,2000],d:l=>`Catches and sells one grown fish every ${[30,12,5][l]} seconds. Breeding pairs always stay`},
  {id:'sell',name:'Salesperson',lv:['Trainee','Trained','Expert'],cost:[6000,40000,200000],lvl:[10,14,18],every:[30,12,5],pay:[120,700,3000],d:l=>`Sells one kind of spare stock every ${[30,12,5][l]} seconds${l>1?' and fills orders':''}`}
 ];
 const SP={};CORALS.forEach(s=>{s.k='c';s.lvl=LV[s.id];SP[s.id]=s});FISH.forEach(s=>{s.k='f';s.lvl=LV[s.id];SP[s.id]=s});
-const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=5+4*i);FISH.forEach((s,i)=>XPH[s.id]=12+9*i); // XP per harvest
+const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=5+4*i);FISH.forEach((s,i)=>XPH[s.id]=8+6*i); // XP per harvest
 
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>'$'+Math.round(n).toLocaleString('en-US');
-const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,cash:60,t:Date.now(),id:3,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1,feeder:0,doser:0,awc:0},
- corals:[{id:1,sp:'zoa',slot:0,g:.85,rare:0}],fish:[{id:2,sp:'chromis',g:.5}],hold:{},mk:{},breed:{},orders:[],goal:0,mt:0,
+const zero=()=>({v:1,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,cash:60,t:Date.now(),id:4,food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1,feeder:0,doser:0,awc:0},
+ corals:[{id:1,sp:'zoa',slot:0,g:.85,rare:0}],fish:[{id:2,sp:'chromis',g:.5}],pairs:[{id:3,sp:'chromis',b:.3}],hold:{},mk:{},orders:[],goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
  const s=zero(),num=(v,d,a=0,b=1e15)=>typeof v=='number'&&isFinite(v)?clamp(v,a,b):d;
@@ -225,12 +227,15 @@ function clean(o){ // accept only known ids and finite numbers from a save
  let id=1;const used=new Set();
  s.corals=(Array.isArray(o.corals)?o.corals:[]).filter(c=>SP[c?.sp]?.k=='c'&&Number.isInteger(c.slot)&&c.slot>=0&&c.slot<SLOTS[s.g.tank-1]&&!used.has(c.slot)&&used.add(c.slot)).map(c=>({id:id++,sp:c.sp,slot:c.slot,g:num(c.g,0,0,1),rare:c.rare?1:0,...(c.sick?{sick:num(c.sick,180,1,180)}:{})}));
  s.fish=(Array.isArray(o.fish)?o.fish:[]).filter(f=>SP[f?.sp]?.k=='f').slice(0,FCAP[s.g.tank-1]).map(f=>({id:id++,sp:f.sp,g:num(f.g,0,0,1),...(f.sick?{sick:num(f.sick,180,1,180)}:{})}));
+ if(Array.isArray(o.pairs))s.pairs=o.pairs.filter(p=>SP[p?.sp]?.k=='f').slice(0,PCAP[s.g.tank-1]).map(p=>({id:id++,sp:p.sp,b:num(p.b,0,0,1),...(p.sick?{sick:1}:{})}));
+ else{ // saves from before breeding pairs: each species kept becomes a pair for free, up to the tank's limit
+  s.pairs=[];for(const q of[...FISH].reverse())if(s.pairs.length<PCAP[s.g.tank-1]&&s.fish.some(f=>f.sp==q.id)){for(let i=0;i<2;i++){const j=s.fish.findIndex(f=>f.sp==q.id);if(j>=0)s.fish.splice(j,1)}s.pairs.push({id:id++,sp:q.id,b:0})}}
  s.id=id;
  for(const p in SP){for(const k of[p,p+'*']){const v=Math.floor(num(o.hold?.[k],0));if(v)s.hold[k]=v}
-  if(o.mk?.[p])s.mk[p]=num(o.mk[p],1,.6,1.4);if(o.breed?.[p])s.breed[p]=num(o.breed[p],0,0,1)}
+  if(o.mk?.[p])s.mk[p]=num(o.mk[p],1,.6,1.4);}
  s.orders=(Array.isArray(o.orders)?o.orders:[]).filter(q=>Array.isArray(q?.w)&&q.w.length&&q.w.every(w=>Array.isArray(w)&&SP[w[0]]&&Number.isInteger(w[1])&&w[1]>0)).slice(0,3).map(q=>({b:Math.floor(num(q.b,0,0,BUYERS.length-1)),w:q.w.map(w=>[w[0],w[1]]),pay:num(q.pay,1)}));
  // an older save starts at the level that covers everything it already had
- s.lv=old?Math.max(1,...[...s.corals,...s.fish].map(c=>SP[c.sp].lvl),...Object.keys(s.hold).map(k=>SP[k.replace('*','')].lvl),...GEAR.filter(q=>LV[q.id]&&s.g[q.id]).map(q=>LV[q.id]),...CORALS.filter(c=>s.g.light>=c.light&&s.g.flow>=c.flow).map(c=>c.lvl),...FISH.filter(f=>f.tank>1&&s.g.tank>=f.tank).map(f=>f.lvl)):Math.floor(num(o.lv,1,1,MAXLV));
+ s.lv=old?Math.max(1,...[...s.corals,...s.fish,...s.pairs].map(c=>SP[c.sp].lvl),...Object.keys(s.hold).map(k=>SP[k.replace('*','')].lvl),...GEAR.filter(q=>LV[q.id]&&s.g[q.id]).map(q=>LV[q.id]),...CORALS.filter(c=>s.g.light>=c.light&&s.g.flow>=c.flow).map(c=>c.lvl),...FISH.filter(f=>f.tank>1&&s.g.tank>=f.tank).map(f=>f.lvl)):Math.floor(num(o.lv,1,1,MAXLV));
  s.xp=num(o.xp,0);
  return s}
 const tm={frag:0,fish:0,sell:0};
@@ -254,12 +259,13 @@ const work={
 function sellN(k,n){let sum=0;const id=k.replace('*','');gain(n);while(n-->0){sum+=price(k);hold(k,-1);S.mk[id]=Math.max(.6,mk(id)*.985);S.n.sold++;if(SP[id].k=='f')S.n.fsold++}earn(sum);return sum}
 let S=zero(),tab='buy',target=null,away=null;
 const care=v=>v>=40?1:.25+.75*v/40;
-const thriving=()=>S.food>70&&S.water>70&&S.min>70||(!S.fish.length&&S.water>70&&S.min>70);
+const thriving=()=>S.food>70&&S.water>70&&S.min>70||(!S.fish.length&&!S.pairs.length&&S.water>70&&S.min>70);
 const rate=k=>(k=='c'?(S.br.light?.3:LMUL[S.g.light-1])*(S.br.flow?.5:FMUL[S.g.flow-1])*care(S.min):(1+.15*(S.g.tank-1))*care(S.food))*care(S.water)*(thriving()?1.15:1);
 const open=s=>S.lv>=s.lvl&&(s.k=='c'?S.g.light>=s.light&&S.g.flow>=s.flow:S.g.tank>=s.tank);
 const mk=id=>S.mk[id]??1;
 const price=key=>{const r=key.endsWith('*'),id=r?key.slice(0,-1):key;return Math.max(1,Math.round(SP[id].price*mk(id)*(r?3:1)))};
 const wcost=()=>4*S.g.tank**2,dcost=()=>3*S.g.tank**2;
+const pcap=()=>PCAP[S.g.tank-1],pcost=s=>s.cost*PAIR,batch=s=>s.time*BATCH,all=()=>[...S.corals,...S.fish,...S.pairs];
 const cap=()=>FCAP[S.g.tank-1],nslot=()=>SLOTS[S.g.tank-1];
 const freeSlot=()=>{for(let i=0;i<nslot();i++)if(!S.corals.some(c=>c.slot==i))return i;return -1};
 function mkOrder(){const ok=[...CORALS,...FISH].filter(open),top=ok.sort((a,b)=>a.price-b.price).slice(-7),w=[];
@@ -267,12 +273,12 @@ function mkOrder(){const ok=[...CORALS,...FISH].filter(open),top=ok.sort((a,b)=>
  while(w.length<n){const s=top[Math.random()*top.length|0];if(!w.some(q=>q[0]==s.id))w.push([s.id,s.k=='c'?2+(Math.random()*3|0):1+(Math.random()*2|0)])}
  return{b:Math.random()*BUYERS.length|0,w,pay:Math.round(w.reduce((a,[i,q])=>a+SP[i].price*q,0)*(1.4+Math.random()*.35))}}
 const fixCost=id=>{const q=GEAR.find(q=>q.id==id),b=q.lv.length>2?2:1;return Math.max(12,Math.round((q.cost[S.g[id]-b]||0)*.05))};
-const cureCost=o=>Math.max(5,Math.round(SP[o.sp].cost*.3));
-const troubles=()=>Object.keys(S.br).length+S.corals.filter(c=>c.sick).length+S.fish.filter(f=>f.sick).length;
+const cureCost=o=>Math.max(5,Math.round(SP[o.sp].cost*(o.b===undefined?.3:.6)));
+const troubles=()=>Object.keys(S.br).length+S.corals.filter(c=>c.sick).length+[...S.fish,...S.pairs].filter(f=>f.sick).length;
 const any=a=>a[Math.random()*a.length|0];
-function trouble(){const r=Math.random(),c=S.corals.filter(c=>!c.sick),f=S.fish.filter(f=>!f.sick);
+function trouble(){const r=Math.random(),c=S.corals.filter(c=>!c.sick),f=[...S.fish,...S.pairs].filter(f=>!f.sick);
  if(r<.3&&c.length){const o=any(c);o.sick=SICK;say(`Your ${SP[o.sp].name.toLowerCase()} is bleaching`)}
- else if(r<.55&&f.length){const o=any(f);o.sick=SICK;say(`A ${SP[o.sp].name.toLowerCase()} has white spot disease`)}
+ else if(r<.55&&f.length){const o=any(f);o.sick=o.b===undefined?SICK:1;say(`A ${SP[o.sp].name.toLowerCase()} has white spot disease`)}
  else{const q=any(GEAR.filter(q=>FAIL[q.id]&&S.g[q.id]&&!S.br[q.id]));if(!q)return;S.br[q.id]=1;say(`${FAIL[q.id][0]}: ${FAIL[q.id][1]}`)}
  ding(5)}
 // problems start at level 3 and never begin or get worse while the player is away
@@ -280,7 +286,7 @@ function mishaps(dt){if(away)return;
  for(const k of['corals','fish'])for(const o of[...S[k]])if(o.sick){o.sick-=dt;if(o.sick<=0){S[k]=S[k].filter(x=>x!=o);say(`You lost your ${SP[o.sp].name.toLowerCase()}. It was not treated in time.`);ding(5)}}
  if(S.lv<3)return;S.ev-=dt*(S.water<40?2:1);if(S.ev<=0){S.ev=GAP[0]+Math.random()*(GAP[1]-GAP[0]);if(troubles()<2)trouble()}}
 function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);
- const nf=S.fish.length,nc=S.corals.length;
+ const nf=S.fish.length+S.pairs.length,nc=S.corals.length;
  if(nf)S.food-=dt*(.18+.035*nf);
  S.water-=dt*(.1+.03*nf+.01*nc)*(S.br.skim?1.8:SKIM[S.g.skim-1]);
  S.min-=dt*(.05+.025*nc);
@@ -291,29 +297,29 @@ function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);
  const rc=rate('c'),rf=rate('f');
  for(const c of S.corals)if(!c.sick)c.g=Math.min(1,c.g+dt*rc/SP[c.sp].time);
  for(const f of S.fish)if(!f.sick)f.g=Math.min(1,f.g+dt*rf/SP[f.sp].time);
- for(const s of FISH){
-  if(S.fish.filter(f=>f.sp==s.id&&ripe(f)).length>1&&S.fish.length<cap()){
-   S.breed[s.id]=(S.breed[s.id]||0)+dt*rf/(s.time*.9);
-   if(S.breed[s.id]>=1){S.breed[s.id]=0;S.fish.push({id:S.id++,sp:s.id,g:0});S.n.bred++;gain(20+XPH[s.id]);if(!away){say(`${s.name} fry hatched`);ding(3)}}
-  }else if(S.breed[s.id])S.breed[s.id]=0}
+ // pairs breed on their own; a finished batch waits until there is room for the young
+ for(const p of S.pairs){if(p.sick)continue;const s=SP[p.sp];p.b=Math.min(1,p.b+dt*rf/batch(s));if(p.b<1)continue;
+  const n=Math.min(LITTER,cap()-S.fish.length);if(n<1)continue;p.b=0;for(let i=0;i<n;i++){const y={id:S.id++,sp:p.sp,g:0},a=pos.get(p.id+'a');S.fish.push(y);if(a)pos.set(y.id,{...a,w:0,q:Math.random()*9})}
+  S.n.bred+=n;gain(n*2);if(!away){const a=pos.get(p.id+'a');if(a)pop(a.x,a.y,`${n} young`)}}
  for(const q of STAFF){const l=S.st[q.id];if(!atWork(q.id))continue;
   S.pd[q.id]-=dt;if(S.pd[q.id]<=0){const w=wage(q);if(S.cash>=w){S.cash-=w;S.pd[q.id]+=60}else{S.pd[q.id]=0;S.un[q.id]=1;if(!away){say(`${q.name} stopped work: you could not pay ${fmt(w)}`);ding(5)}continue}}
   const e=q.every[l-1];tm[q.id]=Math.min(e+dt,tm[q.id]+dt);if(tm[q.id]>=e){staffing=1;const did=work[q.id]();staffing=0;if(did)tm[q.id]-=e}}
  S.mt+=dt;if(S.mt>45){S.mt=0;for(const p in SP)S.mk[p]=clamp(mk(p)+(1-mk(p))*.25+(Math.random()-.5)*.22,.6,1.4)}
  while(S.orders.length<3)S.orders.push(mkOrder());
  // never leave the player with nothing to grow
- if(!S.corals.length&&!S.fish.length&&S.cash<15&&!Object.keys(S.hold).length){S.corals.push({id:S.id++,sp:'zoa',slot:0,g:.5,rare:0});if(!away)say('A reef club friend gave you a zoanthid frag')}
+ if(!S.corals.length&&!S.fish.length&&!S.pairs.length&&S.cash<15&&!Object.keys(S.hold).length){S.corals.push({id:S.id++,sp:'zoa',slot:0,g:.5,rare:0});if(!away)say('A reef club friend gave you a zoanthid frag')}
  const G=GOALS[S.goal];if(G&&!away&&G[1](S)){S.goal++;S.cash+=G[2];gain(20+15*S.goal);say(`Goal done: ${fmt(G[2])} bonus`);ding(4)}
 }
 const hold=(k,n)=>{S.hold[k]=(S.hold[k]||0)+n;if(S.hold[k]<=0)delete S.hold[k]};
 const earn=n=>{S.cash+=n;S.n.earn+=n};
 const have=id=>(S.hold[id]||0)+(S.hold[id+'*']||0);
 const act={
- buy(id){const s=SP[id];if(S.cash<s.cost||!open(s))return;
+ buy(id){const s=SP[id],c0=s.k=='c'?s.cost:pcost(s);if(S.cash<c0||!open(s))return;
   if(s.k=='c'){let i=target!=null&&!S.corals.some(c=>c.slot==target)?target:freeSlot();if(i<0)return say('Every ledge is taken. Remove a colony or get a bigger tank.');
    const rare=Math.random()<.06?1:0;S.corals.push({id:S.id++,sp:id,slot:i,g:.12,rare});S.n.plant++;gain(4+XPH[id]/2|0);target=null;if(rare)say(`Lucky find: a rare ${s.name.toLowerCase()} morph`)}
-  else{if(S.fish.length>=cap())return say('The tank is full of fish. Catch some or get a bigger tank.');S.fish.push({id:S.id++,sp:id,g:.05});S.n.fish++;gain(4)}
-  S.cash-=s.cost;ding(1)},
+  else{if(S.pairs.length>=pcap())return say('No room for another pair. Rehome one or get a bigger tank.');S.pairs.push({id:S.id++,sp:id,b:0});S.n.fish++;gain(4+XPH[id]);say(`Your ${s.name.toLowerCase()} pair will breed for as long as you keep it`)}
+  S.cash-=c0;ding(1)},
+ rehome(i){const p=S.pairs.find(p=>p.id==i);if(!p||p.sick)return;S.pairs=S.pairs.filter(x=>x!=p);hold(p.sp,2);say('Pair moved to your holding tank, ready to sell');ding(1)},
  frag(i,quiet){const c=S.corals.find(c=>c.id==i);if(!c||!ripe(c))return;
   hold(c.sp+(c.rare?'*':''),2);c.g=.35;S.n.frag++;lucky();gain(XPH[c.sp]*(c.rare?2:1));if(c.rare)S.n.rare++;if(c.sp=='acro')S.n.acro++;
   const p=slots[c.slot];if(p)pop(p.x,p.y-p.s*.8,'+2 frags');
@@ -334,7 +340,7 @@ const act={
  shift(id){S.on[id]=S.on[id]?0:1},
  pay(id){const w=wage(STAFF.find(q=>q.id==id));if(!S.un[id]||S.cash<w)return;S.cash-=w;S.pd[id]=60;delete S.un[id];say('Wages paid. Back to work.');ding(2)},
  fix(id){const c=fixCost(id);if(!S.br[id]||S.cash<c)return;S.cash-=c;delete S.br[id];gain(10);say('Repaired');ding(2)},
- treat(i){const o=[...S.corals,...S.fish].find(o=>o.id==i);if(!o?.sick)return;const c=cureCost(o);if(S.cash<c)return;S.cash-=c;delete o.sick;gain(10);say(`${SP[o.sp].name}: treated and recovering`);ding(2)}
+ treat(i){const o=all().find(o=>o.id==i);if(!o?.sick)return;const c=cureCost(o);if(S.cash<c)return;S.cash-=c;delete o.sick;gain(10);say(`${SP[o.sp].name}: treated and recovering`);ding(2)}
 };
 const care3={feed(){if(S.food>=99)return;S.food=Math.min(100,S.food+45);S.water=Math.max(0,S.water-3);for(let i=0;i<14;i++)flakes.push({x:W*(.25+Math.random()*.5),y:H*.09,v:18+Math.random()*16});ding(1)},
  change(){if(S.cash<wcost()||S.water>=99)return;S.cash-=wcost();S.water=Math.min(100,S.water+45);ding(1)},
@@ -350,7 +356,7 @@ const PRIZES=[
  {id:'torch',p:15,t:()=>`6 ${bestOf(CORALS).name.toLowerCase()} frags`,go(){hold(bestOf(CORALS).id,6)}},
  {id:'clown',p:12,t:()=>`2 adult ${bestOf(FISH).name.toLowerCase()}`,go(){hold(bestOf(FISH).id,2)}},
  {id:'star',p:9,t:()=>S.lv>=MAXLV?`${fmt(lots(60))} cash`:`${Math.round(need(S.lv)*.2)} XP`,go(){S.lv>=MAXLV?S.cash+=lots(60):gain(Math.round(need(S.lv)*.2))}},
- {id:'kit',p:6,t:()=>'A full tune-up: repairs, cures and full meters',go(){S.br={};for(const o of[...S.corals,...S.fish])delete o.sick;S.food=S.water=S.min=100}},
+ {id:'kit',p:6,t:()=>'A full tune-up: repairs, cures and full meters',go(){S.br={};for(const o of all())delete o.sick;S.food=S.water=S.min=100}},
  {id:'rare',p:4,t:()=>`4 rare ${bestOf(CORALS).name.toLowerCase()} frags`,go(){hold(bestOf(CORALS).id+'*',4)}},
  {id:'pearl',p:2,t:()=>`Jackpot: ${fmt(lots(250))}`,go(){S.cash+=lots(250)}}];
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
@@ -367,7 +373,7 @@ function pull(){if(spinning||!spinsLeft())return;if(S.day!=today())S.day=today()
  // the prize is banked and saved at once, so closing the page mid-spin cannot lose it
  const p=draw1(),text=p.t();spinning=1;shown=S.cash;slotUi();p.go();save();$('won').textContent='';showReels(reel3(p.id),!calm.matches);ding(1);
  setTimeout(()=>{spinning=0;shown=null;$('won').textContent=p.id=='mix'||p.id=='pearl'?text:`You won ${text[0].toLowerCase()+text.slice(1)}`;if(!$('slot').open)say(`Prize machine: ${text}`);ding(p.id=='mix'?2:4);slotUi();render()},calm.matches?50:2500)}
-const spare=()=>{const n={},out=[];for(const f of S.fish)if(ripe(f)){n[f.sp]=(n[f.sp]||0)+1;if(n[f.sp]>2)out.push(f)}return out};
+const spare=()=>S.fish.filter(ripe);
 
 /* ---------- Sound (synthesized) and messages ---------- */
 let AC=null,sound=true,tt;
@@ -514,14 +520,15 @@ function draw(now){requestAnimationFrame(draw);if(!bg||!cv.width)return;const t0
   if(c.g>=1){const y=s.y-s.s*1.02+Math.sin(t*3+i)*4;el(X,s.x,y,15,15,'#ffe27a');ln(X,[s.x-6,y,s.x-1,y+5],'#0c2b3a',4);ln(X,[s.x-1,y+5,s.x+7,y-5],'#0c2b3a',4)}});
  byRow(0);
  const F=[88,82,76,70,66][S.g.tank-1]*(H>700?1.3:1),ids=new Set();
- for(const f of S.fish){ids.add(f.id);let p=pos.get(f.id);if(!p)pos.set(f.id,p={x:W*(.2+Math.random()*.6),y:H*(.2+Math.random()*.4),vx:20,vy:0,d:1,tx:0,ty:0,w:0,q:Math.random()*9});
-  p.w-=dt;if(p.w<=0||Math.hypot(p.tx-p.x,p.ty-p.y)<20){p.tx=W*(.08+Math.random()*.84);p.ty=H*(.17+Math.random()*.55);p.w=3+Math.random()*5}
+ const swim=[...S.fish];for(const p of S.pairs)swim.push({id:p.id+'a',sp:p.sp,g:1,sick:p.sick,pair:1},{id:p.id+'b',sp:p.sp,g:.88,sick:p.sick,pair:2});
+ for(const f of swim){ids.add(f.id);let p=pos.get(f.id);if(!p)pos.set(f.id,p={x:W*(.2+Math.random()*.6),y:H*(.2+Math.random()*.4),vx:20,vy:0,d:1,tx:0,ty:0,w:0,q:Math.random()*9});
+  p.w-=dt;if(p.w<=0||Math.hypot(p.tx-p.x,p.ty-p.y)<20){const m=f.pair==2&&pos.get(f.id.slice(0,-1)+'a');p.tx=m?clamp(m.tx+(Math.random()-.5)*150,60,W-60):W*(.08+Math.random()*.84);p.ty=m?clamp(m.ty+40,H*.16,H*.8):H*(.17+Math.random()*.55);p.w=3+Math.random()*5}
   let tx=p.tx,ty=p.ty,v=calm.matches?10:55;let b=null,m=420;for(const q of flakes){const d=Math.hypot(q.x-p.x,q.y-p.y);if(d<m){m=d;b=q}}if(b){tx=b.x;ty=b.y;v*=2.3;if(m<26)b.y=1e9}
   const a=Math.atan2(ty-p.y,tx-p.x),e=Math.min(1,dt*1.8);p.vx+=(Math.cos(a)*v-p.vx)*e;p.vy+=(Math.sin(a)*v*.6-p.vy)*e;p.x+=p.vx*dt;p.y+=p.vy*dt;p.x=clamp(p.x,40,W-40);p.y=clamp(p.y,H*.15,H*.86);
   const want=p.vx>=0?1:-1;p.d+=(want-p.d)*Math.min(1,dt*7);const L=F*SP[f.sp].len*(.42+.58*f.g);p.L=L;
   X.save();X.translate(p.x,p.y);X.scale(Math.abs(p.d)<.15?.15*want:p.d,1);X.rotate(clamp(p.vy/90,-.35,.35));fish(X,f.sp,L,t+p.q);if(f.sick)for(let i=0;i<9;i++)el(X,L*(.3-(i*.37%1)*.62),L*SP[f.sp].h*((i*.61%1)-.5)*.6,L*.022,L*.022,'#fff');X.restore();
   if(f.sick)mark(p.x,p.y-L*SP[f.sp].h*.75-16);else
-  if(f.g>=1)el(X,p.x,p.y-L*SP[f.sp].h*.75-9,5,5,'#ffe27a')}
+  if(f.pair==1){const hx=p.x,hy=p.y-L*SP[f.sp].h*.75-12;X.fillStyle='#ff7d9c';X.beginPath();X.moveTo(hx,hy+8);X.bezierCurveTo(hx-16,hy-3,hx-7,hy-13,hx,hy-4);X.bezierCurveTo(hx+7,hy-13,hx+16,hy-3,hx,hy+8);X.fill()}else if(f.g>=1&&!f.pair)el(X,p.x,p.y-L*SP[f.sp].h*.75-9,5,5,'#ffe27a')}
  for(const i of pos.keys())if(!ids.has(i))pos.delete(i);
  byRow(1);diverAt('frag',t,dt);diverAt('fish',t,dt);
  flakes=flakes.filter(q=>{q.y+=q.v*dt;q.x+=Math.sin(t0*2+q.v)*.3;if(q.y<H*.88)el(X,q.x,q.y,4,2.4,'#ffb35c',q.v);return q.y<H*.88});
@@ -540,11 +547,12 @@ const btn=(a,v,l,on=true,go)=>`<button data-a="${a}" data-v="${v}" ${on?'':'disa
 const dur=s=>s>=60?`${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,'0')}s`:`${Math.round(s)}s`;
 const V={
  buy(){const row=s=>{const o=open(s),lk=S.lv<s.lvl,need=lk?`level ${s.lvl}`:s.k=='c'?[S.g.light<s.light&&`lights ${s.light}`,S.g.flow<s.flow&&`flow ${s.flow}`].filter(Boolean).join(' and '):`tank ${s.tank}`;
-   return`<div class="row${lk?' lock':''}">${pic(s.id)}<div><strong>${s.name}</strong><p>${o?`${dur(s.time)} to grow<br>Sells about ${fmt(s.price)}${s.k=='c'?' a frag':''}`:lk?`Unlocks at ${need}`:`Needs ${need}`}</p></div>${btn('buy',s.id,fmt(s.cost),o&&S.cash>=s.cost&&(s.k=='c'?freeSlot()>=0:S.fish.length<cap()),1)}</div>`};
-  return`<h2>Corals, ${S.corals.length} of ${nslot()} ledges</h2>${target!=null?'<p class="note">Your next coral goes on the ledge you picked.</p>':''}${CORALS.map(row).join('')}<h2>Young fish, ${S.fish.length} of ${cap()} spaces</h2>${FISH.map(row).join('')}`},
+   return`<div class="row${lk?' lock':''}">${pic(s.id)}<div><strong>${s.name}</strong><p>${o?s.k=='c'?`${dur(s.time)} to grow<br>Sells about ${fmt(s.price)} a frag`:`${LITTER} young every ${dur(batch(s))}<br>Each sells about ${fmt(s.price)} grown`:lk?`Unlocks at ${need}`:`Needs ${need}`}</p></div>${btn('buy',s.id,fmt(s.k=='c'?s.cost:pcost(s)),o&&S.cash>=(s.k=='c'?s.cost:pcost(s))&&(s.k=='c'?freeSlot()>=0:S.pairs.length<pcap()),1)}</div>`};
+  return`<h2>Corals, ${S.corals.length} of ${nslot()} ledges</h2>${target!=null?'<p class="note">Your next coral goes on the ledge you picked.</p>':''}${CORALS.map(row).join('')}<h2>Breeding pairs, ${S.pairs.length} of ${pcap()}</h2><p class="note">Buy a pair once and it stays, producing young for you to catch and sell.</p>${FISH.map(row).join('')}`},
  tank(){const c=S.corals.map(c=>`<div class="row">${pic(c.sp,c.rare)}<div><strong>${nm(c.sp,c.rare)}</strong><p data-s="c${c.id}"></p><span class="bar"><i data-p="c${c.id}"></i></span></div><div class="acts">${c.sick?btn('treat',c.id,`Treat ${fmt(cureCost(c))}`,S.cash>=cureCost(c),1):btn('frag',c.id,'Frag',c.g>=1,1)}${btn('pull',c.id,'Remove')}</div></div>`).join('');
   const f=S.fish.map(f=>`<div class="row">${pic(f.sp)}<div><strong>${SP[f.sp].name}</strong><p data-s="f${f.id}"></p><span class="bar"><i data-p="f${f.id}"></i></span></div>${f.sick?btn('treat',f.id,`Treat ${fmt(cureCost(f))}`,S.cash>=cureCost(f),1):btn('net',f.id,'Catch',f.g>=1,1)}</div>`).join('');
-  return`<h2>Corals</h2>${c||'<p class="note">No corals yet. Plant one from the Buy tab.</p>'}<h2>Fish</h2>${f||'<p class="note">No fish yet. Add one from the Buy tab.</p>'}`},
+  const pr=S.pairs.map(p=>`<div class="row">${pic(p.sp)}<div><strong>${SP[p.sp].name} pair</strong><p data-s="p${p.id}"></p><span class="bar"><i data-p="p${p.id}"></i></span></div>${p.sick?btn('treat',p.id,`Treat ${fmt(cureCost(p))}`,S.cash>=cureCost(p),1):btn('rehome',p.id,'Rehome')}</div>`).join('');
+  return`<h2>Corals</h2>${c||'<p class="note">No corals yet. Plant one from the Buy tab.</p>'}<h2>Breeding pairs</h2>${pr||'<p class="note">No pairs yet. Buy one from the Buy tab.</p>'}<h2>Young fish, ${S.fish.length} of ${cap()} spaces</h2>${f||'<p class="note">None right now. Your pairs will have more soon.</p>'}`},
  sell(){const ks=Object.keys(S.hold).sort((a,b)=>price(b)-price(a));let tot=0;for(const k of ks)tot+=price(k)*S.hold[k];
   const h=ks.map(k=>{const r=k.endsWith('*'),id=k.replace('*',''),m=Math.round(mk(id)*100-100);return`<div class="row">${pic(id,r)}<div><strong>${S.hold[k]} × ${nm(id,r)}</strong><p>${fmt(price(k))} each<br>${m>2?`<span class="upp">${m}% above usual</span>`:m<-2?`<span class="dn">${-m}% below usual</span>`:'Usual price'}</p></div><div class="acts">${btn('sell',k,'Sell 1')}${btn('sellk',k,'Sell all',1,1)}</div></div>`}).join('');
   const o=S.orders.map((o,i)=>{const ok=o.w.every(([p,q])=>have(p)>=q);return`<div class="row">${pic(o.w[0][0])}<div><strong>${BUYERS[o.b]}</strong><p>${o.w.map(([p,q])=>`${SP[p].name}: <span class="pip">${Math.min(q,have(p))} of ${q}</span>`).join('<br>')}<br>Pays <span class="pip">${fmt(o.pay)}</span></p></div><div class="acts">${btn('fill',i,'Fill',ok,1)}${btn('pass',i,'Pass')}</div></div>`}).join('');
@@ -553,20 +561,21 @@ const V={
 };
 const unlocks=(g,l)=>{const u=[...CORALS,...FISH].filter(s=>s[g]==l).map(s=>s.name.toLowerCase());return u.length?`<br>Needed for: ${u.join(', ')}`:''};
 function alerts(){const h=Object.keys(S.br).map(k=>`<div><span><strong>${FAIL[k][0]}</strong>${FAIL[k][1][0].toUpperCase()+FAIL[k][1].slice(1)}.</span>${btn('fix',k,`Repair ${fmt(fixCost(k))}`,S.cash>=fixCost(k),1)}</div>`)
-  .concat([...S.corals,...S.fish].filter(o=>o.sick).map(o=>`<div><span><strong>${SP[o.sp].name} ${SP[o.sp].k=='c'?'is bleaching':'has white spot disease'}</strong><span data-t="${o.id}"></span></span>${btn('treat',o.id,`Treat ${fmt(cureCost(o))}`,S.cash>=cureCost(o),1)}</div>`))
+  .concat(all().filter(o=>o.sick).map(o=>`<div><span><strong>${SP[o.sp].name}${o.b===undefined?'':' pair'} ${SP[o.sp].k=='c'?'is bleaching':'has white spot disease'}</strong><span data-t="${o.id}"></span></span>${btn('treat',o.id,`Treat ${fmt(cureCost(o))}`,S.cash>=cureCost(o),1)}</div>`))
   .concat(STAFF.filter(q=>S.un[q.id]).map(q=>`<div><span><strong>${q.name} stopped work</strong>Wages were not paid.</span>${btn('pay',q.id,`Pay ${fmt(wage(q))}`,S.cash>=wage(q),1)}</div>`)).join('');
  if(alerts.h!=h){alerts.h=h;$('alerts').innerHTML=h}
- for(const e of $('alerts').querySelectorAll('[data-t]')){const o=[...S.corals,...S.fish].find(o=>o.id==e.dataset.t);if(o)e.textContent=`${dur(o.sick)} left to treat it.`}}
+ for(const e of $('alerts').querySelectorAll('[data-t]')){const o=all().find(o=>o.id==e.dataset.t);if(o)e.textContent=o.b!==undefined?'Not breeding until treated.':`${dur(o.sick)} left to treat it.`}}
 let last='';
 function render(){const h=V[tab]();if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tank'){for(const[k,a]of[['c',S.corals],['f',S.fish]])for(const o of a){const b=$('list').querySelector(`[data-p="${k+o.id}"]`),p=$('list').querySelector(`[data-s="${k+o.id}"]`);if(b)b.style.width=o.g*100+'%';if(p){const left=(1-o.g)*SP[o.sp].time/rate(k);p.textContent=o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?(k=='c'?'Ready to frag':'Adult'):`About ${dur(left)} left`}}}
+ if(tab=='tank')for(const o of S.pairs){const b=$('list').querySelector(`[data-p="p${o.id}"]`),p=$('list').querySelector(`[data-s="p${o.id}"]`);if(b)b.style.width=o.b*100+'%';if(p)p.textContent=o.sick?'Sick, not breeding until treated':o.b>=1?'Young are ready, waiting for space':`Next young in about ${dur((1-o.b)*batch(SP[o.sp])/rate('f'))}`}
  alerts();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('spin').textContent=sp>1?`Prize spin (${sp})`:'Prize spin';$('spin').classList.toggle('on',sp>0);
  const top=S.lv>=MAXLV,nx=top?[]:newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=(top?100:S.xp/need(S.lv)*100)+'%';$('xpn').textContent=top?'Top level':`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=top?'You have unlocked everything.':nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays a ${fmt(20*(S.lv+1)**2)} bonus`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
  $('change').textContent=`Change ${fmt(wcost())}`;$('dose').textContent=`Dose ${fmt(dcost())}`;
  $('feed').disabled=S.food>=99;$('change').disabled=S.cash<wcost()||S.water>=99;$('dose').disabled=S.cash<dcost()||S.min>=99;
- const r=S.corals.filter(ripe).length,q=spare().length;$('fragall').textContent=r?`Frag ${r} grown coral${r>1?'s':''}`:'No corals grown yet';$('fragall').disabled=!r;$('catchall').textContent=q?`Catch ${q} spare adult${q>1?'s':''}`:'Spare adults: none';$('catchall').disabled=!q;$('catchall').title='Keeps two adults of each species for breeding';
+ const r=S.corals.filter(ripe).length,q=spare().length;$('fragall').textContent=r?`Frag ${r} grown coral${r>1?'s':''}`:'No corals grown yet';$('fragall').disabled=!r;$('catchall').textContent=q?`Catch ${q} grown fish`:'No fish grown yet';$('catchall').disabled=!q;
  const g=GOALS[S.goal],gh=g?`Goal: ${g[0]}. <b>Reward ${fmt(g[2])}</b>`:'Every goal is done. <b>You are a reef legend.</b>';if($('goal').innerHTML!=gh)$('goal').innerHTML=gh;
  for(const b of $('tabs').children)b.setAttribute('aria-selected',b.dataset.tab==tab);
  const n=Object.values(S.hold).reduce((a,b)=>a+b,0);$('t-sell').textContent=n?`Sell (${n})`:'Sell'}
@@ -574,7 +583,7 @@ const go=t=>{tab=t;last='';render();$('list').scrollTop=0};
 
 /* ---------- Input, saving and the clock ---------- */
 $('tabs').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.tab)};
-$('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'?+v:v);if(a=='up'||a=='fix')paintBg();render();save()};
+$('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset;a=='sellk'?act.sell(v,1):act[a](a=='fill'||a=='pass'||a=='frag'||a=='net'||a=='pull'||a=='treat'||a=='rehome'?+v:v);if(a=='up'||a=='fix')paintBg();render();save()};
 $('spin').onclick=()=>{if(!$('reels').querySelector('img'))showReels(['pearl','star','clown']);if(!spinning)$('won').textContent='Every spin wins something.';slotUi();$('slot').showModal()};
 $('pull').onclick=pull;$('shut').onclick=()=>$('slot').close();
 for(const k in care3)$(k).onclick=()=>{care3[k]();render()};
@@ -587,6 +596,7 @@ cv.onclick=e=>{const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width
  const c=best!=null&&S.corals.find(c=>c.slot==best);
  let hit=null,fm=1e9;for(const f of S.fish){const p=pos.get(f.id);if(!p)continue;const d=Math.hypot(p.x-x,p.y-y);if(d<Math.max(p.L*.55,30)&&d<fm){fm=d;hit=f}}
  const ill=o=>say(`${SP[o.sp].name} is sick. Treatment costs ${fmt(cureCost(o))}.`);
+ if(!hit&&!(c&&c.g>=1))for(const q of S.pairs)for(const z of'ab'){const p=pos.get(q.id+z);if(p&&Math.hypot(p.x-x,p.y-y)<Math.max(p.L*.5,30)){q.sick?ill(q):say(`${SP[q.sp].name} pair: ${q.b>=1?'young are waiting for space':`next young in about ${dur((1-q.b)*batch(SP[q.sp])/rate('f'))}`}`);return render()}}
  if(hit?.sick)ill(hit);else if(c?.sick&&!hit)ill(c);else if(hit&&!(c&&c.g>=1&&m<fm)){hit.g>=1?act.net(hit.id):say(`${SP[hit.sp].name}: ${Math.floor(hit.g*100)}% grown`)}
  else if(c)c.g>=1?act.frag(c.id):say(`${nm(c.sp,c.rare)}: ${Math.floor(c.g*100)}% grown`);
  else if(best!=null){target=best;go('buy');say('Pick a coral to plant on this ledge')}
