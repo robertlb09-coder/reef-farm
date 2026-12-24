@@ -98,10 +98,23 @@ dialog::backdrop{background:#031a28cc}
 .mt:focus-visible{outline-offset:-3px}
 .mt img{position:absolute;left:4%;top:4%;width:92%;height:92%;padding:5%;object-fit:contain;background:#dff4fd;border-radius:22%;pointer-events:none;transition:transform .2s,opacity .2s}
 .mt.sel img{background:#ffe27a;transform:scale(1.06)}.mt.gone img{transform:scale(0);opacity:0}
+.mt[data-s]:not([data-s="0"]) img{box-shadow:inset 0 0 0 3px #fff}
+.mt[data-s="1"] img,.mt[data-s="2"] img{background:#6fd0ff}
+.mt[data-s="3"] img{background:radial-gradient(#fff 25%,#ffb347 60%,#ff7a2e)}
+.mt[data-s="4"] img{background:conic-gradient(#ff6b6b,#ffd23f,#5ce08a,#4fc3ff,#b98aff,#ff6b6b)}
+.mt[data-s="1"]::before,.mt[data-s="1"]::after,.mt[data-s="2"]::before,.mt[data-s="2"]::after{content:"";position:absolute;z-index:1;width:22%;height:34%;background:#06304a;pointer-events:none}
+.mt[data-s="1"]::before{left:5%;top:33%;clip-path:polygon(100% 0,100% 100%,0 50%)}.mt[data-s="1"]::after{right:5%;top:33%;clip-path:polygon(0 0,0 100%,100% 50%)}
+.mt[data-s="2"]::before,.mt[data-s="2"]::after{width:34%;height:22%;left:33%}
+.mt[data-s="2"]::before{top:5%;clip-path:polygon(0 100%,100% 100%,50% 0)}.mt[data-s="2"]::after{bottom:5%;clip-path:polygon(0 0,100% 0,50% 100%)}
+.mt.sel img{background:#ffe27a}.mt.gone::before,.mt.gone::after{display:none}
+.mt.made img{animation:made .35s}@keyframes made{0%{transform:scale(.4)}60%{transform:scale(1.25)}}
+.zap{position:absolute;z-index:2;pointer-events:none;background:#fff;border-radius:99px;animation:zap .4s ease-out forwards}
+@keyframes zap{0%{opacity:.95;transform:scale(.1)}50%{opacity:.8}100%{opacity:0;transform:scale(1)}}
+#m-help{margin:10px 0 0;text-align:left}#m-help summary{padding:8px 4px}#m-help p{font-weight:600;margin:0 4px 8px}
 #m-msg{min-height:48px;display:grid;place-content:center}
 #pz .f{display:flex;gap:8px;justify-content:center}#pz .f button{flex:1}#m-new{background:#ffe27a;color:#0c2b3a}#m-shut{background:#0003;color:#fff}
 #pz #m-warn{position:absolute;left:10px;right:10px;top:8px;margin:0;background:#fff3cf;color:#0c2b3a;border-radius:10px;padding:6px}
-@media(prefers-reduced-motion:reduce){.mt,.mt img{transition:none}}
+@media(prefers-reduced-motion:reduce){.mt,.mt img{transition:none}.mt.made img{animation:none}.zap{display:none}}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#0c2b3a;color:#fff;border:2px solid #ffe27a;border-radius:14px;padding:10px 18px;font-weight:700;width:max-content;max-width:calc(100vw - 32px);z-index:5;pointer-events:none}
 #toast:empty{display:none}
 details{color:#fff;margin-top:26px}summary{cursor:pointer;font-weight:800;padding:10px 0;min-height:44px}
@@ -143,7 +156,7 @@ body.menu #toast{bottom:auto;top:12px}}
 <p>Harvesting, planting, selling, breeding, upgrades, orders and goals all earn XP. Each new level pays a cash bonus and unlocks something: new corals and fish, automatic equipment, or staff. The frag technician (level 6) cuts frags from grown corals. The fish wrangler (level 8) catches and sells grown fish. The salesperson (level 10) sells your holding tank. All of them leave enough stock for open orders. Hire, train, pause or pay them in the Gear menu: wages are due every minute, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair it or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not treat it within three minutes. A breeding pair never dies, but a sick one stops breeding until you treat it. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p>
 <p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. Spins are never sold.</p>
-<p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and longer rows and chain reactions score more. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
+<p>Reef match is a puzzle you can play for XP as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each round has 20 swaps, and swaps that match nothing are free. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it.</p>
 <p>The game saves in this browser and keeps growing for up to four hours while you are away. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
 <p id="ios-p" hidden>To put the game on your home screen, open it in Safari, tap Share, then Add to Home Screen.</p>
@@ -158,7 +171,12 @@ body.menu #toast{bottom:auto;top:12px}}
 <div id="m-top"><span id="m-mv"></span><span id="m-sc"></span></div>
 <p id="m-xp"></p><p id="m-warn" hidden>Your tank needs help</p>
 <div id="board" role="group" aria-label="Puzzle board, 7 by 7"></div>
-<p id="m-msg" role="status"></p><div class="f"><button id="m-new" hidden>Play again</button><button id="m-shut">Close</button></div></div></dialog>
+<p id="m-msg" role="status"></p><div class="f"><button id="m-new" hidden>Play again</button><button id="m-shut">Close</button></div>
+<details id="m-help"><summary>Special items</summary>
+<p><b>Water jet</b>, from four in a row: clears the whole row or column its arrows point along.</p>
+<p><b>Bubble burst</b>, from a square of four, or an L or T shape: clears everything around it.</p>
+<p><b>Rainbow pearl</b>, from five in a row: swap it with any item to clear every one of that kind.</p>
+<p>Jets and bursts go off when you match them. Swapping two special items sets both off at once.</p></details></div></dialog>
 <div id="toast" role="status"></div>
 <script>
 /* ---------- Game data: change numbers here to rebalance ---------- */
@@ -247,7 +265,7 @@ function clean(o){ // accept only known ids and finite numbers from a save
  for(const q of GEAR)s.g[q.id]=Math.floor(num(o.g?.[q.id],s.g[q.id],q.lv.length>2?1:0,q.lv.length>2?5:1));
  for(const k in s.n)s.n[k]=num(o.n?.[k],0);
  s.ev=num(o.ev,240,0,400);s.spins=Math.floor(num(o.spins,0,0,9));s.luck=num(o.luck,0,0,600);if(/^\d{4}-\d{1,2}-\d{1,2}$/.test(o.day))s.day=o.day;for(const k in FAIL)if(o.br?.[k]&&s.g[k])s.br[k]=1;
- s.best=Math.floor(num(o.best,0));const m=o.m3;if(Array.isArray(m?.b)&&m.b.length==49&&m.b.every(v=>Number.isInteger(v)&&v>=0&&v<6)&&m.mv>0)s.m3={b:[...m.b],mv:Math.floor(num(m.mv,20,1,20)),sc:Math.floor(num(m.sc,0,0,1e5))};
+ s.best=Math.floor(num(o.best,0));const m=o.m3;if(Array.isArray(m?.b)&&m.b.length==49&&m.b.every(v=>Number.isInteger(v)&&v>=0&&(v==40||v<40&&v%10<6))&&m.mv>0)s.m3={b:[...m.b],mv:Math.floor(num(m.mv,20,1,20)),sc:Math.floor(num(m.sc,0,0,1e5))};
  let id=1;const used=new Set();
  s.corals=(Array.isArray(o.corals)?o.corals:[]).filter(c=>SP[c?.sp]?.k=='c'&&Number.isInteger(c.slot)&&c.slot>=0&&c.slot<SLOTS[s.g.tank-1]&&!used.has(c.slot)&&used.add(c.slot)).map(c=>({id:id++,sp:c.sp,slot:c.slot,g:num(c.g,0,0,1),rare:c.rare?1:0,...(c.sick?{sick:num(c.sick,180,1,180)}:{})}));
  s.fish=(Array.isArray(o.fish)?o.fish:[]).filter(f=>SP[f?.sp]?.k=='f').slice(0,FCAP[s.g.tank-1]).map(f=>({id:id++,sp:f.sp,g:num(f.g,0,0,1),...(f.sick?{sick:num(f.sick,180,1,180)}:{})}));
@@ -440,6 +458,9 @@ const SFX={
  goal(t){run(t,[659,784,1047],.11,.14,.6)},
  lucky(t){run(t,[1047,1319,1568,2093,2637],.06,.09,.5)},
  reels(t){hiss(t,900,1600,.12,.25);let x=.1,g=.05;while(x<2.3){tone(t+x,1500,1100,.02,.05,'square');x+=g;g*=1.05}for(const x of[1.3,1.85,2.4]){tone(t+x,190,90,.1,.3);hiss(t+x,1800,900,.04,.25,2)}},
+ made(t){run(t+.06,[1047,1397,1760],.06,.12,.4)},
+ blast(t){hiss(t,500,4200,.32,.4,.8,.03);tone(t,170,60,.3,.35);for(let i=0;i<5;i++)bub(t+.06+i*.05,360+Math.random()*500,.12)},
+ rainbow(t){run(t,[784,988,1175,1397,1568,1976],.055,.12,.5);hiss(t,900,6000,.45,.22,.8,.1)},
  match(t,n=1){const f=523*2**(Math.min(n-1,8)/6);bub(t,f*.7,.2);bub(t+.05,f*.9,.18);bell(t+.08,f,.14,.35);bell(t+.14,f*1.5,.1,.35)},
  small(t){run(t,[659,784],.1,.13,.35)},
  win(t){run(t,[784,988,1175,1568],.09,.14,.5);[.42,.5,.58].forEach(x=>bell(t+x,2093,.09,.3))},
@@ -530,6 +551,7 @@ function sym(id){if(syms[id])return syms[id];const a=document.createElement('can
  else if(id=='kit'){rnd(c,-22,-60,44,26,8,'#7a1c10');rnd(c,-13,-52,26,18,4,'#fffaf0');rnd(c,-66,-42,132,98,14,'#b92a1b');rnd(c,-66,-42,132,84,14,'#e8432f');el(c,0,2,34,34,'#fff');rnd(c,-7,-20,14,44,3,'#1a9c78');rnd(c,-22,-5,44,14,3,'#1a9c78')}
  else if(id=='pearl'){const shell=(y,f,g,d)=>{c.fillStyle=f;c.beginPath();c.moveTo(-70,y);c.bezierCurveTo(-66,y+d*74,66,y+d*74,70,y);c.fill();for(let i=-2;i<3;i++)ln(c,[i*7,y,i*22,y+d*44],g,4)};shell(4,'#a56bd0','#d9b0f0',-1);el(c,0,6,70,14,'#5a2a80');shell(8,'#8a4fb8','#c79be6',1);el(c,0,-4,25,25,'#fffdf5');el(c,5,2,18,17,'#f3e3ef');el(c,-8,-12,8,6,'#fff')}
  else if(id=='bag'){c.strokeStyle='#7a1c10';c.lineWidth=9;c.beginPath();c.arc(0,-26,24,Math.PI,T);c.stroke();rnd(c,-52,-28,104,96,12,'#b92a1b');rnd(c,-52,-28,104,84,12,'#e8432f');c.save();c.translate(0,46);c.scale(.62,.62);DRAW.nest(c,100,0,rng(7),['#fff3dc','#fff3dc','#ffe27a']);c.restore()}
+ else if(id=='rainbow'){el(c,3,5,54,54,'#5a7a9a');el(c,0,0,54,54,'#f3e3ef');el(c,7,8,42,40,'#d9c8f0');el(c,-2,-2,42,42,'#fffdf5');el(c,-20,-22,15,11,'#fff',-.6);for(const[x,y,r]of[[30,-34,16],[-34,30,11]]){c.fillStyle='#ffe27a';c.beginPath();for(let i=0;i<8;i++){const q=i%2?r*.3:r,n=i/8*T;c.lineTo(x+Math.cos(n)*q,y+Math.sin(n)*q)}c.fill()}}
  else if(id=='btang')fish(c,'btang',132,.3);
  else if(id=='kelp'){for(const[x,h,k]of[[-34,92,-1],[34,84,1],[0,122,1]]){c.strokeStyle='#14713f';c.lineWidth=9;c.lineCap='round';c.beginPath();c.moveTo(x,62);c.quadraticCurveTo(x+k*22,62-h/2,x,62-h);c.stroke();for(let i=0;i<4;i++){const y=48-i*h/4.4;el(c,x-13,y,16,8,i%2?'#35b862':'#23994f',.5);el(c,x+13,y-7,16,8,i%2?'#23994f':'#4fd07a',-.5)}}}
  else if(id=='snail'){el(c,4,50,66,13,'#c98a5a');el(c,-52,34,15,22,'#e0a878',-.3);for(const x of[-62,-46]){ln(c,[x+4,22,x,-2],'#e0a878',6);el(c,x,-4,6,6,'#17323f')}el(c,14,2,50,46,'#8a5a00');el(c,14,-2,48,44,'#ffcf33');c.strokeStyle='#b87a00';c.lineWidth=8;c.lineCap='round';c.beginPath();for(let a=0;a<14;a+=.2){const r=3+a*2.4;c.lineTo(16+Math.cos(a)*r,-2+Math.sin(a)*r)}c.stroke()}
@@ -660,30 +682,57 @@ const shut=()=>{const was=tab;tab=null;target=null;mark1();render();if(was&&$('p
 
 /* ---------- Reef match: a swap-three puzzle that pays XP ---------- */
 const MT=[['clown','Clownfish'],['btang','Blue tang'],['pearl','Clam'],['snail','Snail'],['kelp','Kelp'],['crab','Crab']],MN=7,MOVES=20;
-const MREF=1300,MPAY=.06,MCAP=.12; // a round scoring MREF pays MPAY of the XP for the next level, up to MCAP
+const MREF=1900,MPAY=.06,MCAP=.12; // a round scoring MREF pays MPAY of the XP for the next level, up to MCAP
 let mb=null,mel=[],mmv=0,msc=0,mbusy=0,msel=-1,mfor=null,mfoc=24;
 const mrnd=()=>Math.random()*MT.length|0,nap=ms=>new Promise(r=>setTimeout(r,calm.matches?ms/3:ms));
-function mruns(b){const r=[];for(let l=0;l<MN*2;l++){let s=[];for(let k=0;k<=MN;k++){const i=k<MN?(l<MN?l*MN+k:k*MN+l-MN):-1;if(s.length&&i>=0&&b[i]==b[s[0]])s.push(i);else{if(s.length>2)r.push(s);s=i>=0?[i]:[]}}}return r}
-const mpts=(r,chain)=>r.reduce((a,s)=>a+s.length*10+(s.length-3)*20,0)*chain;
+// a cell holds a kind 0-5, plus 10 for a jet along its row, 20 for one along its column, 30 for a burst; 40 is a rainbow pearl
+const kd=v=>v<40?v%10:-1,spc=v=>v/10|0,mname=v=>v==40?'Rainbow pearl':MT[kd(v)][1]+['',', water jet along the row',', water jet along the column',', bubble burst'][spc(v)];
+function mruns(b){const r=[];for(let l=0;l<MN*2;l++){let s=[];for(let k=0;k<=MN;k++){const i=k<MN?(l<MN?l*MN+k:k*MN+l-MN):-1;if(s.length&&i>=0&&kd(b[i])>=0&&kd(b[i])==kd(b[s[0]]))s.push(i);else{if(s.length>2)r.push(s);s=i>=0?[i]:[]}}}return r}
+// rows of three or more and squares of four, joined into one group where they overlap
+function mgroups(b){let out=[];const add=g=>{const hit=out.filter(o=>o.c.some(i=>g.c.includes(i)));for(const o of hit){g={c:[...new Set([...o.c,...g.c])],run:Math.max(o.run,g.run),row:o.run>g.run?o.row:g.row,burst:o.burst||g.burst||(o.run&&g.run&&o.row!=g.row)}}out=out.filter(o=>!hit.includes(o)).concat(g)};
+ for(const s of mruns(b))add({c:s,run:s.length,row:s[1]-s[0]==1,burst:false});
+ for(let y=0;y<MN-1;y++)for(let x=0;x<MN-1;x++){const i=y*MN+x,c=[i,i+1,i+MN,i+MN+1];if(kd(b[i])>=0&&c.every(k=>kd(b[k])==kd(b[i])))add({c,run:0,row:false,burst:true})}
+ return out}
+const mall=(b,k)=>b.map((v,i)=>kd(v)==k?i:-1).filter(i=>i>=0);
+// swapping a rainbow pearl with anything, or two special items with each other, always works
+function mcombo(b,i,j){const A=b[i],B=b[j];if(A==40&&B==40)return b.map((v,k)=>k);
+ if(A==40||B==40){const o=A==40?B:A,c=mall(b,kd(o));if(spc(o))c.forEach((k,n)=>{if(!spc(b[k]))b[k]=kd(o)+10*(spc(o)==3?3:1+n%2)});return[...c,A==40?i:j]}
+ return spc(A)&&spc(B)?[i,j]:null}
+// works out one collapse: what goes, which special items appear, and the points. Returns null when nothing matches
+function mstep(b,chain,at=[],seed=null){const gone=new Set(),make=new Map(),log=[];let p=0;
+ if(seed){seed.forEach(i=>gone.add(i));p=seed.length*10}
+ else{const gs=mgroups(b);if(!gs.length)return null;for(const g of gs){g.c.forEach(i=>gone.add(i));p+=g.c.length*10+(g.c.length-3)*20;
+  const s=g.run>4?4:g.burst?3:g.run>3?(g.row?1:2):0;if(s)make.set(at.find(i=>g.c.includes(i))??g.c[g.c.length>>1],s==4?40:kd(b[g.c[0]])+s*10)}}
+ const n0=gone.size,q=[...gone];
+ for(let n=0;n<q.length;n++){const i=q[n],s=spc(b[i]),x=i%MN,y=i/MN|0;if(!s||(s==4&&seed?.includes(i)))continue;log.push([i,s]);let hit=[];
+  if(s==1)hit=[...Array(MN)].map((_,k)=>y*MN+k);else if(s==2)hit=[...Array(MN)].map((_,k)=>k*MN+x);
+  else if(s==3){for(let v=Math.max(0,y-1);v<=Math.min(MN-1,y+1);v++)for(let u=Math.max(0,x-1);u<=Math.min(MN-1,x+1);u++)hit.push(v*MN+u)}
+  else hit=MT.map((_,k)=>mall(b,k)).sort((a,c)=>c.length-a.length)[0];
+  for(const k of hit)if(!gone.has(k)){gone.add(k);q.push(k)}}
+ p+=(gone.size-n0)*10;make.forEach((v,i)=>{gone.delete(i);b[i]=v});
+ return{gone,make,log,p:p*chain}}
 const mswap=(a,i,j)=>{[a[i],a[j]]=[a[j],a[i]]};
-function mmoves(b){const out=[];for(let i=0;i<b.length;i++)for(const j of[i%MN<MN-1?i+1:-1,i+MN<b.length?i+MN:-1])if(j>0){mswap(b,i,j);const r=mruns(b);mswap(b,i,j);if(r.length)out.push([i,j,mpts(r,1)])}return out}
-function mfresh(){let b;do b=[...Array(MN*MN)].map(mrnd);while(mruns(b).length||!mmoves(b).length);return b}
+function mmoves(b){const out=[];for(let i=0;i<b.length;i++)for(const j of[i%MN<MN-1?i+1:-1,i+MN<b.length?i+MN:-1])if(j>0){const c=[...b];mswap(c,i,j);const r=mstep(c,1,[j,i],mcombo(c,i,j));if(r)out.push([i,j,r.p])}return out}
+function mfresh(){let b;do b=[...Array(MN*MN)].map(mrnd);while(mgroups(b).length||!mmoves(b).length);return b}
 // everything above a gap falls; new items start above the board. from[i] is where the item now at i came from
 function mdrop(b,gone){const nb=[],from=[];for(let x=0;x<MN;x++){let w=MN-1;for(let y=MN-1;y>=0;y--)if(!gone.has(y*MN+x)){nb[w*MN+x]=b[y*MN+x];from[w*MN+x]=y*MN+x;w--}
  for(let y=w;y>=0;y--){nb[y*MN+x]=mrnd();from[y*MN+x]=(y-w-1)*MN+x}}return[nb,from]}
 const mfrac=sc=>clamp(sc/MREF*MPAY,0,MCAP),mworth=sc=>S.lv>=MAXLV?fmt(lots(40*sc/MREF)):`${Math.round(need(S.lv)*mfrac(sc))} XP`;
 const mput=(e,i)=>e.style.transform=`translate(${(i%MN+MN)%MN*100}%,${Math.floor(i/MN)*100}%)`;
-function mskin(e,k){e.firstChild.src=sym(MT[k][0]);e.classList.remove('gone')}
-function mplace(){mel.forEach((e,i)=>{mput(e,i);e.dataset.i=i;e.tabIndex=i==mfoc?0:-1;e.classList.toggle('sel',i==msel);e.setAttribute('aria-pressed',i==msel);e.setAttribute('aria-label',`${MT[mb[i]][1]}, row ${Math.floor(i/MN)+1}, column ${i%MN+1}`)})}
+function mskin(e,v){const src=sym(v==40?'rainbow':MT[kd(v)][0]);if(e.firstChild.src!=src)e.firstChild.src=src;e.dataset.s=spc(v);e.classList.remove('gone','made')}
+function mzap(i,s){const c=100/MN,x=i%MN,y=i/MN|0,z=document.createElement('i'),r=s==1?[0,y+.3,MN,.4]:s==2?[x+.3,0,.4,MN]:s==3?[x-1,y-1,3,3]:[0,0,MN,MN];z.className='zap';['left','top','width','height'].forEach((k,n)=>z.style[k]=r[n]*c+'%');if(s>3)z.style.opacity=.5;$('board').append(z);setTimeout(()=>z.remove(),450)}
+function mplace(){mel.forEach((e,i)=>{mput(e,i);e.dataset.i=i;e.tabIndex=i==mfoc?0:-1;e.classList.toggle('sel',i==msel);e.setAttribute('aria-pressed',i==msel);e.setAttribute('aria-label',`${mname(mb[i])}, row ${Math.floor(i/MN)+1}, column ${i%MN+1}`)})}
 function mdraw(){if(!mel.length){$('board').innerHTML='<button class="mt"><img alt="" draggable="false"></button>'.repeat(MN*MN);mel=[...$('board').children]}mel.forEach((e,i)=>mskin(e,mb[i]));mplace()}
 function mui(){$('m-mv').textContent=`${mmv} swap${mmv==1?'':'s'} left`;$('m-sc').textContent=`Score ${msc.toLocaleString('en-US')}`;$('m-xp').textContent=mmv?`Worth ${mworth(msc)} so far`:`Best score ${S.best.toLocaleString('en-US')}`;$('m-new').hidden=mmv>0||mbusy}
-function mbegin(){const m=S.m3;mb=m?[...m.b]:mfresh();mmv=m?m.mv:MOVES;msc=m?m.sc:0;mfor=S;msel=-1;mdraw();$('m-msg').textContent=m?'Welcome back to your round.':'Swipe an item to line up three in a row.';mui()}
+function mbegin(){const m=S.m3;mb=m?[...m.b]:mfresh();mmv=m?m.mv:MOVES;msc=m?m.sc:0;mfor=S;msel=-1;mdraw();$('m-msg').textContent=m?'Welcome back to your round.':'Line up three in a row. Four, five or a square makes a special item.';mui()}
 async function mgo(i,j){if(mbusy||mmv<1)return;mbusy=1;msel=-1;const own=S,sw=()=>{mswap(mb,i,j);mswap(mel,i,j);mplace()};sw();sfx('tap');await nap(180);
- let r=mruns(mb);if(!r.length){sw();sfx('no');$('m-msg').textContent='No match there, so that swap was free.';await nap(180);mbusy=0;return}
- const kb=mel.includes(document.activeElement);mfoc=j;mmv--;let chain=0,sum=0;
- while(r.length){chain++;const p=mpts(r,chain),gone=new Set(r.flat());msc+=p;sum+=p;gone.forEach(k=>mel[k].classList.add('gone'));sfx('match',chain);mui();$('m-msg').textContent=chain>1?`Chain of ${chain}! +${sum}`:`+${sum}`;await nap(230);
+ const seed=mcombo(mb,i,j);let r=mstep(mb,1,[j,i],seed);if(!r){sw();sfx('no');$('m-msg').textContent='No match there, so that swap was free.';await nap(180);mbusy=0;return}
+ const kb=mel.includes(document.activeElement);mfoc=j;mmv--;let chain=0,sum=0,note='';
+ while(r){chain++;const gone=r.gone;msc+=r.p;sum+=r.p;mel.forEach((e,k)=>mskin(e,mb[k]));gone.forEach(k=>mel[k].classList.add('gone'));r.make.forEach((v,k)=>{mel[k].classList.add('made');note=['','Water jet','Water jet','Bubble burst','Rainbow pearl'][spc(v)]+' made! '});r.log.forEach(l=>mzap(...l));
+  const big=chain==1&&seed&&seed.some(k=>k==i||k==j)&&!r.log.length||r.log.some(l=>l[1]==4);if(big)mzap(24,4);
+  sfx('match',chain);if(big)sfx('rainbow');else if(r.log.length)sfx('blast');if(r.make.size)sfx('made');mui();$('m-msg').textContent=`${note}${chain>1?`Chain of ${chain}! `:''}+${sum}`;await nap(r.log.length||r.make.size?330:230);
   const[nb,from]=mdrop(mb,gone),free=[...gone].map(k=>mel[k]),ne=[];from.forEach((f,k)=>{if(f>=0)ne[k]=mel[f];else{const e=ne[k]=free.pop();e.style.transition='none';mskin(e,nb[k]);mput(e,f)}});
-  void $('board').offsetHeight;mel=ne;mb=nb;mel.forEach(e=>e.style.transition='');mplace();await nap(260);r=mruns(mb)}
+  void $('board').offsetHeight;mel=ne;mb=nb;mel.forEach(e=>e.style.transition='');mplace();await nap(260);r=mstep(mb,chain+1)}
  if(mmv&&!mmoves(mb).length){mb=mfresh();mdraw();$('m-msg').textContent='No matches were left, so the board was shuffled.'}
  mbusy=0;if(S!==own){mb=null;return}
  if(mmv)S.m3={b:[...mb],mv:mmv,sc:msc};else mend();mui();if(kb)mel[mfoc].focus();save()}
