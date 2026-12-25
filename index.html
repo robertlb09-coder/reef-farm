@@ -165,9 +165,9 @@ body.menu #toast{bottom:auto;top:12px}}
 <p>You run a reef store. Tap anywhere to walk there, or use the arrow keys. Walk to an empty tank and choose which coral or fish to grow in it. When it is finished, walk to the tank to harvest it, then choose what grows there next. Corals give three frags, fish tanks give two fish.</p>
 <p>Customers line up at the counter. Stand on the Sell spot by the register and they are served one after another, as long as you have what they want. A green outline means you do. The list of what to grow shows the same line, with the items you are short of at the top. From level 3 some want several things at once, and orders get bigger as you level up; each extra kind adds 10% to the price. Someone who cannot get everything they came for settles for what you have. Collectors, with gold bubbles, want more, pay half as much again and will not change their minds, but they leave if they wait too long.</p>
 <p>Stand on the Care spot to feed the fish, change the water, dose alkalinity and repair broken equipment. Keep all three meters above 40 for full-speed growth, and above 70 for a 15% bonus. Water changes, dosing and repairs cost money. Rare colour morphs sell for three times the price.</p>
-<p>Planting, harvesting, selling, upgrades and goals all earn XP. Levels never run out. Each one pays a cash bonus, and most up to level 18 unlock something: new corals and fish, staff or staff training. From level 16 on, every level also raises all your sale prices by 5%. Stand on the Gear spot to upgrade tank size, lights, water flow and filtration, which have no top level either; bigger tank sizes also add tanks, up to 20.</p>
+<p>Planting, harvesting, selling, upgrades and goals all earn XP. You start with one coral and one fish, and the rest of the store opens up as you level: tank size and lights at level 2, water flow and the prize machine at level 3, filtration at level 4, and staff from level 6. Levels never run out. Each one pays a cash bonus, and most up to level 18 unlock something: new corals and fish, staff or staff training. From level 16 on, every level also raises all your sale prices by 5%. Stand on the Gear spot to upgrade tank size, lights, water flow and filtration, which have no top level either; bigger tank sizes also add tanks, up to 20.</p>
 <p>The frag technician (level 6) harvests finished corals, the fish wrangler (level 8) harvests finished fish and the cashier (level 10) serves customers. You always choose what grows next. Hire, train, pause or pay them at the Gear spot: wages are due for every minute they have something to do, even while you are away, and anyone you cannot pay stops work until you do.</p>
-<p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not walk over and treat it within three minutes. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p><p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. You can also buy spins with the money you earn in the game. Each one you buy raises the next price by 20%, and the price drops back after ten minutes without buying. Buying 3, 5 or 10 at once costs 10%, 20% or 30% less.</p>
+<p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not walk over and treat it within three minutes. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p><p>From level 3 the prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. You can also buy spins with the money you earn in the game. Each one you buy raises the next price by 20%, and the price drops back after ten minutes without buying. Buying 3, 5 or 10 at once costs 10%, 20% or 30% less.</p>
 <p>Reef match is a puzzle you can play for XP and money as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each level gives you 20 swaps to reach a target score, and swaps that match nothing are free. Clear it to move on to the next level, which needs a slightly higher score and pays a little more, as do any swaps you have left. If you miss the target you still earn a little, and you can try the level again. There is always a match to find: after ten seconds without a move, two items you can swap start to pulse. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it. Pinch the store, or use the + and - buttons, to zoom in; the view follows you as you walk.</p>
 <p>Sound starts after your first tap. On an iPhone it can play even in silent mode, so use the Sound button at the top to turn it off.</p>
 <p>The game saves in this browser and keeps growing at half speed while you are away, for up to two hours. To move it to another device, copy your save code and load it there.</p>
@@ -252,7 +252,11 @@ const GOALS=[
 // after the list, there is a new goal every five levels
 const goalAt=i=>{if(i<GOALS.length)return GOALS[i];const l=20+5*(i-GOALS.length+1);return[`Reach level ${l}`,s=>s.lv>=l,250*l*l]};
 // player level that unlocks each species
-const LV={zoa:1,mush:1,chromis:1,gsp:2,clown:2,leather:3,fire:4,brain:5,gramma:6,hammer:7,mand:8,torch:9,flame:10,monti:11,ytang:12,nest:13,btang:14,acro:15};
+// OLDLV is what a few of them needed before the early game was simplified, so older saves keep what they had
+const OLDLV={mush:1,clown:2,gsp:2,leather:3,fire:4,brain:5,gramma:6};
+// player level at which each kind of equipment, and the prize machine, first appears
+const GLV={tank:2,light:2,flow:3,skim:4},PRIZELV=3;
+const LV={zoa:1,chromis:1,mush:2,clown:3,gsp:4,leather:5,fire:5,brain:6,gramma:7,hammer:7,mand:8,torch:9,flame:10,monti:11,ytang:12,nest:13,btang:14,acro:15};
 // XP to go from level l to l+1; levels never run out. From FAMELV on, each level also raises every sale price
 const need=l=>Math.round(18*l**2.35+22)*5,FAMELV=15,FAME=.05,fame=()=>1+FAME*Math.max(0,S.lv-FAMELV);
 // each list is [hired, trained, expert]: price, level needed, seconds between jobs, wages per minute
@@ -267,7 +271,7 @@ const SELLXP=id=>Math.ceil(XPH[id]/12); // XP per item sold
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>{const u=[[1e12,'T'],[1e9,'B'],[1e7,'M']].find(u=>n>=u[0]);return'$'+(u?(n/(u[1]=='M'?1e6:u[0])).toLocaleString('en-US',{maximumFractionDigits:2})+u[1]:Math.round(n).toLocaleString('en-US'))};
 // tanks holds one crop (or null) for each tank in the store; last remembers what each tank grew before
-const zero=()=>({v:1,gv:2,sv:3,lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,sb:0,sbt:0,m3:null,ml:1,cash:40,t:Date.now(),food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
+const zero=()=>({v:1,gv:2,sv:3,nl:1,ok:[],lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,sb:0,sbt:0,m3:null,ml:1,cash:40,t:Date.now(),food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
  tanks:[{sp:'zoa',g:.85,rare:0},{sp:'chromis',g:.5,rare:0},null,null],last:{},hold:{},mk:{},goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
@@ -297,6 +301,7 @@ function clean(o){ // accept only known ids and finite numbers from a save
   for(const p of list(o.pairs).slice(0,8))if(SP[p?.sp]?.k=='f')s.cash+=SP[p.sp].cost*6}
  // an even older save starts at the level that covers everything it already had
  s.lv=old?Math.max(1,...s.tanks.filter(Boolean).map(c=>SP[c.sp].lvl),...Object.keys(s.hold).map(k=>SP[k.replace('*','')].lvl),...[...CORALS,...FISH].filter(c=>c.k=='c'?s.g.light>=c.light&&s.g.flow>=c.flow:s.g.tank>=c.tank).filter(c=>c.light>1||c.tank>1).map(c=>c.lvl)):Math.floor(num(o.lv,1,1,1e6));
+ s.ok=o.nl===1?list(o.ok).filter(k=>OLDLV[k]):Object.keys(OLDLV).filter(k=>s.lv>=OLDLV[k]&&s.lv<LV[k]);
  s.xp=num(o.xp,0);if(five)s.xp*=need(s.lv)/(Math.round(9.5*s.lv**1.98+25)*5); // same share of the way to the next level
  return s}
 const tm={frag:0,fish:0,sell:0};
@@ -307,7 +312,7 @@ const ripe=o=>!!o&&o.g>=1&&!o.sick;
 function gain(n){S.xp+=n;let up=0,cash=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up++;cash+=20*S.lv**2}
  if(!up)return;S.cash+=cash;if(away)return;
  const u=newAt(S.lv);$('lvup').innerHTML=`<strong>Level ${S.lv}</strong>${fmt(cash)} bonus${u.length?`<br>Unlocked: ${u.join(', ')}`:''}${S.lv>FAMELV?`<br>Sale prices are now ${Math.round((fame()-1)*100)}% higher`:''}`;$('lvup').hidden=false;clearTimeout(gain.t);gain.t=setTimeout(()=>$('lvup').hidden=true,5000);sfx('level')}
-const newAt=l=>[...CORALS,...FISH].filter(s=>s.lvl==l).map(s=>s.name.toLowerCase()).concat(STAFF.flatMap(q=>q.lvl.map((x,i)=>x==l?(i?`${q.lv[i].toLowerCase()} ${q.name.toLowerCase()}`:q.name.toLowerCase()):0).filter(Boolean)));
+const newAt=l=>[...CORALS,...FISH].filter(s=>s.lvl==l&&!S.ok.includes(s.id)).map(s=>s.name.toLowerCase()).concat({2:['tank and light upgrades'],3:['water flow upgrades','the prize machine'],4:['filtration upgrades']}[l]||[],STAFF.flatMap(q=>q.lvl.map((x,i)=>x==l?(i?`${q.lv[i].toLowerCase()} ${q.name.toLowerCase()}`:q.name.toLowerCase()):0).filter(Boolean)));
 let S=zero(),tab=null,target=null,away=null;
 const all=()=>S.tanks.filter(Boolean),crops=k=>all().filter(t=>SP[t.sp].k==k),nslot=()=>SLOTS(S.g.tank);
 const care=v=>v>=40?1:.25+.75*v/40;
@@ -315,7 +320,8 @@ const thriving=()=>(S.food>70||!crops('f').length)&&S.water>70&&S.min>70;
 // overall growing speed for corals and fish: lower is slower
 const GROW=.8;
 const rate=k=>GROW*(k=='c'?(S.br.light?.3:LMUL(S.g.light))*(S.br.flow?.5:FMUL(S.g.flow))*care(S.min):TMUL(S.g.tank)*care(S.food))*care(S.water)*(thriving()?1.15:1);
-const open=s=>S.lv>=s.lvl&&(s.k=='c'?S.g.light>=s.light&&S.g.flow>=s.flow:S.g.tank>=s.tank);
+const known=s=>S.lv>=s.lvl||S.ok.includes(s.id),gearOn=id=>S.lv>=GLV[id]||S.g[id]>1||!!S.br[id],gearSpot=()=>GEAR.some(q=>gearOn(q.id));
+const open=s=>known(s)&&(s.k=='c'?S.g.light>=s.light&&S.g.flow>=s.flow:S.g.tank>=s.tank);
 const mk=id=>S.mk[id]??1;
 const price=key=>{const r=key.endsWith('*'),id=r?key.slice(0,-1):key;return Math.max(1,Math.round(SP[id].price*mk(id)*fame()*(r?3:1)))};
 // one harvest gives YIELD items; starting a new crop costs SEED of what the harvest usually sells for
@@ -327,7 +333,7 @@ const troubles=()=>Object.keys(S.br).length+all().filter(c=>c.sick).length;
 const any=a=>a[Math.random()*a.length|0],low=s=>s.name.toLowerCase();
 function trouble(){const o=all().filter(c=>!c.sick&&c.g<1);
  if(Math.random()<.55&&o.length){const c=any(o),i=S.tanks.indexOf(c);c.sick=SICK;say(`Tank ${i+1}: your ${low(SP[c.sp])} ${SP[c.sp].k=='c'?'is bleaching':'has white spot disease'}`)}
- else{const q=any(GEAR.filter(q=>FAIL[q.id]&&!S.br[q.id]));if(!q)return;S.br[q.id]=1;say(`${FAIL[q.id][0]}: ${FAIL[q.id][1]}`)}
+ else{const q=any(GEAR.filter(q=>FAIL[q.id]&&!S.br[q.id]&&gearOn(q.id)));if(!q)return;S.br[q.id]=1;say(`${FAIL[q.id][0]}: ${FAIL[q.id][1]}`)}
  sfx('alarm')}
 // problems start at level 3 and never begin or get worse while the player is away
 function mishaps(dt){if(away)return;
@@ -369,7 +375,7 @@ const act={
   const q=G.t[i];if(q)pop(q.x,q.y-G.th*.8,`+${n} ${s.k=='c'?'frags':'fish'}`);if(!quiet)sfx(s.k=='c'?'snip':'net')},
  clear(i){if(!S.tanks[i])return;S.tanks[i]=null;say(`Tank ${i+1} is empty`);sfx('crunch')},
  walk(i){shut();goTank(i)},spot(k){shut();quietGear=0;goTo(G[k].x,G[k].y)},
- up(id){const q=gearOf(id),c=gcost(q,S.g[id]);if(S.cash<c)return;S.cash-=c;S.g[id]++;delete S.br[id];S.n.up++;gain(25*(S.g[id]+1));say(`${q.name}: ${q.lv(S.g[id])}`);sfx('upgrade');while(S.tanks.length<nslot())S.tanks.push(null);layout()},
+ up(id){const q=gearOf(id),c=gcost(q,S.g[id]);if(S.cash<c||!gearOn(id))return;S.cash-=c;S.g[id]++;delete S.br[id];S.n.up++;gain(25*(S.g[id]+1));say(`${q.name}: ${q.lv(S.g[id])}`);sfx('upgrade');while(S.tanks.length<nslot())S.tanks.push(null);layout()},
  hire(id){const q=STAFF.find(q=>q.id==id),l=S.st[id],c=q.cost[l];if(c==null||S.cash<c||S.lv<q.lvl[l])return;S.cash-=c;S.st[id]++;S.on[id]=1;S.pd[id]=60;delete S.un[id];gain(60*(l+1));say(l?`${q.name} is now ${q.lv[l].toLowerCase()}`:`${q.name} hired`);sfx('hire')},
  shift(id){sfx('tap');S.on[id]=S.on[id]?0:1},
  pay(id){const w=wage(STAFF.find(q=>q.id==id));if(!S.un[id]||S.cash<w)return;S.cash-=w;S.pd[id]=60;delete S.un[id];say('Wages paid. Back to work.');sfx('sell')},
@@ -417,7 +423,7 @@ const PRIZES=[
  {id:'pearl',p:2,t:()=>`Jackpot: ${fmt(lots(250))}`,go(){S.cash+=lots(250)}}];
 const today=()=>{const d=new Date();return`${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`};
 const spinsLeft=()=>S.spins+(S.day!=today()?1:0);
-function lucky(){if(away||S.luck>0||S.spins>=99||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');sfx('lucky')},50)}
+function lucky(){if(away||S.lv<PRIZELV||S.luck>0||S.spins>=99||Math.random()>=(staffing?LUCKSTAFF:LUCK))return;S.spins++;S.luck=LUCKGAP;setTimeout(()=>{say('Lucky find: a bonus prize spin');sfx('lucky')},50)}
 // a spin costs SPINX times what its prizes are worth on average, so buying spins can never print money
 const SPINX=1.5,SPINUP=1.2,SPINREST=600e3,PACKS=[[1,0],[3,.1],[5,.2],[10,.3]];
 const spinWorth=()=>.28*lots(10)+.24*lots(40)+fame()*(1.38*bestOf(CORALS).price+.48*bestOf(FISH).price)+.09*lots(60)+.02*lots(250);
@@ -644,7 +650,7 @@ function shop(dt){if(!G.n)return;const v=G.tall?430:300;
   if(!me.path.length&&aim==i)aim=-1}
  if(at(G.care)&&!me.mv){careT+=dt;if(careT>.6){careT=0;const m=careJob();if(m)pop(G.care.x,G.care.y-G.P*1.1,m)}}else careT=.4;
  if(at(G.reg)&&!me.mv){serveT+=dt;if(serveT>.6){serveT=0;serve()}}else serveT=.3;
- if(!at(G.gear)){quietGear=0;if(tab=='gear'&&me.mv)shut()}else if(!me.mv&&still>.25&&!tab&&!quietGear&&!document.querySelector('dialog[open]')){sfx('open');go('gear')}
+ if(!at(G.gear)){quietGear=0;if(tab=='gear'&&me.mv)shut()}else if(gearSpot()&&!me.mv&&still>.25&&!tab&&!quietGear&&!document.querySelector('dialog[open]')){sfx('open');go('gear')}
  // customers come faster when there is something to buy
  nextC-=dt*(inStock()?1:.25);if(nextC<=0&&waiting().length<(G.tall?5:4)){nextC=.9+Math.random();newCustomer()}
  let k=0;for(const c of line){if(c.vip&&!c.out&&(c.p-=dt)<0){c.out=1;say('A collector got tired of waiting')}
@@ -708,7 +714,7 @@ function ring(p,s,on,t){X.save();X.translate(p.x,p.y);X.scale(1,.42);X.strokeSty
 function bubble(c){const n=c.w.length,B=Math.min(G.P*.62,G.gap*.6),h=B*[1,.74,.62][n-1],w=n>1?B*1.5:B*1.62,x=clamp(c.x-w/2,4,W-w-4),y=c.y-G.P*1.03-h*n;X.fillStyle=c.vip?'#ffe27a':'#ffffff';X.strokeStyle=fills(c)?'#1a9c78':'#0c2b3a55';X.lineWidth=fills(c)?5:3;X.beginPath();X.roundRect(x,y,w,h*n,B*.2);X.fill();X.stroke();
  c.w.forEach(([id,q],i)=>{const im=thumb(id),Y=y+h*i;if(im.complete)X.drawImage(im,x+B*.1,Y+h*.12,h*.95,h*.76);label(X,q,x+w-B*(n>1?.36:.3),Y+h*.7,h*(q>9?.46:.56),n>1&&have(id)>=q?'#08704f':'#0c2b3a')})}function draw(now){requestAnimationFrame(draw);if(!bg||!cv.width)return;const t0=now/1000,t=calm.matches?0:t0,dt=Math.min(.25,Math.max(0,t0-(draw.l||t0)));draw.l=t0;shop(dt);
  const k=cv.width/W;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);X.setTransform(k,0,0,k,0,0);
- const wq=waiting().length;ring(G.reg,'Sell',at(G.reg),t);ring(G.care,'Care',at(G.care),t);ring(G.gear,'Gear',at(G.gear),t);if(Object.keys(S.br).length||Math.min(S.water,S.min,crops('f').length?S.food:99)<40)mark(G.care.x+G.R*.8,G.care.y-G.R*.4,G.tall?1.4:.9);
+ const wq=waiting().length;ring(G.reg,'Sell',at(G.reg),t);ring(G.care,'Care',at(G.care),t);if(gearSpot())ring(G.gear,'Gear',at(G.gear),t);if(Object.keys(S.br).length||Math.min(S.water,S.min,crops('f').length?S.food:99)<40)mark(G.care.x+G.R*.8,G.care.y-G.R*.4,G.tall?1.4:.9);
  // farther things first, so people pass in front of and behind tanks
  const it=G.t.map(q=>[q.y,()=>drawTank(q.i,t)]);it.push([me.y+1,()=>{person(X,me.x,me.y,G.P,ME,t0,me.mv,me.d,me.up);const n=inStock();if(n){const z=G.P/150,bx=me.x+(me.d<0?-1:1)*G.P*.26,by=me.y-G.P*.3;rnd(X,bx-20*z,by-14*z,40*z,30*z,6*z,'#b87a42');rnd(X,bx-20*z,by-14*z,40*z,9*z,4*z,'#d79a5c')}}]);
  for(const id in crew)if(atWork(id)){const o=crew[id];it.push([o.y,()=>person(X,o.x,o.y,G.P*.94,CREW[id],t0+1,o.mv,o.d,o.up)])}
@@ -727,16 +733,18 @@ const dur=s=>s>=60?`${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,'
 const V={
  // what to grow next in the tank the player is standing at
  pick(){const i=target,o=S.tanks[i],w=wants();if(o)return`<p class="note">${SP[o.sp].name} is growing here.</p>`;
-  const row=(s,again)=>{const ok=open(s),lk=S.lv<s.lvl,need=lk?`Unlocks at level ${s.lvl}`:`Needs ${s.k=='c'?[S.g.light<s.light&&`lights ${s.light}`,S.g.flow<s.flow&&`flow ${s.flow}`].filter(Boolean).join(' and '):`tank size ${s.tank}`}`,c=seed(s);
+  const row=(s,again)=>{const ok=open(s),lk=!known(s),need=lk?`Unlocks at level ${s.lvl}`:`Needs ${s.k=='c'?[S.g.light<s.light&&`lights ${s.light}`,S.g.flow<s.flow&&`flow ${s.flow}`].filter(Boolean).join(' and '):`tank size ${s.tank}`}`,c=seed(s);
    return`<div class="row${lk?' lock':''}">${pic(s.id)}<div><strong>${again?`Same again: ${low(s)}`:s.name}</strong><p>${ok?`Ready in ${dur(s.time/rate(s.k))}<br>${YIELD[s.k]} ${s.k=='c'?'frags':'fish'}, worth about ${fmt(price(s.id)*YIELD[s.k])}${ok&&w[s.id]?`<br><span class="upp">Customers want ${w[s.id]}. You have ${have(s.id)}${growing(s.id)?`, ${growing(s.id)} growing`:''}</span>`:''}`:need}</p></div>${ok?btn('plant',s.id,`Grow ${fmt(c)}`,S.cash>=c,1):''}</div>`};
   const l=SP[S.last[i]],top=[...CORALS,...FISH].filter(s=>open(s)&&w[s.id]>have(s.id)+growing(s.id)).sort((a,b)=>b.price-a.price);
-  const by=a=>{a=a.filter(s=>!top.includes(s));const u=a.filter(open).reverse();return u.concat(a.filter(s=>!open(s))).map(s=>row(s)).join('')};
-  return`${top.length?`<h2>Customers want</h2>${top.map(s=>row(s)).join('')}`:''}${l&&open(l)&&!top.includes(l)?`<h2>Last grown here</h2>${row(l,1)}`:''}<h2>Corals</h2>${by(CORALS)}<h2>Fish</h2>${by(FISH)}`},
+  const by=a=>{a=a.filter(s=>!top.includes(s));return a.filter(open).reverse().map(s=>row(s)).join('')},sec=(h,b)=>b&&`<h2>${h}</h2>${b}`;
+  // only the next two species to come are listed, so the choice stays short
+  const soon=[...CORALS,...FISH].filter(s=>!open(s)).sort((a,b)=>known(b)-known(a)||a.lvl-b.lvl).slice(0,2);
+  return`${top.length?`<h2>Customers want</h2>${top.map(s=>row(s)).join('')}`:''}${l&&open(l)&&!top.includes(l)?`<h2>Last grown here</h2>${row(l,1)}`:''}${sec('Corals',by(CORALS))}${sec('Fish',by(FISH))}${sec('Coming next',soon.map(s=>row(s)).join(''))}`},
  tanks(){return`<h2>${all().length} of ${nslot()} tanks in use</h2><p class="note">Pick a tank to walk to it. Finished tanks are harvested when you get there.</p>${S.tanks.slice(0,nslot()).map((c,i)=>`<div class="row">${c?pic(c.sp,c.rare):`<img alt="" src="${sym('slotless')}">`}<div><strong>Tank ${i+1}${c?`: ${nm(c.sp,c.rare).toLowerCase()}`:''}</strong><p data-s="${i}"></p>${c?`<span class="bar"><i data-p="${i}"></i></span>`:''}</div><div class="acts">${btn('walk',i,'Go',1,!c||c.g>=1||c.sick)}${c&&c.g<1?btn('clear',i,'Empty it'):''}</div></div>`).join('')}`},
  stock(){const ks=Object.keys(S.hold).sort((a,b)=>price(b)-price(a));let tot=0;for(const k of ks)tot+=price(k)*S.hold[k];
   const h=ks.map(k=>{const r=k.endsWith('*'),id=k.replace('*',''),m=Math.round(mk(id)*100-100);return`<div class="row">${pic(id,r)}<div><strong>${S.hold[k]} × ${nm(id,r)}</strong><p>${fmt(price(k))} each<br>${m>2?`<span class="upp">${m}% above usual</span>`:m<-2?`<span class="dn">${-m}% below usual</span>`:'Usual price'}</p></div></div>`}).join('');
   return`<p class="note">${ks.length?`You are carrying stock worth about ${fmt(tot)}. Stand at the register to sell it.`:'You are not carrying anything. Harvest a finished tank first.'}</p>${btn('spot','reg','Go to the register',1,1)}${h}`},
- gear(){const tw=STAFF.reduce((a,q)=>a+(atWork(q.id)?wage(q):0),0);return`<h2>Staff${tw?`, ${fmt(tw)} a minute`:''}</h2><p class="note">Wages come out of your money for every minute there is work to do. If you run short, that person stops until you pay.</p>`+STAFF.map(q=>{const l=S.st[q.id],c=q.cost[l],lk=c!=null&&S.lv<q.lvl[l];return`<div class="row staff${!l&&lk?' lock':''}"><img alt="" src="${face(q.id)}"><div><strong>${q.name}${l?`, ${q.lv[l-1].toLowerCase()}`:''}</strong><p>${l?`${q.d(l-1)}.${S.un[q.id]?' <span class="dn">Stopped work: unpaid.</span>':S.on[q.id]?'':' <span class="pip">On a break, no wages.</span>'}`:`${q.d(0)}.`}<br>Wages ${fmt(q.pay[Math.max(0,l-1)])} a minute${l&&c!=null?`<br>Next: every ${q.every[l]} seconds for ${fmt(q.pay[l])} a minute.`:''}${lk?`<br>${l?'Training':'Hire'} unlocks at level ${q.lvl[l]}`:''}</p></div><div class="acts">${S.un[q.id]?btn('pay',q.id,`Pay ${fmt(wage(q))}`,S.cash>=wage(q),1):''}${c!=null?btn('hire',q.id,`${l?'Train':'Hire'} ${fmt(c)}`,!lk&&S.cash>=c,!S.un[q.id]):''}${l&&!S.un[q.id]?btn('shift',q.id,S.on[q.id]?'Pause':'Resume'):''}</div></div>`}).join('')+'<h2>Equipment</h2>'+GEAR.map(q=>{const l=S.g[q.id],c=gcost(q,l);return`<div class="row e"><div><strong>${q.name}, level ${l}</strong><p>${S.br[q.id]?`<span class="dn">Broken.</span> Repair it at the care corner for ${fmt(fixCost(q.id))}. `:''}<span class="pip">${q.lv(l)}.</span> ${q.d(l)}<br>Next: ${q.lv(l+1)}. ${q.d(l+1)}${unlocks(q.id,l+1)}</p></div>${btn('up',q.id,fmt(c),S.cash>=c,1)}</div>`}).join('')}
+ gear(){const tw=STAFF.reduce((a,q)=>a+(atWork(q.id)?wage(q):0),0);const kit=GEAR.filter(q=>gearOn(q.id)),team=STAFF.filter(q=>S.st[q.id]||S.lv>=q.lvl[0]);return'<h2>Equipment</h2>'+kit.map(q=>{const l=S.g[q.id],c=gcost(q,l);return`<div class="row e"><div><strong>${q.name}, level ${l}</strong><p>${S.br[q.id]?`<span class="dn">Broken.</span> Repair it at the care corner for ${fmt(fixCost(q.id))}. `:''}<span class="pip">${q.lv(l)}.</span> ${q.d(l)}<br>Next: ${q.lv(l+1)}. ${q.d(l+1)}${unlocks(q.id,l+1)}</p></div>${btn('up',q.id,fmt(c),S.cash>=c,1)}</div>`}).join('')+(team.length?`<h2>Staff${tw?`, ${fmt(tw)} a minute`:''}</h2><p class="note">Wages come out of your money for every minute there is work to do. If you run short, that person stops until you pay.</p>`+team.map(q=>{const l=S.st[q.id],c=q.cost[l],lk=c!=null&&S.lv<q.lvl[l];return`<div class="row staff${!l&&lk?' lock':''}"><img alt="" src="${face(q.id)}"><div><strong>${q.name}${l?`, ${q.lv[l-1].toLowerCase()}`:''}</strong><p>${l?`${q.d(l-1)}.${S.un[q.id]?' <span class="dn">Stopped work: unpaid.</span>':S.on[q.id]?'':' <span class="pip">On a break, no wages.</span>'}`:`${q.d(0)}.`}<br>Wages ${fmt(q.pay[Math.max(0,l-1)])} a minute${l&&c!=null?`<br>Next: every ${q.every[l]} seconds for ${fmt(q.pay[l])} a minute.`:''}${lk?`<br>${l?'Training':'Hire'} unlocks at level ${q.lvl[l]}`:''}</p></div><div class="acts">${S.un[q.id]?btn('pay',q.id,`Pay ${fmt(wage(q))}`,S.cash>=wage(q),1):''}${c!=null&&!lk?btn('hire',q.id,`${l?'Train':'Hire'} ${fmt(c)}`,S.cash>=c,!S.un[q.id]):''}${l&&!S.un[q.id]?btn('shift',q.id,S.on[q.id]?'Pause':'Resume'):''}</div></div>`}).join(''):'')}
 };
 // what the queue is asking for, how much of it is on the way, and the strip that shows the queue while the list covers it
 const wants=()=>{const w={};for(const c of waiting())for(const[p,q]of c.w)w[p]=(w[p]||0)+q;return w},growing=id=>all().filter(t=>t.sp==id).length*YIELD[SP[id].k];
@@ -752,7 +760,7 @@ const MENU=[['tanks','Tanks','clown'],['stock','Stock','bag']];
 $('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" aria-controls="panel" aria-expanded="false"><span><img alt="" src="${sym(i)}"></span>${n}<b id="n-${k}"></b></button>`).join('')+`<button id="t-gear" data-spot="gear" aria-label="Walk to the gear corner"><span><img alt="" src="${sym('cog')}"></span>Gear</button><button id="spin" aria-haspopup="dialog"><span><img alt="" src="${sym('slot')}"></span>Prize<b id="n-spin"></b></button><button id="match" aria-haspopup="dialog"><span><img alt="" src="${sym('match')}"></span>Match</button>`;
 function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tanks')S.tanks.forEach((o,i)=>{const b=$('list').querySelector(`[data-p="${i}"]`),p=$('list').querySelector(`[data-s="${i}"]`);if(b&&o)b.style.width=o.g*100+'%';if(p)p.textContent=!o?'Empty: go there to choose what grows':o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?'Ready to harvest':`About ${dur(left(o))} left`});
- alerts();wantUi();if($('slot').open)shopUi();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
+ alerts();wantUi();$('t-gear').hidden=!gearSpot();$('spin').hidden=S.lv<PRIZELV;if($('slot').open)shopUi();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
  const nx=newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=S.xp/need(S.lv)*100+'%';$('xpn').textContent=`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays ${fmt(20*(S.lv+1)**2)}${S.lv>=FAMELV?` and raises sale prices ${FAME*100}%`:''}`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
