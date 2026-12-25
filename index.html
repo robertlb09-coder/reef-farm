@@ -56,6 +56,9 @@ canvas#tank{display:block;width:100%;aspect-ratio:16/10;border-radius:8px;cursor
 #menu button[aria-expanded=true] span{background:#ffe27a;box-shadow:inset 0 0 0 3px #fff}
 #menu b{position:absolute;right:0;top:-2px;min-width:24px;height:24px;border-radius:12px;padding:0 6px;background:var(--go);color:#fff;font-size:14px;line-height:24px;text-shadow:none}
 #menu b:empty{display:none}
+.chips{display:flex;gap:5px;margin-bottom:10px}.chips button{flex:1 1 auto;padding:4px 6px;font-size:15px}.chips [aria-pressed=true]{background:#0b6c9e;color:#fff}#list small{font:700 15px Nunito,sans-serif;color:var(--dim)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;list-style:none;margin:0 0 6px;padding:0}.grid li{position:relative;text-align:center;font-size:13px;font-weight:700;line-height:1.2;color:var(--dim)}.grid img{display:block;width:100%;aspect-ratio:1.24;object-fit:cover;border-radius:9px;margin-bottom:3px;filter:grayscale(1) brightness(.45);opacity:.55}.grid .on{color:var(--ink)}.grid .on img{filter:none;opacity:1}.grid .rare.on::after{content:"";position:absolute;right:4px;top:4px;width:20px;height:20px;background:#ffe27a;clip-path:polygon(50% 0,63% 35%,100% 38%,71% 61%,81% 100%,50% 78%,19% 100%,29% 61%,0 38%,37% 35%)}
+.want{display:grid;gap:4px;margin-bottom:4px}.want span{display:flex;align-items:center;gap:7px;line-height:1.2}.row .want img{width:40px;height:32px;flex:none}.want b{white-space:nowrap}.done{opacity:.65}.sw{width:62px;height:44px;border-radius:9px;border:2px solid var(--line)}
 #panel{position:absolute;inset:0 0 0 auto;width:min(430px,62%);display:flex;flex-direction:column;background:var(--panel);border-radius:14px;padding:12px;box-shadow:-6px 0 18px #03202f66;z-index:3}
 #top{display:flex;align-items:center;gap:10px;padding-bottom:8px}#top h2{flex:1;font-size:26px}
 #want{padding:0 0 8px;border-bottom:1px solid var(--line);margin-bottom:8px}#want p{margin:0 0 5px;font-size:14px;font-weight:700;color:var(--dim)}#want ul{display:flex;gap:5px;list-style:none;margin:0;padding:0}
@@ -129,7 +132,7 @@ details .f{display:flex;flex-wrap:wrap;gap:8px}
 details input{flex:1 1 220px;min-height:44px;border:0;border-radius:12px;padding:0 12px;background:#fff;color:#0c2b3a}
 details button{background:#ffffff26;color:#fff}
 @media(prefers-reduced-motion:reduce){#glass.ease canvas{transition:none}}
-@media(max-width:640px){#tools{gap:6px;justify-content:space-between}#zoom{gap:4px}#zoom button{width:40px;min-height:40px;font-size:21px}#menu{gap:0}#menu button{flex:0 1 53px;width:53px}#menu span{width:49px;height:49px}#menu img{width:36px;height:29px}
+@media(max-width:640px){#tools{gap:6px;justify-content:space-between}#zoom{gap:4px}#zoom button{width:40px;min-height:40px;font-size:21px}#menu{gap:0;flex:1 1 0}#menu button{flex:0 1 53px;width:auto;font-size:13px}#menu span{width:min(100%,47px);height:auto;aspect-ratio:1}#menu img{width:34px;height:27px}#zoom button{width:36px}
 #panel{position:fixed;inset:auto 0 0;width:auto;height:62dvh;border-radius:20px 20px 0 0;padding:14px 14px max(8px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #03202f80}
 body.menu #toast{bottom:auto;top:12px}}
 /* phones: everything down to the goal fits one screen, and the store takes the space that is left */
@@ -169,6 +172,7 @@ body.menu #toast{bottom:auto;top:12px}}
 <p>The frag technician (level 6) harvests finished corals, the fish wrangler (level 8) harvests finished fish and the cashier (level 10) serves customers. You always choose what grows next. Hire, train, pause or pay them at the Gear spot: wages are due for every minute they have something to do, even while you are away, and anyone you cannot pay stops work until you do.</p>
 <p>From level 3, things go wrong now and then. Broken equipment stays broken until you repair or upgrade it. A bleaching coral or a sick fish stops growing, and dies if you do not walk over and treat it within three minutes. Problems come twice as fast when water is below 40. No new problems start while you are away, and sick animals do not get worse.</p><p>The prize machine gives one free spin a day, and every spin wins something. Harvesting very occasionally turns up a bonus spin, which you can save for later. From level 3 you can also buy spins with the money you earn in the game. Each one you buy raises the next price by 20%, and the price drops back after ten minutes without buying. Buying 3, 5 or 10 at once costs 10%, 20% or 30% less.</p>
 <p>Reef match is a puzzle you can play for XP and money as often as you like. Swipe an item to swap it with its neighbour. Three or more of the same in a row collapse, and so does a square of four. Longer rows and chain reactions score more, and four in a row, five in a row or a square leaves a special item behind. Each level gives you 20 swaps to reach a target score, and swaps that match nothing are free. Clear it to move on to the next level, which needs a slightly higher score and pays a little more, as do any swaps you have left. If you miss the target you still earn a little, and you can try the level again. There is always a match to find: after ten seconds without a move, two items you can swap start to pulse. With a keyboard, use the arrow keys to move, Enter to pick an item up, then an arrow key to swap it. Pinch the store, or use the + and - buttons, to zoom in; the view follows you as you walk.</p>
+<p>The Book button opens at level 2 with your collection. Daily orders join it at level 4, the display tank at level 5 and store decorations at level 6. From level 7 some days are special: a frag swap on weekends, one coral at double price on Wednesdays and one fish at double price on Fridays. The sign at the back of the store shows what is on. From level 8, two different corals in tanks side by side can cross. The grow list tells you when a pair could, and a cross you have found can be grown like any other coral.</p>
 <p>Sound starts after your first tap. On an iPhone it can play even in silent mode, so use the Sound button at the top to turn it off.</p>
 <p>The game saves in this browser and keeps growing at half speed while you are away, for up to two hours. To move it to another device, copy your save code and load it there.</p>
 <p id="inst-p" hidden>Put the game on your home screen to play it full screen, even offline. <button id="inst">Install the game</button></p>
@@ -266,12 +270,36 @@ const STAFF=[
  {id:'sell',name:'Cashier',lv:['Trainee','Trained','Expert'],cost:[6000,40000,200000],lvl:[10,14,18],every:[8,4,2],pay:[120,700,3000],d:l=>`Serves one customer every ${[8,4,2][l]} seconds, wherever you are`}
 ];
 const SP={};CORALS.forEach(s=>{s.k='c';s.lvl=LV[s.id];SP[s.id]=s});FISH.forEach(s=>{s.k='f';s.lvl=LV[s.id];SP[s.id]=s});
-const XPH={};CORALS.forEach((s,i)=>XPH[s.id]=12+9*i);FISH.forEach((s,i)=>XPH[s.id]=12+11*i); // XP per harvest
+// crosses: growing the two parents side by side gives a small chance of one at harvest. Once found, it can be grown like any other coral
+const CROSS=[
+ {id:'sunz',name:'Sunburst zoanthids',p:['zoa','mush'],draw:'zoa',time:90,price:30,xp:26,c:['#7a2f9e','#ffc21f','#ff4f3a']},
+ {id:'mint',name:'Mint toadstool',p:['gsp','leather'],draw:'leather',time:140,price:95,xp:44,c:['#4f9e86','#8af0c4','#f2fff0']},
+ {id:'galaxy',name:'Galaxy brain',p:['brain','hammer'],draw:'brain',time:230,price:345,xp:60,c:['#2b2470','#8a6bff','#ff9ff0']},
+ {id:'dragon',name:'Dragon torch',p:['hammer','torch'],draw:'torch',time:290,price:660,xp:72,c:['#8a5a3a','#e8432f','#ffd23f']},
+ {id:'frost',name:'Frost birdsnest',p:['monti','nest'],draw:'nest',time:410,price:2000,xp:90,c:['#6fa8d8','#c8ecff','#ffffff']},
+ {id:'nova',name:'Supernova acropora',p:['nest','acro'],draw:'acro',time:500,price:3750,xp:102,c:['#5a1a9e','#ff5ab0','#7afff0']}
+];
+CROSS.forEach(s=>{s.k='c';s.lvl=Math.max(...s.p.map(q=>LV[q]));for(const g of['light','flow'])s[g]=Math.max(...s.p.map(q=>SP[q][g]));SP[s.id]=s});
+const ALL=[...CORALS,...FISH,...CROSS],CROSSP=.12;
+// player level at which each extra appears
+const XLV={book:2,orders:4,show:5,decor:6,days:7,cross:8};
+// collection pages; finishing one raises every sale price by PAGEUP for good
+const PAGEUP=.05,PAGES=[['corals','Corals',CORALS.map(s=>s.id)],['fish','Fish',FISH.map(s=>s.id)],['cross','Crosses',CROSS.map(s=>s.id)],['rcoral','Rare corals',CORALS.map(s=>s.id+'*')],['rfish','Rare fish',FISH.map(s=>s.id+'*')]];
+// decorations are only for looks: id, name, price, colours. The first of each kind is free
+const DECOR=[
+ {id:'floor',name:'Floor',o:[['tile','Sea glass tile',0,['#cfe6e4','#c1dcda']],['sand','Warm sand',800,['#f0dfba','#e6d0a0']],['wood','Boardwalk',6000,['#dcb88d','#cfa674']],['checks','Coral checks',40000,['#f9dcd3','#f1c2b4']],['slate','Midnight slate',250000,['#8aa7b5','#7b98a7']]]},
+ {id:'wall',name:'Walls',o:[['lagoon','Lagoon blue',0,['#0f5a7d','#0a3f5a','#2f9fc4']],['kelp','Kelp forest',1200,['#1d6a4c','#0f4733','#45b07c']],['sunset','Sunset',9000,['#c4552f','#8f3519','#ffb04f']],['plum','Deep plum',60000,['#5a2f7d','#3d1c59','#a56bd0']]]},
+ {id:'sign',name:'Sign',o:[['sun','Sunny yellow',0,['#ffe27a','#0c3b50']],['pearl','Pearl white',600,['#fffaf0','#b32c1c']],['reef','Reef red',5000,['#e8432f','#ffffff']],['night','Night glow',50000,['#17232b','#6ff5d0']]]},
+ {id:'plants',name:'Corners',o:[['none','Nothing',0,['#d9d3c0','#c9c2ac']],['palm','Potted palms',1000,['#35a35f','#b8653a']],['chest','Treasure chests',15000,['#8a5a30','#ffd23f']],['statue','Golden seahorses',150000,['#f2b91d','#ffe27a']]]},
+ {id:'outfit',name:'Your outfit',o:[['red','Store red',0,['#e8432f','#ffd23f','#fff3dc']],['navy','Captain navy',700,['#24427a','#ffffff','#d8e6f5']],['wet','Wetsuit',7000,['#17323f','#3ee0a5','#25505f']],['pink','Coral pink',30000,['#e0508a','#fff0c0','#ffd9e8']],['gold','Golden apron',200000,['#5a2a80','#ffd23f','#f2b91d']]]}
+];
+const decor=k=>{const o=DECOR.find(d=>d.id==k).o;return(o.find(q=>q[0]==S.dec[k])||o[0])[3]};
+const XPH={};CROSS.forEach(s=>XPH[s.id]=s.xp);CORALS.forEach((s,i)=>XPH[s.id]=12+9*i);FISH.forEach((s,i)=>XPH[s.id]=12+11*i); // XP per harvest
 const SELLXP=id=>Math.ceil(XPH[id]/12); // XP per item sold
 /* ---------- State and rules ---------- */
 const $=i=>document.getElementById(i),KEY='little-reef-farm-v1',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),fmt=n=>{const u=[[1e12,'T'],[1e9,'B'],[1e7,'M']].find(u=>n>=u[0]);return'$'+(u?(n/(u[1]=='M'?1e6:u[0])).toLocaleString('en-US',{maximumFractionDigits:2})+u[1]:Math.round(n).toLocaleString('en-US'))};
 // tanks holds one crop (or null) for each tank in the store; last remembers what each tank grew before
-const zero=()=>({v:1,gv:2,sv:3,nl:1,ok:[],lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,sb:0,sbt:0,m3:null,ml:1,cash:40,t:Date.now(),food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
+const zero=()=>({v:1,gv:2,sv:3,nl:1,ok:[],col:{},sets:{},od:null,sd:null,disp:[],dec:{},own:{},lv:1,xp:0,st:{frag:0,fish:0,sell:0},on:{frag:1,fish:1,sell:1},pd:{frag:60,fish:60,sell:60},un:{},br:{},ev:240,spins:0,day:'',luck:0,sb:0,sbt:0,m3:null,ml:1,cash:40,t:Date.now(),food:80,water:90,min:90,g:{tank:1,light:1,flow:1,skim:1},
  tanks:[{sp:'zoa',g:.85,rare:0},{sp:'chromis',g:.5,rare:0},null,null],last:{},hold:{},mk:{},goal:0,mt:0,
  n:{plant:0,frag:0,sold:0,fish:0,fsold:0,up:0,order:0,bred:0,rare:0,acro:0,earn:0}});
 function clean(o){ // accept only known ids and finite numbers from a save
@@ -301,6 +329,15 @@ function clean(o){ // accept only known ids and finite numbers from a save
   for(const p of list(o.pairs).slice(0,8))if(SP[p?.sp]?.k=='f')s.cash+=SP[p.sp].cost*6}
  // an even older save starts at the level that covers everything it already had
  s.lv=old?Math.max(1,...s.tanks.filter(Boolean).map(c=>SP[c.sp].lvl),...Object.keys(s.hold).map(k=>SP[k.replace('*','')].lvl),...[...CORALS,...FISH].filter(c=>c.k=='c'?s.g.light>=c.light&&s.g.flow>=c.flow:s.g.tank>=c.tank).filter(c=>c.light>1||c.tank>1).map(c=>c.lvl)):Math.floor(num(o.lv,1,1,1e6));
+ // the collection book; older saves start with whatever they are holding or growing
+ const okk=k=>typeof k=='string'&&!!SP[k.replace('*','')]&&!(k.endsWith('*')&&SP[k.slice(0,-1)].p);
+ for(const k of o.col?Object.keys(o.col):[...Object.keys(s.hold),...Object.values(s.last)])if(okk(k))s.col[k]=1;
+ for(const[id,,l]of PAGES)if(o.sets?.[id]&&l.every(k=>s.col[k]))s.sets[id]=1;
+ s.disp=list(o.disp).filter(okk).slice(0,SHOWN);
+ for(const d of DECOR){for(const q of d.o)if(o.own?.[q[0]])s.own[q[0]]=1;const c=o.dec?.[d.id];if(s.own[c]&&d.o.some(q=>q[0]==c))s.dec[d.id]=c}
+ const isday=v=>/^\d{4}-\d{1,2}-\d{1,2}$/.test(v);
+ if(isday(o.od?.day)&&list(o.od.l).every(q=>list(q?.w).length&&q.w.every(w=>okk(w?.[0]))))s.od={day:o.od.day,l:list(o.od.l).slice(0,3).map(q=>({w:q.w.slice(0,3).map(([id,n,g])=>{n=Math.floor(num(n,1,1,99));return[id,n,Math.floor(num(g,0,0,n))]}),cash:num(q.cash,0,0,1e12),xp:num(q.xp,0,0,1e9),...(q.done?{done:1}:{})}))};
+ if(isday(o.sd?.day)&&['','swap','coral','fish'].includes(o.sd.k)&&(!o.sd.id||SP[o.sd.id]))s.sd={day:o.sd.day,k:o.sd.k,id:o.sd.id||''};
  s.ok=o.nl===1?list(o.ok).filter(k=>OLDLV[k]):Object.keys(OLDLV).filter(k=>s.lv>=OLDLV[k]&&s.lv<LV[k]);
  s.xp=num(o.xp,0);if(five)s.xp*=need(s.lv)/(Math.round(9.5*s.lv**1.98+25)*5); // same share of the way to the next level
  return s}
@@ -312,7 +349,7 @@ const ripe=o=>!!o&&o.g>=1&&!o.sick;
 function gain(n){S.xp+=n;let up=0,cash=0;while(S.xp>=need(S.lv)){S.xp-=need(S.lv);S.lv++;up++;cash+=20*S.lv**2}
  if(!up)return;S.cash+=cash;if(away)return;
  const u=newAt(S.lv);$('lvup').innerHTML=`<strong>Level ${S.lv}</strong>${fmt(cash)} bonus${u.length?`<br>Unlocked: ${u.join(', ')}`:''}${S.lv>FAMELV?`<br>Sale prices are now ${Math.round((fame()-1)*100)}% higher`:''}`;$('lvup').hidden=false;clearTimeout(gain.t);gain.t=setTimeout(()=>$('lvup').hidden=true,5000);sfx('level')}
-const newAt=l=>[...CORALS,...FISH].filter(s=>s.lvl==l&&!S.ok.includes(s.id)).map(s=>s.name.toLowerCase()).concat({2:['tank and light upgrades'],3:['water flow upgrades','buying extra prize spins'],4:['filtration upgrades']}[l]||[],STAFF.flatMap(q=>q.lvl.map((x,i)=>x==l?(i?`${q.lv[i].toLowerCase()} ${q.name.toLowerCase()}`:q.name.toLowerCase()):0).filter(Boolean)));
+const newAt=l=>[...CORALS,...FISH].filter(s=>s.lvl==l&&!S.ok.includes(s.id)).map(s=>s.name.toLowerCase()).concat({2:['tank and light upgrades','the collection book'],3:['water flow upgrades','buying extra prize spins'],4:['filtration upgrades','daily orders'],5:['the display tank'],6:['store decorations'],7:['special days'],8:['coral crosses']}[l]||[],STAFF.flatMap(q=>q.lvl.map((x,i)=>x==l?(i?`${q.lv[i].toLowerCase()} ${q.name.toLowerCase()}`:q.name.toLowerCase()):0).filter(Boolean)));
 let S=zero(),tab=null,target=null,away=null;
 const all=()=>S.tanks.filter(Boolean),crops=k=>all().filter(t=>SP[t.sp].k==k),nslot=()=>SLOTS(S.g.tank);
 const care=v=>v>=40?1:.25+.75*v/40;
@@ -320,10 +357,10 @@ const thriving=()=>(S.food>70||!crops('f').length)&&S.water>70&&S.min>70;
 // overall growing speed for corals and fish: lower is slower
 const GROW=.8;
 const rate=k=>GROW*(k=='c'?(S.br.light?.3:LMUL(S.g.light))*(S.br.flow?.5:FMUL(S.g.flow))*care(S.min):TMUL(S.g.tank)*care(S.food))*care(S.water)*(thriving()?1.15:1);
-const known=s=>S.lv>=s.lvl||S.ok.includes(s.id),gearOn=id=>S.lv>=GLV[id]||S.g[id]>1||!!S.br[id],gearSpot=()=>GEAR.some(q=>gearOn(q.id));
+const known=s=>s.p?!!S.col[s.id]:S.lv>=s.lvl||S.ok.includes(s.id),gearOn=id=>S.lv>=GLV[id]||S.g[id]>1||!!S.br[id],gearSpot=()=>GEAR.some(q=>gearOn(q.id));
 const open=s=>known(s)&&(s.k=='c'?S.g.light>=s.light&&S.g.flow>=s.flow:S.g.tank>=s.tank);
 const mk=id=>S.mk[id]??1;
-const price=key=>{const r=key.endsWith('*'),id=r?key.slice(0,-1):key;return Math.max(1,Math.round(SP[id].price*mk(id)*fame()*(r?3:1)))};
+const price=key=>{const r=key.endsWith('*'),id=r?key.slice(0,-1):key;return Math.max(1,Math.round(SP[id].price*mk(id)*fame()*(r?3:1)*(1+PAGEUP*Object.keys(S.sets).length)*(special()?.id==id?2:1)))};
 // one harvest gives YIELD items; starting a new crop costs SEED of what the harvest usually sells for
 const YIELD={c:3,f:2},SEED=.3,seed=s=>Math.max(1,Math.round(s.price*YIELD[s.k]*SEED));
 const wcost=()=>(S.g.tank+1)**2,dcost=()=>Math.round(.75*(S.g.tank+1)**2);
@@ -339,7 +376,7 @@ function trouble(){const o=all().filter(c=>!c.sick&&c.g<1);
 function mishaps(dt){if(away)return;
  S.tanks.forEach((o,i)=>{if(o?.sick){o.sick-=dt;if(o.sick<=0){S.tanks[i]=null;say(`You lost the ${low(SP[o.sp])} in tank ${i+1}. It was not treated in time.`);sfx('lost')}}});
  if(S.lv<3)return;S.ev-=dt*(S.water<40?2:1);if(S.ev<=0){S.ev=GAP[0]+Math.random()*(GAP[1]-GAP[0]);if(troubles()<2)trouble()}}
-function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);while(S.tanks.length<nslot())S.tanks.push(null);
+function step(dt){mishaps(dt);if(!away)newDay();S.luck=Math.max(0,S.luck-dt);while(S.tanks.length<nslot())S.tanks.push(null);
  const nf=crops('f').length,nc=crops('c').length;
  // all care is by hand; while the player is away, nothing that was healthy drops below 40, where growth would slow
  const lo=['food','water','min'].map(k=>away?Math.min(40,S[k]):0);
@@ -357,7 +394,25 @@ function step(dt){mishaps(dt);S.luck=Math.max(0,S.luck-dt);while(S.tanks.length<
  if(!all().length&&!Object.keys(S.hold).length&&S.cash<seed(CORALS[0])){S.cash+=20;if(!away)say('A reef club friend gave you $20 to start again')}
  const G=goalAt(S.goal);if(!away&&G[1](S)){S.goal++;S.cash+=G[2];gain(20+15*S.goal);say(`Goal done: ${fmt(G[2])} bonus`);sfx('goal')}
 }
-const hold=(k,n)=>{S.hold[k]=(S.hold[k]||0)+n;if(S.hold[k]<=0)delete S.hold[k]};
+const hold=(k,n)=>{S.hold[k]=(S.hold[k]||0)+n;if(S.hold[k]<=0)delete S.hold[k];if(n>0)found(k)};
+/* ---------- Collection, daily orders, display tank, crosses and special days ---------- */
+const SHOWN=6; // places in the display tank
+// the first time something is harvested or won it goes in the book, with a small reward
+function found(k){if(S.col[k])return;S.col[k]=1;const r=k.endsWith('*'),id=k.replace('*',''),c=Math.round(SP[id].price*(r?10:3));S.cash+=c;gain(XPH[id]*(r?3:1));if(S.lv>=XLV.book)say(`New in your book: ${r?'rare ':''}${low(SP[id])}, ${fmt(c)}`);
+ for(const[p,name,l]of PAGES)if(!S.sets[p]&&l.every(q=>S.col[q])){S.sets[p]=1;const b=lots(200);S.cash+=b;setTimeout(()=>{say(`${name} page complete: ${fmt(b)}, and all sale prices are up ${PAGEUP*100}%`);sfx('goal')},50)}}
+// once a day: three orders to fill, and maybe something special going on
+function newDay(){const d=today();
+ if(S.lv>=XLV.orders&&S.od?.day!=d){const pool=[...CORALS,...FISH].filter(open).sort((a,b)=>b.price-a.price).slice(0,8);S.od={day:d,l:[1,2,2].map(n=>{const p=[...pool],w=[];while(w.length<n&&p.length)w.push([p.splice(Math.random()*p.length|0,1)[0].id,3+Math.random()*3+Math.min(12,S.lv/2)|0,0]);
+  return{w,cash:nice(w.reduce((a,[id,q])=>a+SP[id].price*q,0)*2*fame()),xp:Math.round(need(S.lv)*.03)}})}}
+ if(S.lv>=XLV.days&&S.sd?.day!=d){const w=new Date().getDay(),k=w%6==0?'swap':w==3?'coral':w==5?'fish':'',l=(k=='coral'?CORALS:FISH).filter(open);S.sd={day:d,k,id:k&&k!='swap'?any(l.slice(-6)).id:''};if(k)setTimeout(()=>say(dayText()),3200)}}
+const special=()=>S.sd?.k&&S.sd.day==today()?S.sd:null;
+const dayText=()=>{const s=special();return!s?'':s.k=='swap'?'Frag swap weekend: customers come faster and pay 15% more':`${SP[s.id].name} day: they sell for double today`};
+// how many more of each thing the unfinished orders need
+const orderNeed=()=>{const n={};if(S.od?.day==today())for(const o of S.od.l)if(!o.done)for(const[id,q,g]of o.w)if(q>g)n[id]=(n[id]||0)+q-g;return n};
+const canGive=o=>o.done?0:o.w.reduce((a,[id,q,g])=>a+Math.min(q-g,S.hold[id]||0),0);
+const isBest=k=>k.endsWith('*')||!!SP[k].p,tips=()=>[...new Set(S.disp)].reduce((a,k)=>a+(isBest(k)?3:1),0); // per cent
+// which cross could come from tank i, given what grows on either side of it
+const mate=(i,id)=>{if(S.lv<XLV.cross||!G.cols)return;const c=G.cols;for(const j of[i-1,i+1]){const o=S.tanks[j];if(!o||o.sick||(j/c|0)!=(i/c|0))continue;const x=CROSS.find(x=>x.p.includes(id)&&x.p.includes(o.sp)&&o.sp!=id);if(x)return[x,o.sp]}};
 const earn=n=>{S.cash+=n;S.n.earn+=n};
 const have=id=>(S.hold[id]||0)+(S.hold[id+'*']||0),inStock=()=>Object.values(S.hold).reduce((a,b)=>a+b,0);
 function sellN(k,n){let sum=0;const id=k.replace('*','');gain(n*SELLXP(id));while(n-->0){sum+=price(k);hold(k,-1);S.mk[id]=Math.max(.6,mk(id)*.985);S.n.sold++;if(SP[id].k=='f')S.n.fsold++}earn(sum);return sum}
@@ -368,12 +423,19 @@ const work={frag(){const i=best('c');if(i==null)return 0;act.harvest(i,1);return
  sell(){if(!away&&!document.hidden)return serve();
   const k=Object.keys(S.hold).sort((a,b)=>price(b)*S.hold[b]-price(a)*S.hold[a])[0];if(!k)return 0;sellN(k,Math.min(S.hold[k],4));return 1}};
 const act={
- plant(id){const s=SP[id],i=target,c=seed(s);if(i==null||S.tanks[i]||S.cash<c||!open(s))return;const rare=Math.random()<.06?1:0;
+ plant(id){const s=SP[id],i=target,c=seed(s);if(i==null||S.tanks[i]||S.cash<c||!open(s))return;const rare=!s.p&&Math.random()<.06?1:0;
   S.cash-=c;S.tanks[i]={sp:id,g:0,rare};S.last[i]=id;S.n.plant++;if(s.k=='f')S.n.fish++;gain(1+XPH[id]/8|0);if(rare)say(`Lucky find: a rare ${low(s)} morph`);sfx(s.k=='c'?'plant':'splash');shut()},
- harvest(i,quiet){const c=S.tanks[i];if(!ripe(c))return;const s=SP[c.sp],n=YIELD[s.k];hold(c.sp+(c.rare?'*':''),n);S.tanks[i]=null;S.last[i]=c.sp;
+ harvest(i,quiet){const c=S.tanks[i];if(!ripe(c))return;const s=SP[c.sp],n=YIELD[s.k],m=!c.rare&&s.k=='c'&&mate(i,c.sp),x=m&&Math.random()<CROSSP?m[0]:null;hold(x?x.id:c.sp+(c.rare?'*':''),n);if(x&&!away){const w=S.n.cross;setTimeout(()=>say(`Your corals crossed: ${n} ${low(x)} frags`),w?50:2700)}S.tanks[i]=null;S.last[i]=c.sp;
   S.n.frag++;if(s.k=='f')S.n.bred+=n;if(c.rare)S.n.rare++;if(c.sp=='acro')S.n.acro++;lucky();gain(XPH[c.sp]*(c.rare?2:1));
   const q=G.t[i];if(q)pop(q.x,q.y-G.th*.8,`+${n} ${s.k=='c'?'frags':'fish'}`);if(!quiet)sfx(s.k=='c'?'snip':'net')},
  clear(i){if(!S.tanks[i])return;S.tanks[i]=null;say(`Tank ${i+1} is empty`);sfx('crunch')},
+ sec(v){bsec=v;last='';$('list').scrollTop=0;sfx('tap')},
+ give(v){const o=S.od?.l[v];if(!o||!canGive(o))return;for(const w of o.w){const k=w[0],m=Math.min(w[1]-w[2],S.hold[k]||0);if(m>0){w[2]+=m;hold(k,-m)}}
+  if(o.w.some(w=>w[2]<w[1])){sfx('tap');return say('Put aside for the order')}
+  o.done=1;earn(o.cash);S.n.order++;gain(o.xp);sfx('order');if(S.od.l.every(q=>q.done)){S.spins=Math.min(99,S.spins+1);say(`All orders done: ${fmt(o.cash)} and a prize spin`)}else say(`Order done: ${fmt(o.cash)}`)},
+ show(k){if(S.disp.length>=SHOWN||!S.hold[k])return;hold(k,-1);S.disp.push(k);sfx('splash')},
+ unshow(i){const[k]=S.disp.splice(i,1);if(k)hold(k,1);sfx('net')},
+ dress(v){const[d,k]=v.split(':'),q=DECOR.find(x=>x.id==d)?.o.find(x=>x[0]==k);if(!q)return;if(q[2]&&!S.own[k]){if(S.cash<q[2])return;S.cash-=q[2];S.own[k]=1;sfx('upgrade')}else sfx('tap');if(q[2])S.dec[d]=k;else delete S.dec[d]},
  walk(i){shut();goTank(i)},spot(k){shut();quietGear=0;goTo(G[k].x,G[k].y)},
  up(id){const q=gearOf(id),c=gcost(q,S.g[id]);if(S.cash<c||!gearOn(id))return;S.cash-=c;S.g[id]++;delete S.br[id];S.n.up++;gain(25*(S.g[id]+1));say(`${q.name}: ${q.lv(S.g[id])}`);sfx('upgrade');while(S.tanks.length<nslot())S.tanks.push(null);layout()},
  hire(id){const q=STAFF.find(q=>q.id==id),l=S.st[id],c=q.cost[l];if(c==null||S.cash<c||S.lv<q.lvl[l])return;S.cash-=c;S.st[id]++;S.on[id]=1;S.pd[id]=60;delete S.un[id];gain(60*(l+1));say(l?`${q.name} is now ${q.lv[l].toLowerCase()}`:`${q.name} hired`);sfx('hire')},
@@ -385,7 +447,7 @@ const act={
 // one job at the care corner: repairs first, then whichever meter is lowest. Returns what was done
 function careJob(){for(const k in S.br)if(act.fix(k))return'Repaired';
  const k=['food','water','min'].filter(k=>S[k]<80).sort((a,b)=>S[a]-S[b]).find(k=>S.cash>=(k=='food'?0:k=='water'?wcost():dcost()));if(!k)return'';
- S[k]=Math.min(100,S[k]+60);if(k=='food'){sfx('feed');return'Fed the fish'}const c=k=='water'?wcost():dcost();S.cash-=c;sfx(k=='water'?'water':'dose');return`${k=='water'?'Fresh water':'Alkalinity'} -${fmt(c)}`}
+ S[k]=Math.min(100,S[k]+60);if(k=='food'){sfx('feed');return'Fed the fish'}const c=k=='water'?wcost():dcost();S.cash-=c;sfx(k=='water'?'water':'dose');return`${k=='water'?'Water Change':'Alkalinity'} -${fmt(c)}`}
 
 /* ---------- Customers ---------- */
 // they queue at the register and are served while the player (or the cashier) stands there. Collectors want more and pay half as much again; they wait long enough for a fresh batch to grow
@@ -394,7 +456,7 @@ const waiting=()=>line.filter(c=>!c.out),fills=c=>c.w.every(([p,q])=>have(p)>=q)
 // orders grow with the player: two kinds at once from level 3, three from level 10, more often and in larger numbers as levels rise
 const kinds=()=>{const l=S.lv;if(l<3||Math.random()>Math.min(.75,.2+.035*(l-3)))return 1;return l>9&&Math.random()<Math.min(.6,.25+.02*(l-10))?3:2},many=()=>1+Math.random()*Math.min(12,2.5+S.lv/6)|0;
 function wish(){const res={};for(const c of waiting())for(const[p,q]of c.w)res[p]=(res[p]||0)+q;
- const n=kinds(),w=[],stock=[...CORALS,...FISH].map(s=>[s.id,have(s.id)-(res[s.id]||0)]).filter(q=>q[1]>0),grow=[...new Set(all().map(t=>t.sp))],fresh=l=>l.filter(id=>!w.some(q=>q[0]==id));
+ const n=kinds(),w=[],stock=ALL.map(s=>[s.id,have(s.id)-(res[s.id]||0)]).filter(q=>q[1]>0),grow=[...new Set(all().map(t=>t.sp))],fresh=l=>l.filter(id=>!w.some(q=>q[0]==id));
  while(w.length<n){const a=stock.filter(q=>!w.some(v=>v[0]==q[0]));if(a.length){const[id,m]=any(a);w.push([id,clamp(Math.max(many(),Math.ceil(m/6)),1,m)]);continue}
   const l=fresh(grow),o=l.length?l:w.length?[]:[...CORALS,...FISH].filter(open).map(s=>s.id);if(!o.length)break;w.push([any(o),1+Math.random()*2|0])}
  return w}
@@ -403,9 +465,9 @@ function newCustomer(){const vip=S.lv>1&&Math.random()<.14&&!waiting().some(c=>c
  line.push({w,...(vip?{vip:1,p:VIPWAIT+1.3*Math.max(...w.map(([p])=>SP[p].time/rate(SP[p].k)))}:{}),x:G.door.x,y:G.door.y,look:looks(Math.random()*1e6|0),d:-1,mv:1})}
 // serves the first customer in the queue whose whole order is in stock; if nobody's is, the first one settles for what there is
 function serve(){const q=waiting().filter(c=>c.here),c=q.find(fills);
- if(!c){const f=q.find(c=>!c.vip);if(f&&inStock()){f.w=f.w.filter(([p])=>have(p)).map(([p,n])=>[p,Math.min(n,have(p))]);if(!f.w.length){const id=any([...CORALS,...FISH].filter(s=>have(s.id))).id;f.w=[[id,Math.min(have(id),many())]]}}return 0}
+ if(!c){const f=q.find(c=>!c.vip);if(f&&inStock()){f.w=f.w.filter(([p])=>have(p)).map(([p,n])=>[p,Math.min(n,have(p))]);if(!f.w.length){const id=any(ALL.filter(s=>have(s.id))).id;f.w=[[id,Math.min(have(id),many())]]}}return 0}
  let sum=0;for(let[id,n]of c.w)for(const k of[id+'*',id]){const m=Math.min(n,S.hold[k]||0);if(m){sum+=sellN(k,m);n-=m}}
- const b=Math.round(sum*((c.vip?VIPX-1:0)+EXTRA*(c.w.length-1)));if(b){earn(b);sum+=b}
+ const b=Math.round(sum*((c.vip?VIPX-1:0)+EXTRA*(c.w.length-1)+tips()/100+(special()?.k=='swap'?.15:0)));if(b){earn(b);sum+=b}
  if(c.vip){S.n.order++;gain(20+c.w.reduce((a,[p])=>a+XPH[p],0));sfx('order')}else sfx('sell');
  c.out=1;pop(c.x,c.y-G.P*1.25,`+${fmt(sum)}`);return 1}/* ---------- Prize machine: one free spin a day, more for in-game money (never real money) ---------- */
 // chances are percentages and add up to 100; cash prizes grow with player level
@@ -533,7 +595,7 @@ const DRAW={
  acro(c,s,t,r,p){for(const a of[-2.35,-1.85,-1.35,-.8])branch(c,0,0,a,s*.32,s*.12,2,r,p,0)}
 };
 const PALE=['#c9beb0','#f1eadf','#ffffff'];
-function coral(c,sp,x,y,s,g,rare,t,seed,sick){c.save();c.translate(x,y);const z=s*(.32+.68*g);el(c,0,z*.04,z*.55,z*.1,'#0a1c3a44');DRAW[sp](c,z,t,rng(seed*977+5),sick?PALE:SP[sp][rare?'r':'c']);
+function coral(c,sp,x,y,s,g,rare,t,seed,sick){c.save();c.translate(x,y);const z=s*(.32+.68*g);el(c,0,z*.04,z*.55,z*.1,'#0a1c3a44');DRAW[SP[sp].draw||sp](c,z,t,rng(seed*977+5),sick?PALE:SP[sp][rare?'r':'c']);
  if(rare)for(let i=0;i<4;i++){const k=(t*.5+i*.25+seed)%1,a=i*2.4+seed,v=Math.sin(k*Math.PI)*s*.09;c.fillStyle='#fffbd0';const px=Math.cos(a)*z*.6,py=-z*.4+Math.sin(a)*z*.4;c.beginPath();c.moveTo(px,py-v);c.lineTo(px+v*.3,py);c.lineTo(px,py+v);c.lineTo(px-v*.3,py);c.fill()}
  c.restore()}
 // fish faces right; L is body length
@@ -574,6 +636,7 @@ function sym(id){if(syms[id])return syms[id];const a=document.createElement('can
  else if(id=='crab'){for(const k of[-1,1]){for(let i=0;i<3;i++)ln(c,[k*38,20+i*9,k*66,14+i*19],'#a3123c',8);ln(c,[k*40,4,k*60,-22],'#a3123c',11);el(c,k*62,-36,21,19,'#e5325a');c.fillStyle='#dff4fd';c.beginPath();c.moveTo(k*60,-36);c.lineTo(k*54,-62);c.lineTo(k*72,-62);c.fill();ln(c,[k*14,-10,k*16,-32],'#a3123c',6);el(c,k*16,-36,9,9,'#fff');el(c,k*16,-36,5,5,'#17232b')}el(c,0,20,50,35,'#a3123c');el(c,0,14,50,32,'#e5325a');el(c,-16,4,16,7,'#ff7f9a',-.3);c.strokeStyle='#7a0c2c';c.lineWidth=5;c.beginPath();c.arc(0,16,14,.4,Math.PI-.4);c.stroke()}
  else if(id=='match'){for(const[x,y,f,g]of[[-36,-32,'#ff8a3c','#ffd0a8'],[36,-32,'#35c98a','#c8ffdf'],[-36,36,'#a56bd0','#ecd6fa'],[36,36,'#ff8a3c','#ffd0a8']]){rnd(c,x-31,y-27,62,62,14,'#06304a');rnd(c,x-31,y-31,62,62,14,f);el(c,x,y,17,17,g)}}
  else if(id=='slot'){rnd(c,48,-34,10,50,5,'#8fa2ac');el(c,53,-38,13,13,'#ffe27a');rnd(c,-58,-62,102,128,18,'#8f1f12');rnd(c,-58,-62,102,118,18,'#e8432f');rnd(c,-46,-52,78,18,9,'#ffe27a');rnd(c,-48,-26,82,46,8,'#17232b');for(const[i,f]of[[0,'#ff8a3c'],[1,'#35c98a'],[2,'#f2b91d']]){rnd(c,-43+i*25,-21,22,36,4,'#fffaf0');el(c,-32+i*25,-3,8,8,f)}rnd(c,-34,30,54,14,7,'#8f1f12')}
+ else if(id=='book'){rnd(c,-62,-54,124,116,10,'#0b4f7d');rnd(c,-54,-56,112,106,6,'#fffaf0');rnd(c,-62,-60,118,106,10,'#1a9c78');rnd(c,-62,-60,20,106,8,'#0f6b52');c.save();c.translate(8,-6);fish(c,'clown',78,.3);c.restore()}
  else if(id=='cog'){for(const[f,y]of[['#5d6f7a',5],['#dce7ec',0]]){c.fillStyle=f;for(let i=0;i<8;i++){c.save();c.translate(0,y);c.rotate(i/8*T);c.beginPath();c.roundRect(-13,-66,26,34,5);c.fill();c.restore()}el(c,0,y,48,48,f)}el(c,0,0,34,34,'#8fa2ac');el(c,0,0,20,20,'#17323f')}
  else if(id=='clown')fish(c,'clown',128,.3);
  else if(id=='slotless'){rnd(c,-78,-52,156,104,12,'#7fc4dc');rnd(c,-78,28,156,24,6,'#6b4526');el(c,0,-12,24,24,'#ffffffd9');ln(c,[-11,-12,11,-12],'#0b6c9e',6);ln(c,[0,-23,0,-1],'#0b6c9e',6)}
@@ -586,7 +649,7 @@ function face(id){if(faces[id])return faces[id];const a=document.createElement('
 const icons={};
 function icon(id,rare){const k=id+(rare?'*':'');if(icons[k])return icons[k];const a=document.createElement('canvas');a.width=186;a.height=150;const c=a.getContext('2d'),s=SP[id];
  const g=c.createLinearGradient(0,0,0,150);g.addColorStop(0,'#2aa3d0');g.addColorStop(1,'#0c4a86');c.fillStyle=g;c.fillRect(0,0,186,150);
- if(s.k=='c')coral(c,id,93,122,id=='torch'||id=='leather'?108:id=='zoa'||id=='mush'||id=='gsp'?125:112,1,rare,1,3);else{c.translate(100,78);fish(c,id,Math.min(128,92/s.h),.3)}
+ if(s.k=='c'){const d=s.draw||id;coral(c,id,93,122,d=='torch'||d=='leather'?108:d=='zoa'||d=='mush'||d=='gsp'?125:112,1,rare,1,3)}else{c.translate(100,78);fish(c,id,Math.min(128,92/s.h),.3)}
  return icons[k]=a.toDataURL()}
 
 /* ---------- The store, seen from above ---------- */
@@ -613,7 +676,7 @@ function layout(){const w=cv.offsetWidth,h=cv.offsetHeight;if(!w)return;const b=
  for(let r=0;r<rows;r++)g.aisle.push(y0+ch*r+ch*.9);
  for(let i=0;i<n;i++){const r=i/cols|0,k=r<rows-1?cols:n-cols*(rows-1);g.t.push({x:x0+cw*((i%cols)+.5+(cols-k)/2*0),y:y0+ch*r+ch*.7,r,i})}
  g.cy=tall?H-212:H-168;g.reg=tall?{x:255,y:g.cy-26}:{x:800,y:g.cy-50};g.care=tall?{x:165,y:g.cy-140}:{x:845,y:wall+118};g.gear=tall?{x:812,y:g.cy-155}:{x:845,y:wall+242};g.R=tall?72:46;
- g.door=tall?{x:W+60,y:H-34}:{x:W+40,y:H-22};g.gap=tall?125:72;g.q=i=>(tall?390:738)+i*g.gap;
+ g.disp=tall?{x:16,y:H-134,w:296,h:118}:{x:704,y:4,w:282,h:55};g.door=tall?{x:W+60,y:H-34}:{x:W+40,y:H-22};g.gap=tall?125:72;g.q=i=>(tall?390:738)+i*g.gap;
  const was=G.n?`${G.n}|${G.tall}|${Math.round(G.y1)}`:'';G=g;if(was!=`${g.n}|${g.tall}|${Math.round(g.y1)}`){for(const o of[me,crew.frag,crew.fish]){if(!was)Object.assign(o,o==me?g.reg:{x:x1-30,y:g.aisle[rows-1]});else Object.assign(o,spotNear(o.x,o.y));o.path=[]}for(const c of line){c.y=g.door.y;c.here=0}}
  paintBg()}
 const rowOf=(x,y)=>(G.tall?y>G.aisle[G.rows-1]+4:x>G.x1)?-1:G.aisle.reduce((b,a,i)=>Math.abs(a-y)<Math.abs(G.aisle[b]-y)?i:b,0);
@@ -652,7 +715,7 @@ function shop(dt){if(!G.n)return;const v=G.tall?430:300;
  if(at(G.reg)&&!me.mv){serveT+=dt;if(serveT>.6){serveT=0;serve()}}else serveT=.3;
  if(!at(G.gear)){quietGear=0;if(tab=='gear'&&me.mv)shut()}else if(gearSpot()&&!me.mv&&still>.25&&!tab&&!quietGear&&!document.querySelector('dialog[open]')){sfx('open');go('gear')}
  // customers come faster when there is something to buy
- nextC-=dt*(inStock()?1:.25);if(nextC<=0&&waiting().length<(G.tall?5:4)){nextC=.9+Math.random();newCustomer()}
+ nextC-=dt*(inStock()?1:.25)*(special()?.k=='swap'?1.6:1);if(nextC<=0&&waiting().length<(G.tall?5:4)){nextC=.9+Math.random();newCustomer()}
  let k=0;for(const c of line){if(c.vip&&!c.out&&(c.p-=dt)<0){c.out=1;say('A collector got tired of waiting')}
   const x=c.out?W+90:G.q(k++),y=G.door.y+(c.out?G.P*.12:0),d=x-c.x,s=Math.min(Math.abs(d),v*.62*dt);c.x+=Math.sign(d)*s;c.y+=(y-c.y)*Math.min(1,dt*5);c.mv=Math.abs(d)>2;c.d=Math.sign(d)*(c.mv?1:0);c.here=!c.out&&Math.abs(d)<12}
  line=line.filter(c=>!(c.out&&c.x>W+70));
@@ -669,25 +732,40 @@ const look=k=>Math.min(5,S.g[k]+1>>1);
 function rnd(c,x,y,w,h,r,f){c.fillStyle=f;c.beginPath();c.roundRect(x,y,w,h,r);c.fill()}
 function label(c,s,x,y,z,col='#0c3b50'){c.font=`400 ${z}px "Lilita One",sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.fillStyle=col;c.fillText(s,x,y)}
 // floor, walls, counter and care corner: painted once per layout
-function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const c=bg.getContext('2d'),k=cv.width/W,g=G,Z=g.tall?62:44;c.scale(k,k);
- c.fillStyle='#cfe6e4';c.fillRect(0,0,W,H);c.fillStyle='#c1dcda';for(let y=0,r=0;y<H;y+=Z,r++)for(let x=r%2*Z;x<W;x+=Z*2)c.fillRect(x,y,Z,Z);
+function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const c=bg.getContext('2d'),k=cv.width/W,g=G,Z=g.tall?62:44,fl=decor('floor'),wa=decor('wall'),si=decor('sign'),sp=special();paintBg.k=bgKey();c.scale(k,k);
+ c.fillStyle=fl[0];c.fillRect(0,0,W,H);c.fillStyle=fl[1];for(let y=0,r=0;y<H;y+=Z,r++)for(let x=r%2*Z;x<W;x+=Z*2)c.fillRect(x,y,Z,Z);
  // aisle mats
  for(const a of g.aisle)rnd(c,g.x0,a-g.ch*.085,g.x1-g.x0,g.ch*.13,10,'#9cc7c955');
  // back wall
- c.fillStyle='#0f5a7d';c.fillRect(0,0,W,g.wall-14);c.fillStyle='#0a3f5a';c.fillRect(0,g.wall-14,W,14);c.fillStyle='#2f9fc4';c.beginPath();c.moveTo(0,0);for(let x=0;x<=W;x+=10)c.lineTo(x,g.wall*.3+Math.sin(x*.035)*g.wall*.09);c.lineTo(W,0);c.fill();
- const sg=g.tall?360:270;rnd(c,W/2-sg/2,g.wall*.1,sg,g.wall*.62,12,'#ffe27a');label(c,'Little reef store',W/2,g.wall*.55,g.wall*.38,'#0c3b50');
+ c.fillStyle=wa[0];c.fillRect(0,0,W,g.wall-14);c.fillStyle=wa[1];c.fillRect(0,g.wall-14,W,14);c.fillStyle=wa[2];c.beginPath();c.moveTo(0,0);for(let x=0;x<=W;x+=10)c.lineTo(x,g.wall*.3+Math.sin(x*.035)*g.wall*.09);c.lineTo(W,0);c.fill();
+ const sg=g.tall?360:270;rnd(c,W/2-sg/2,g.wall*.1,sg,g.wall*.62,12,si[0]);label(c,sp?sp.k=='swap'?'Frag swap today':SP[sp.id].name+' x2':'Little reef store',W/2,g.wall*.55,g.wall*(sp&&sp.k!='swap'?.33:.38),si[1]);
  // customers' side
  const X0=g.tall?0:g.x1+6;c.fillStyle='#e8c99a';c.fillRect(X0,g.cy,W-X0,H-g.cy);c.fillStyle='#dfbb85';for(let y=g.cy+20,r=0;y<H;y+=26,r++)for(let x=X0-(r%2)*50;x<W;x+=100)c.fillRect(Math.max(X0,x),y,Math.min(96,x+96-X0),3);
  if(!g.tall)rnd(c,g.x1,g.cy,8,H-g.cy,2,'#8a5a30');rnd(c,W-(g.tall?46:30),g.door.y-g.P*.3,60,g.P*.42,6,'#e8432f');
  // counter with the register on it
  const h=g.tall?66:46;c.fillStyle='#0a1c3a33';c.fillRect(X0,g.cy+h-4,W-X0,12);rnd(c,X0,g.cy,W-X0,h,4,'#a8703c');rnd(c,X0,g.cy,W-X0,h*.42,4,'#d79a5c');
  const r=g.reg,s=g.tall?1:.7,rx=r.x+82*s;rnd(c,rx-34*s,g.cy-22*s,68*s,46*s,8*s,'#24384a');rnd(c,rx-26*s,g.cy-44*s,52*s,30*s,6*s,'#3b5568');rnd(c,rx-20*s,g.cy-38*s,40*s,17*s,3,'#8ff0c0');rnd(c,rx-26*s,g.cy+2*s,52*s,14*s,3,'#8fa2ac');
+ // corner decorations
+ const dp=S.dec.plants;if(dp)for(const[x,y]of g.tall?[[52,g.cy+30],[W-48,g.cy+30]]:[[716,g.cy+22],[W-34,g.cy+22]])ornament(c,dp,x,y,g.tall?1:.62);
  // gear corner: a shelf of lights, pumps and filters
  const e=g.gear,z=g.tall?1:.72,ex=W-(g.tall?90:88),ey=e.y-74*z;rnd(c,ex,ey,78*z,118*z,8,'#6b4526');for(const i of[0,1,2])rnd(c,ex+6*z,ey+(8+i*36)*z,66*z,30*z,3,'#d79a5c');
  rnd(c,ex+12*z,ey+17*z,54*z,11*z,3,'#24384a');rnd(c,ex+16*z,ey+28*z,46*z,5*z,2,'#fffbe0');for(const i of[0,1]){el(c,ex+(24+i*30)*z,ey+60*z,11*z,11*z,'#25343d');el(c,ex+(24+i*30)*z,ey+60*z,5*z,5*z,'#8be0ff')}for(const[i,f]of[[0,'#e8432f'],[1,'#2f7fd8'],[2,'#ffe27a']])rnd(c,ex+(12+i*19)*z,ey+84*z,15*z,24*z,3,f);
  // care corner: sump, feed tub and bottles
  const q=g.care,u=g.tall?1:.72,bx=g.tall?12:W-88,by=q.y-74*u;rnd(c,bx,by,76*u,118*u,8,'#24384a');rnd(c,bx+7*u,by+8*u,62*u,44*u,5,'#4fc0e0');rnd(c,bx+7*u,by+30*u,62*u,22*u,5,'#1f7fa6');for(const[i,f]of[[0,'#ff8a3c'],[1,'#8be0b8'],[2,'#d9b0f0']]){rnd(c,bx+(10+i*20)*u,by+66*u,15*u,34*u,4,f);rnd(c,bx+(13+i*20)*u,by+59*u,9*u,9*u,2,'#fffaf0')}
 }
+const bgKey=()=>`${Object.values(S.dec)}|${Object.keys(S.dec)}|${special()?.k||''}${special()?.id||''}`;
+function ornament(c,k,x,y,z){c.save();c.translate(x,y);c.scale(z,z);
+ if(k=='palm'){for(const a of[-2.7,-2.2,-1.75,-1.35,-.9,-.4])ln(c,[0,-24,Math.cos(a)*30,-34+Math.sin(a)*34,Math.cos(a)*48,-24+Math.sin(a)*34],a<-1.6?'#35a35f':'#23804a',9);rnd(c,-20,-26,40,32,6,'#b8653a');rnd(c,-24,-30,48,10,4,'#d17f50')}
+ else if(k=='chest'){rnd(c,-36,-26,72,32,5,'#6b4526');rnd(c,-36,-52,72,24,12,'#8a5a30');for(const i of[-22,-8,7,21])el(c,i,-29,9,7,'#ffd23f');rnd(c,-36,-24,72,6,0,'#c99a2e');rnd(c,-7,-20,14,14,3,'#ffe27a')}
+ else{rnd(c,-22,-8,44,14,4,'#8a5a00');c.strokeStyle='#f2b91d';c.lineCap='round';c.lineWidth=15;c.beginPath();c.moveTo(8,-62);c.bezierCurveTo(-26,-56,24,-36,4,-24);c.stroke();c.lineWidth=7;c.beginPath();c.arc(-3,-20,8,-.6,3.6);c.stroke();el(c,6,-68,12,11,'#f2b91d');ln(c,[14,-66,28,-60],'#f2b91d',7);el(c,8,-70,2.6,2.6,'#17232b')}
+ c.restore()}
+// the display tank at the front of the store
+function drawShow(t){const{x,y,w,h}=G.disp,c=X,b=h*.16;rnd(c,x-5,y-4,w+10,h+8,9,'#6b4526');const g=c.createLinearGradient(0,y,0,y+h);g.addColorStop(0,'#5fc4f5');g.addColorStop(1,'#124f8a');rnd(c,x,y,w,h,6,g);c.save();c.beginPath();c.roundRect(x,y,w,h,6);c.clip();rnd(c,x,y+h-b,w,b,0,'#ecdcb4');
+ const l=S.disp,cs=l.filter(k=>SP[k.replace('*','')].k=='c'),fs=l.filter(k=>SP[k.replace('*','')].k=='f');
+ cs.forEach((k,i)=>coral(c,k.replace('*',''),x+w*(i+.5)/cs.length,y+h*.93,Math.min(h*.66,w/cs.length*.62),1,k.endsWith('*')?1:0,t+i,i*5+2));
+ fs.forEach((k,i)=>{const id=k.replace('*',''),a=t*(.4+i*.06)+i*2.1,d=Math.cos(a)>0?1:-1,Q=Math.min(h*.5,h*.42/SP[id].h*.6);c.save();c.translate(x+w/2+Math.sin(a)*(w/2-Q*.6),y+h*(.24+(i%3)*.18));c.scale(d,1);fish(c,id,Q,t+i);c.restore()});
+ rnd(c,x+w*.02,y+h*.1,w*.02,h*.5,3,'#ffffff40');c.restore();if(!l.length)label(c,'Display tank',x+w/2,y+h*.6,h*.3,'#ffffff')}
+const suit=()=>{const[a,b,d]=decor('outfit');return{...ME,shirt:a,cap:b,apron:d}};
 const imgs={};const thumb=(id,r)=>{const k=id+(r?'*':'');if(!imgs[k]){imgs[k]=new Image();imgs[k].src=icon(id,r)}return imgs[k]};
 const mark=(x,y,s=1)=>{el(X,x,y,16*s,16*s,'#e8432f');ln(X,[x,y-8*s,x,y+s],'#fff',4.5*s);el(X,x,y+8*s,2.6*s,2.6*s,'#fff')};
 function drawTank(i,t){const q=G.t[i],o=S.tanks[i],{tw,th}=G,x=q.x-tw/2,y=q.y-th,c=X,L=look('light'),r=tw*.05,base=th*.24,u=tw/150,hot=i==nearTank();
@@ -712,11 +790,11 @@ function drawTank(i,t){const q=G.t[i],o=S.tanks[i],{tw,th}=G,x=q.x-tw/2,y=q.y-th
 function ring(p,s,on,t){X.save();X.translate(p.x,p.y);X.scale(1,.42);X.strokeStyle=on?'#e8432f':'#0b6c9e';X.fillStyle=on?'#ffe27a99':'#ffffff66';X.lineWidth=7*(G.tall?1:.7);X.setLineDash(on?[]:[18,12]);X.lineDashOffset=on||calm.matches?0:-t*20;X.beginPath();X.arc(0,0,G.R*(G.tall?.95:1),0,T);X.fill();X.stroke();X.restore();
  label(X,s,p.x,p.y+(G.tall?10:7),G.tall?30:19)}
 function bubble(c){const n=c.w.length,B=Math.min(G.P*.62,G.gap*.6),h=B*[1,.74,.62][n-1],w=n>1?B*1.5:B*1.62,x=clamp(c.x-w/2,4,W-w-4),y=c.y-G.P*1.03-h*n;X.fillStyle=c.vip?'#ffe27a':'#ffffff';X.strokeStyle=fills(c)?'#1a9c78':'#0c2b3a55';X.lineWidth=fills(c)?5:3;X.beginPath();X.roundRect(x,y,w,h*n,B*.2);X.fill();X.stroke();
- c.w.forEach(([id,q],i)=>{const im=thumb(id),Y=y+h*i;if(im.complete)X.drawImage(im,x+B*.1,Y+h*.12,h*.95,h*.76);label(X,q,x+w-B*(n>1?.36:.3),Y+h*.7,h*(q>9?.46:.56),n>1&&have(id)>=q?'#08704f':'#0c2b3a')})}function draw(now){requestAnimationFrame(draw);if(!bg||!cv.width)return;const t0=now/1000,t=calm.matches?0:t0,dt=Math.min(.25,Math.max(0,t0-(draw.l||t0)));draw.l=t0;shop(dt);
+ c.w.forEach(([id,q],i)=>{const im=thumb(id),Y=y+h*i;if(im.complete)X.drawImage(im,x+B*.1,Y+h*.12,h*.95,h*.76);label(X,q,x+w-B*(n>1?.36:.3),Y+h*.7,h*(q>9?.46:.56),n>1&&have(id)>=q?'#08704f':'#0c2b3a')})}function draw(now){requestAnimationFrame(draw);if(!bg||!cv.width)return;const t0=now/1000,t=calm.matches?0:t0,dt=Math.min(.25,Math.max(0,t0-(draw.l||t0)));draw.l=t0;shop(dt);if(paintBg.k!=bgKey())paintBg();
  const k=cv.width/W;X.setTransform(1,0,0,1,0,0);X.drawImage(bg,0,0);X.setTransform(k,0,0,k,0,0);
- const wq=waiting().length;ring(G.reg,'Sell',at(G.reg),t);ring(G.care,'Care',at(G.care),t);if(gearSpot())ring(G.gear,'Gear',at(G.gear),t);if(Object.keys(S.br).length||Math.min(S.water,S.min,crops('f').length?S.food:99)<40)mark(G.care.x+G.R*.8,G.care.y-G.R*.4,G.tall?1.4:.9);
+ if(S.lv>=XLV.show)drawShow(t);ring(G.reg,'Sell',at(G.reg),t);ring(G.care,'Care',at(G.care),t);if(gearSpot())ring(G.gear,'Gear',at(G.gear),t);if(Object.keys(S.br).length||Math.min(S.water,S.min,crops('f').length?S.food:99)<40)mark(G.care.x+G.R*.8,G.care.y-G.R*.4,G.tall?1.4:.9);
  // farther things first, so people pass in front of and behind tanks
- const it=G.t.map(q=>[q.y,()=>drawTank(q.i,t)]);it.push([me.y+1,()=>{person(X,me.x,me.y,G.P,ME,t0,me.mv,me.d,me.up);const n=inStock();if(n){const z=G.P/150,bx=me.x+(me.d<0?-1:1)*G.P*.26,by=me.y-G.P*.3;rnd(X,bx-20*z,by-14*z,40*z,30*z,6*z,'#b87a42');rnd(X,bx-20*z,by-14*z,40*z,9*z,4*z,'#d79a5c')}}]);
+ const it=G.t.map(q=>[q.y,()=>drawTank(q.i,t)]);it.push([me.y+1,()=>{person(X,me.x,me.y,G.P,suit(),t0,me.mv,me.d,me.up);const n=inStock();if(n){const z=G.P/150,bx=me.x+(me.d<0?-1:1)*G.P*.26,by=me.y-G.P*.3;rnd(X,bx-20*z,by-14*z,40*z,30*z,6*z,'#b87a42');rnd(X,bx-20*z,by-14*z,40*z,9*z,4*z,'#d79a5c')}}]);
  for(const id in crew)if(atWork(id)){const o=crew[id];it.push([o.y,()=>person(X,o.x,o.y,G.P*.94,CREW[id],t0+1,o.mv,o.d,o.up)])}
  if(atWork('sell'))it.push([G.reg.y,()=>person(X,G.reg.x-G.R*1.25,G.reg.y,G.P*.94,CREW.sell,t0,0,0,0)]);
  it.sort((a,b)=>a[0]-b[0]).forEach(q=>q[1]());
@@ -730,16 +808,20 @@ const nm=(id,r)=>(r?'Rare ':'')+(r?SP[id].name.toLowerCase():SP[id].name);
 const pic=(id,r)=>`<img alt="" src="${icon(id,r)}">`;
 const btn=(a,v,l,on=true,go)=>`<button data-a="${a}" data-v="${v}" ${on?'':'disabled'} class="${go?'go':''}">${l}</button>`;
 const dur=s=>s>=60?`${Math.floor(s/60)}m ${String(Math.round(s%60)).padStart(2,'0')}s`:`${Math.round(s)}s`;
+let bsec='book';
 const V={
+ // the store book: collection, daily orders, display tank and decorations, each once it is unlocked
+ book(){const tabs=[['book','Collection'],['orders','Orders'],['show','Display'],['decor','Decorate']].filter(([k])=>S.lv>=XLV[k]);if(!tabs.some(q=>q[0]==bsec))bsec='book';
+  return`${tabs.length>1?`<div class="chips">${tabs.map(([k,n])=>`<button data-a="sec" data-v="${k}" aria-pressed="${k==bsec}">${n}</button>`).join('')}</div>`:''}${special()?`<p class="note"><span class="upp">${dayText()}.</span></p>`:''}${BOOK[bsec]()}`},
  // what to grow next in the tank the player is standing at
  pick(){const i=target,o=S.tanks[i],w=wants();if(o)return`<p class="note">${SP[o.sp].name} is growing here.</p>`;
   const row=(s,again)=>{const ok=open(s),lk=!known(s),need=lk?`Unlocks at level ${s.lvl}`:`Needs ${s.k=='c'?[S.g.light<s.light&&`lights ${s.light}`,S.g.flow<s.flow&&`flow ${s.flow}`].filter(Boolean).join(' and '):`tank size ${s.tank}`}`,c=seed(s);
-   return`<div class="row${lk?' lock':''}">${pic(s.id)}<div><strong>${again?`Same again: ${low(s)}`:s.name}</strong><p>${ok?`Ready in ${dur(s.time/rate(s.k))}<br>${YIELD[s.k]} ${s.k=='c'?'frags':'fish'}, worth about ${fmt(price(s.id)*YIELD[s.k])}${ok&&w[s.id]?`<br><span class="upp">Customers want ${w[s.id]}. You have ${have(s.id)}${growing(s.id)?`, ${growing(s.id)} growing`:''}</span>`:''}`:need}</p></div>${ok?btn('plant',s.id,`Grow ${fmt(c)}`,S.cash>=c,1):''}</div>`};
-  const l=SP[S.last[i]],top=[...CORALS,...FISH].filter(s=>open(s)&&w[s.id]>have(s.id)+growing(s.id)).sort((a,b)=>b.price-a.price);
+   return`<div class="row${lk?' lock':''}">${pic(s.id)}<div><strong>${again?`Same again: ${low(s)}`:s.name}</strong><p>${ok?`Ready in ${dur(s.time/rate(s.k))}<br>${YIELD[s.k]} ${s.k=='c'?'frags':'fish'}, worth about ${fmt(price(s.id)*YIELD[s.k])}${ok&&w[s.id]?`<br><span class="upp">Customers want ${w[s.id]}. You have ${have(s.id)}${growing(s.id)?`, ${growing(s.id)} growing`:''}</span>`:''}${hints(s,i)}`:need}</p></div>${ok?btn('plant',s.id,`Grow ${fmt(c)}`,S.cash>=c,1):''}</div>`};
+  const l=SP[S.last[i]],top=ALL.filter(s=>open(s)&&w[s.id]>have(s.id)+growing(s.id)).sort((a,b)=>b.price-a.price);
   const by=a=>{a=a.filter(s=>!top.includes(s));return a.filter(open).reverse().map(s=>row(s)).join('')},sec=(h,b)=>b&&`<h2>${h}</h2>${b}`;
   // only the next two species to come are listed, so the choice stays short
   const soon=[...CORALS,...FISH].filter(s=>!open(s)).sort((a,b)=>known(b)-known(a)||a.lvl-b.lvl).slice(0,2);
-  return`${top.length?`<h2>Customers want</h2>${top.map(s=>row(s)).join('')}`:''}${l&&open(l)&&!top.includes(l)?`<h2>Last grown here</h2>${row(l,1)}`:''}${sec('Corals',by(CORALS))}${sec('Fish',by(FISH))}${sec('Coming next',soon.map(s=>row(s)).join(''))}`},
+  return`${top.length?`<h2>Customers want</h2>${top.map(s=>row(s)).join('')}`:''}${l&&open(l)&&!top.includes(l)?`<h2>Last grown here</h2>${row(l,1)}`:''}${sec('Your crosses',by(CROSS))}${sec('Corals',by(CORALS))}${sec('Fish',by(FISH))}${sec('Coming next',soon.map(s=>row(s)).join(''))}`},
  tanks(){return`<h2>${all().length} of ${nslot()} tanks in use</h2><p class="note">Pick a tank to walk to it. Finished tanks are harvested when you get there.</p>${S.tanks.slice(0,nslot()).map((c,i)=>`<div class="row">${c?pic(c.sp,c.rare):`<img alt="" src="${sym('slotless')}">`}<div><strong>Tank ${i+1}${c?`: ${nm(c.sp,c.rare).toLowerCase()}`:''}</strong><p data-s="${i}"></p>${c?`<span class="bar"><i data-p="${i}"></i></span>`:''}</div><div class="acts">${btn('walk',i,'Go',1,!c||c.g>=1||c.sick)}${c&&c.g<1?btn('clear',i,'Empty it'):''}</div></div>`).join('')}`},
  stock(){const ks=Object.keys(S.hold).sort((a,b)=>price(b)-price(a));let tot=0;for(const k of ks)tot+=price(k)*S.hold[k];
   const h=ks.map(k=>{const r=k.endsWith('*'),id=k.replace('*',''),m=Math.round(mk(id)*100-100);return`<div class="row">${pic(id,r)}<div><strong>${S.hold[k]} × ${nm(id,r)}</strong><p>${fmt(price(k))} each<br>${m>2?`<span class="upp">${m}% above usual</span>`:m<-2?`<span class="dn">${-m}% below usual</span>`:'Usual price'}</p></div></div>`}).join('');
@@ -756,11 +838,11 @@ function alerts(){const h=Object.keys(S.br).map(k=>`<div><span><strong>${FAIL[k]
  if(alerts.h!=h){alerts.h=h;$('alerts').innerHTML=h}
  for(const e of $('alerts').querySelectorAll('[data-t]')){const o=S.tanks[e.dataset.t];if(o?.sick)e.textContent=`${dur(o.sick)} left.`}}
 let last='';
-const MENU=[['tanks','Tanks','clown'],['stock','Stock','bag']];
+const MENU=[['tanks','Tanks','clown'],['stock','Stock','bag'],['book','Book','book']];
 $('menu').innerHTML=MENU.map(([k,n,i])=>`<button id="t-${k}" data-tab="${k}" aria-controls="panel" aria-expanded="false"><span><img alt="" src="${sym(i)}"></span>${n}<b id="n-${k}"></b></button>`).join('')+`<button id="t-gear" data-spot="gear" aria-label="Walk to the gear corner"><span><img alt="" src="${sym('cog')}"></span>Gear</button><button id="spin" aria-haspopup="dialog"><span><img alt="" src="${sym('slot')}"></span>Prize<b id="n-spin"></b></button><button id="match" aria-haspopup="dialog"><span><img alt="" src="${sym('match')}"></span>Match</button>`;
 function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.activeElement,k=a?.dataset?.a&&$('list').contains(a)?[a.dataset.a,a.dataset.v]:null;$('list').innerHTML=h;if(k)$('list').querySelector(`[data-a="${k[0]}"][data-v="${k[1]}"]`)?.focus({preventScroll:true})}
  if(tab=='tanks')S.tanks.forEach((o,i)=>{const b=$('list').querySelector(`[data-p="${i}"]`),p=$('list').querySelector(`[data-s="${i}"]`);if(b&&o)b.style.width=o.g*100+'%';if(p)p.textContent=!o?'Empty: go there to choose what grows':o.sick?`Sick, ${dur(o.sick)} left to treat it`:o.g>=1?'Ready to harvest':`About ${dur(left(o))} left`});
- alerts();wantUi();$('t-gear').hidden=!gearSpot();if($('slot').open)shopUi();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
+ alerts();wantUi();$('t-gear').hidden=!gearSpot();$('t-book').hidden=S.lv<XLV.book;$('n-book').textContent=S.od?.day==today()&&S.od.l.filter(canGive).length||'';if($('slot').open)shopUi();$('m-warn').hidden=!troubles();$('money').textContent=fmt(shown??S.cash);const sp=spinsLeft();$('n-spin').textContent=sp||'';$('spin').classList.toggle('on',sp>0);
  const nx=newAt(S.lv+1);$('lv').textContent=`Level ${S.lv}`;$('b-xp').style.width=S.xp/need(S.lv)*100+'%';$('xpn').textContent=`${Math.floor(S.xp).toLocaleString('en-US')} of ${need(S.lv).toLocaleString('en-US')} XP`;
  $('next').textContent=nx.length?`Level ${S.lv+1} unlocks: ${nx.join(', ')}`:`Level ${S.lv+1} pays ${fmt(20*(S.lv+1)**2)}${S.lv>=FAMELV?` and raises sale prices ${FAME*100}%`:''}`;
  for(const[i,k]of[['b-food','food'],['b-water','water'],['b-min','min']]){$(i).style.width=S[k]+'%';$(i).style.background=S[k]>70?'#3ee0a5':S[k]>=40?'#ffd23f':'#ff6a55'}
@@ -769,6 +851,15 @@ function render(){const h=tab?V[tab]():last;if(h!=last){last=h;const a=document.
 function mark1(){for(const b of $('menu').querySelectorAll('[data-tab]'))b.setAttribute('aria-expanded',b.dataset.tab==tab);$('panel').hidden=!tab;document.body.classList.toggle('menu',!!tab)}
 const go=t=>{tab=t;last='';$('panel-h').textContent=t=='pick'?`Grow in tank ${target+1}`:t=='gear'?'Gear and staff':MENU.find(m=>m[0]==t)[1];mark1();render();$('list').scrollTop=0;if(t=='pick')$('list').querySelector('button:not(:disabled)')?.focus({preventScroll:true})};
 const shut=()=>{const was=tab;if(was=='pick')quietAt=target;if(was=='gear')quietGear=1;tab=null;target=null;const f=$('panel').contains(document.activeElement);mark1();render();if(was&&(f||document.activeElement==document.body))(was=='pick'?cv:$('t-'+was)).focus({preventScroll:true})};
+
+const BOOK={
+ book(){return`<p class="note">Harvest or win something for the first time to add it. Each finished page raises all your sale prices by ${PAGEUP*100}% for good.</p>`+PAGES.filter(q=>q[0]!='cross'||S.lv>=XLV.cross).map(([p,name,l])=>`<h2>${name} <small>${S.sets[p]?'complete':`${l.filter(k=>S.col[k]).length} of ${l.length}`}</small></h2>${p=='cross'?'<p class="note">Grow the two parents in tanks side by side. Harvesting one then has a small chance of giving the cross instead.</p>':''}<ul class="grid">${l.map(k=>{const r=k.endsWith('*'),s=SP[k.replace('*','')],on=S.col[k];return`<li class="${on?'on':''}${r?' rare':''}"><img alt="" src="${icon(s.id,r)}"><span>${on?s.name:s.p?s.p.map(q=>low(SP[q]).replace(/ (coral|acropora)$/,'')).join(' + '):S.lv>=s.lvl?s.name:`Level ${s.lvl}`}</span></li>`}).join('')}</ul>`).join('')},
+ orders(){const o=S.od?.day==today()?S.od.l:[];return`<p class="note">Three new orders every day. Put items aside from your stock as you harvest them, so they are not sold at the register. Rare ones are never used. Fill all three for a prize spin.</p>${o.map((q,i)=>{const n=canGive(q);return`<div class="row e${q.done?' done':''}"><div><div class="want">${q.w.map(([id,m,g])=>`<span><img alt="" src="${icon(id)}"><b>${g} of ${m}</b>${low(SP[id])}</span>`).join('')}</div><p>Pays <span class="pip">${fmt(q.cash)}</span> and ${q.xp.toLocaleString('en-US')} XP</p></div>${q.done?'<span class="upp">Done</span>':btn('give',i,n?`Put aside ${n}`:'None in stock',n>0,1)}</div>`}).join('')}`},
+ show(){const ks=Object.keys(S.hold).sort((a,b)=>price(b)-price(a)),full=S.disp.length>=SHOWN;return`<p class="note">Keep your favourites at the front of the store. Customers tip more for a good display: 1% for each different coral or fish, 3% for rare ones and crosses.</p><h2>On show, ${S.disp.length} of ${SHOWN} <small>${tips()}% tips</small></h2>${S.disp.map((k,i)=>`<div class="row">${pic(k.replace('*',''),k.endsWith('*'))}<div><strong>${nm(k.replace('*',''),k.endsWith('*'))}</strong></div>${btn('unshow',i,'Take out')}</div>`).join('')||'<p class="note">Nothing yet.</p>'}<h2>Your stock</h2>${ks.map(k=>`<div class="row">${pic(k.replace('*',''),k.endsWith('*'))}<div><strong>${nm(k.replace('*',''),k.endsWith('*'))}</strong><p>You have ${S.hold[k]}</p></div>${btn('show',k,'Show it',!full,1)}</div>`).join('')||'<p class="note">Harvest something first, then come back to put it on show.</p>'}`},
+ decor(){return'<p class="note">Just for looks. What you buy is yours to keep and swap whenever you like.</p>'+DECOR.map(d=>`<h2>${d.name}</h2>`+d.o.map(([k,n,c,f])=>{const own=!c||S.own[k],on=c?S.dec[d.id]==k:!S.dec[d.id];return`<div class="row"><i class="sw" style="background:linear-gradient(120deg,${f[0]} 50%,${f[1]} 50%)"></i><div><strong>${n}</strong></div>${on?'<span class="upp">In use</span>':btn('dress',`${d.id}:${k}`,own?'Use':fmt(c),own||S.cash>=c,!own)}</div>`}).join('')).join('')}
+};
+// extra lines in the grow list: orders, double-price days and possible crosses
+const hints=(s,i)=>{const n=orderNeed()[s.id],m=s.k=='c'&&mate(i,s.id);return(n?`<br><span class="upp">Daily orders need ${n} more</span>`:'')+(special()?.id==s.id?'<br><span class="upp">Double price today</span>':'')+(m?`<br><span class="upp">Could cross with the ${low(SP[m[1]])} next door</span>`:'')};
 
 /* ---------- Reef match: a swap-three puzzle that pays XP ---------- */
 const MT=[['clown','Clownfish'],['btang','Blue tang'],['pearl','Clam'],['snail','Snail'],['kelp','Kelp'],['crab','Crab']],MN=7,MOVES=20;
@@ -875,6 +966,7 @@ cv.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();zoomTo(z
 const zstep=k=>()=>{sfx('tap');zoomTo(zm.z*k,cv.offsetWidth/2,cv.offsetHeight*.6,1)};$('z-in').onclick=zstep(1.5);$('z-out').onclick=zstep(1/1.5);
 cv.onclick=e=>{if(zdrag){zdrag=0;return}const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;if(tab)shut();
  const q=G.t.find(q=>Math.abs(q.x-x)<G.cw*.46&&y>q.y-G.th*1.12&&y<q.y+8);sfx('tap');
+ const D=G.disp;if(S.lv>=XLV.show&&x>D.x-8&&x<D.x+D.w+8&&y>D.y-8&&y<D.y+D.h+8){bsec='show';sfx('open');return go('book')}
  if(q)goTank(q.i);else if(y>G.cy-30&&(G.tall||x>G.x1)||Math.hypot(x-G.reg.x,y-G.reg.y)<G.R*1.2)goTo(G.reg.x,G.reg.y);else if(Math.hypot(x-G.care.x,y-G.care.y)<G.R*1.4||x<100&&G.tall&&Math.abs(y-G.care.y)<90)goTo(G.care.x,G.care.y);else if(Math.hypot(x-G.gear.x,y-G.gear.y)<G.R*1.4||x>W-95&&Math.abs(y-G.gear.y)<(G.tall?90:60))act.spot('gear');else goTo(x,y)};function save(){S.t=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}}
 // while the player is away the tank runs at AWAYRATE speed, for up to AWAYMAX seconds
 const AWAYMAX=7200,AWAYRATE=.5;
