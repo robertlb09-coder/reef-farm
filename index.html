@@ -840,6 +840,8 @@ $('match').onclick=()=>{if(!mbusy&&(!mb||mfor!==S||mmv<1))mbegin();mtouch();sfx(
 $('m-new').onclick=()=>{sfx('open');mbegin();mtouch()};$('m-shut').onclick=()=>{sfx('close');$('m3').close()};
 
 /* ---------- Input, saving and the clock ---------- */
+// tapping outside the prize or puzzle window closes it; the press has to start outside too, so a swipe that slips off the board does not
+for(const[d,b]of[['slot','shut'],['m3','m-shut']]){const e=$(d),off=v=>{const r=e.getBoundingClientRect();return v.target==e&&(v.clientX<r.left||v.clientX>r.right||v.clientY<r.top||v.clientY>r.bottom)};let out=false;e.addEventListener('pointerdown',v=>out=off(v));e.addEventListener('click',v=>{if(out&&off(v))$(b).click();out=false})}
 $('menu').onclick=e=>{if(e.target.closest('[data-spot]')){sfx('tap');act.spot('gear');return}const b=e.target.closest('[data-tab]');if(!b)return;const same=b.dataset.tab==tab;sfx(same?'close':'open');same?shut():go(b.dataset.tab)};
 $('shutmenu').onclick=()=>{sfx('close');shut()};addEventListener('keydown',e=>{if(e.key=='Escape'&&tab&&!document.querySelector('dialog[open]')){sfx('close');shut()}});
 $('alerts').onclick=$('list').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const{a,v}=b.dataset;act[a](a=='walk'||a=='clear'?+v:v);render();save()};
